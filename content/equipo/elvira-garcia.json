@@ -7,5 +7,9 @@
   "visible": true,
   "physician": false,
   "specialtySummary": "Psicología Clínica · Terapia EMDR",
-  "activitySummary": "Sin asignar"
+  "activitySummary": "Sin asignar",
+  "specialtyIds": [
+    "psicologia-clinica",
+    "terapia-emdr"
+  ]
 }

@@ -7,5 +7,6 @@
   "visible": true,
   "physician": false,
   "specialtySummary": "Sin asignar",
-  "activitySummary": "Yoga · Yoga Sensible al Trauma · Retiros"
+  "activitySummary": "Yoga · Yoga Sensible al Trauma · Retiros",
+  "specialtyIds": []
 }

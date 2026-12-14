@@ -20,9 +20,6 @@
     "•    Espacios de escucha, validación y acompañamiento.",
     "•    Coordinación con profesionales sanitarios del ámbito materno-infantil."
   ],
-  "professionals": [
-    "marta-sanchez"
-  ],
   "area": "perinatal",
   "faqs": [
     {
@@ -41,5 +38,6 @@
   "seo": {
     "title": "Salud Mental Perinatal en Valencia - CODA",
     "description": "Salud mental perinatal en Valencia. Acompañamiento especializado durante embarazo, parto y posparto en CODA Salud Mental."
-  }
+  },
+  "professionalSummary": "Marta Sánchez Llorens"
 }

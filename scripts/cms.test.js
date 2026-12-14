@@ -14,26 +14,24 @@ function fixture(t) {
   return root
 }
 
-test('El resumen sigue las altas, bajas, cambios de nombre y visibilidad sin editar otros campos', (t) => {
+test('El resumen de la especialidad sigue altas, bajas, cambios de nombre y visibilidad', (t) => {
   const root = fixture(t)
   cpSync('content', join(root, 'content'), { recursive: true })
-  const service = join(root, 'content/especialidades/demo.json')
-  const person = join(root, 'content/equipo/mara-descalzo.json')
-  const read = () => JSON.parse(readFileSync(person, 'utf8'))
+  const service = join(root, 'content/especialidades/mindfulness.json')
+  const person = join(root, 'content/equipo/demo.json')
+  const read = () => JSON.parse(readFileSync(service, 'utf8'))
   syncTeam(root)
   const original = read()
-  const save = (title, professionals, visible = true) =>
-    writeFileSync(
-      service,
-      JSON.stringify({ id: 'demo', title, professionals, visible, order: 999 }),
-    )
+  const save = (name, specialtyIds, visible = true) =>
+    writeFileSync(person, JSON.stringify({ id: 'demo', name, specialtyIds, visible, order: 999 }))
   save('Nueva', [original.id])
-  assert.equal(syncTeam(root), 1)
-  assert.match(read().specialtySummary, /Nueva/)
+  assert.equal(syncTeam(root), 2)
+  assert.match(read().professionalSummary, /Nueva/)
+  assert.equal(JSON.parse(readFileSync(person, 'utf8')).specialtySummary, original.title)
   assert.equal(syncTeam(root), 0)
   save('Cambio', [original.id], false)
   syncTeam(root)
-  assert.match(read().specialtySummary, /Cambio \(oculta\)/)
+  assert.match(read().professionalSummary, /Cambio \(oculto\)/)
   save('Cambio', [])
   syncTeam(root)
   assert.deepEqual(read(), original)

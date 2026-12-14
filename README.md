@@ -32,9 +32,9 @@ En esta fase no hay sincronización hacia producción. El comando existente `npm
 | Qué quieres editar | Dónde encontrarlo en Pages CMS |
 | --- | --- |
 | Portada, servicios destacados y etapas de la vida | Inicio |
-| Fotos, cargos y fichas del equipo | Quiénes somos → Profesionales |
+| Fotos, cargos y asignación de especialidades | Quiénes somos → Profesionales |
 | Tarjetas de servicios | Qué ofrecemos → Servicios generales |
-| Especialidades y profesionales asignados | Qué ofrecemos → Especialidades |
+| Contenido de las especialidades y consulta del equipo asignado | Qué ofrecemos → Especialidades |
 | Intervenciones que comparten varias especialidades | Qué ofrecemos → Áreas de intervención |
 | Fichas y responsables de las actividades | Qué ofrecemos → Actividades → Listado |
 | Fotos y descripciones de las instalaciones | Nuestro espacio |
@@ -48,8 +48,9 @@ En esta fase no hay sincronización hacia producción. El comando existente `npm
 
 - La primera opción de cada grupo de páginas reúne su presentación y textos generales. Los elementos plegados muestran su título. Despliega la fila que quieras editar. Si cambias la dirección, el horario o el teléfono, revisa los textos escritos a mano en **Contacto → Página de contacto → Buscadores**.
 - En **Quiénes somos → Profesionales** la visibilidad y el orden controlan el listado. Conserva el identificador de las fichas ya creadas.
-- Para asignar un servicio, abre **Qué ofrecemos → Especialidades**, elige una ficha y cambia **Profesionales del equipo**. Haz lo mismo en **Qué ofrecemos → Actividades → Listado** para indicar quién las dirige. La web construye las etiquetas a partir de esas asignaciones. Las áreas se editan una vez y se muestran en el catálogo y en los detalles vinculados.
-- En cada ficha del equipo se pueden consultar ambos resúmenes de solo lectura. Tras guardar espera a que termine [Actualizar resumen del equipo](https://github.com/KevinCLL/clinic-m-cms-pruebas/actions/workflows/resumen-equipo.yml) y vuelve a abrir la ficha. Las asignaciones ocultas se indican entre paréntesis. Para comprobar la sincronización en una copia local ejecuta `node scripts/sync-team.mjs`. El flujo está limitado a la rama main del repositorio de pruebas y solo escribe cambios en las fichas del equipo.
+- Para asignar o quitar especialidades, abre **Quiénes somos → Profesionales**, elige una persona y edita **Especialidades**. Puedes elegir varias o dejar la selección vacía. La web obtiene de aquí los nombres que muestra en cada especialidad. Si necesitas un orden distinto al del equipo, rellena **Orden en las especialidades**.
+- En **Qué ofrecemos → Especialidades** se consulta el equipo de cada especialidad. Las actividades se siguen asignando en **Qué ofrecemos → Actividades → Listado** y se consultan en la ficha del profesional. Las áreas se editan una vez y se muestran en el catálogo y en los detalles vinculados.
+- Los resúmenes del editor son de solo lectura. Tras guardar espera a que termine [Actualizar resumen del equipo](https://github.com/KevinCLL/clinic-m-cms-pruebas/actions/workflows/resumen-equipo.yml) y vuelve a abrir la ficha. Las asignaciones ocultas se indican entre paréntesis. Para sincronizar los resúmenes en una copia local ejecuta `node scripts/sync-team.mjs`. El flujo se limita a la rama main del repositorio de pruebas y solo actualiza los resúmenes de equipo y especialidades.
 - La tarjeta que enlaza a las actividades se edita en **Qué ofrecemos → Página de servicios**. La página que se abre al pulsarla se edita en **Qué ofrecemos → Actividades → Presentación**.
 - Los textos admiten **negrita** con `**palabras**` en los campos indicados. En los párrafos de las especialidades, `## ` al principio crea un subtítulo. En las respuestas, una línea en blanco separa párrafos. El contenido se representa como texto sin ejecutar HTML.
 - Sube una sola foto en JPG, PNG o WebP estático de hasta 6 MB. Para aprovechar el espacio elige fotos cuadradas para retratos y horizontales para cabeceras. Si las proporciones no coinciden pueden quedar márgenes.

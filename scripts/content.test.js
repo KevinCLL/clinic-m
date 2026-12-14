@@ -23,12 +23,13 @@ test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas de
     id: 'prueba',
     name: 'Prueba',
     image: activity.image,
+    specialtyIds: ['prueba'],
   }
   files['especialidades/prueba'] = {
     ...service,
     visible: true,
     id: 'prueba',
-    professionals: ['prueba'],
+    professionalSummary: 'Sin asignar',
   }
   files['actividades/prueba'] = {
     ...activity,
@@ -44,9 +45,25 @@ test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas de
     ['/servicios/prueba', '/actividades/prueba'],
   )
   files['equipo/prueba'].visible = false
+  assert.deepEqual(validateContent(files).services.find((s) => s.id === 'prueba').team, [])
   assert.deepEqual(validateContent(files).activities.find((a) => a.id === 'prueba').team, [])
   delete files['equipo/prueba']
   assert.throws(() => validateContent(files), /referencia inexistente/)
+})
+
+test('El profesional controla sus especialidades sin depender del resumen del CMS', () => {
+  const files = readContent()
+  const person = files['equipo/mara-descalzo']
+  const service = files['especialidades/mindfulness']
+  const team = () => validateContent(files).services.find((s) => s.id === service.id).team
+  person.specialtyIds = [service.id]
+  assert.ok(team().includes(person))
+  person.specialtyIds.push(service.id)
+  assert.throws(team, /repetido/)
+  person.specialtyIds = ['inexistente']
+  assert.throws(team, /referencia inexistente/)
+  delete person.specialtyIds
+  assert.ok(!team().includes(person))
 })
 
 test('Ocultar una especialidad elimina sus enlaces y su URL pública', () => {

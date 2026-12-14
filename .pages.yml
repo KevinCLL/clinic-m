@@ -241,11 +241,21 @@ content:
             label: Cargo y titulación
             type: text
             required: true
+          - name: specialtyIds
+            label: Especialidades
+            type: reference
+            description: Elige todas las especialidades que ofrece este profesional. Al guardar, su nombre aparecerá en esas fichas de **Qué ofrecemos → Especialidades**.
+            options:
+              collection: especialidades
+              multiple: true
+              value: '{fields.id}'
+              label: '{fields.title}'
+              search: title,badge
           - name: specialtySummary
             label: Especialidades
             type: text
+            hidden: true
             readonly: true
-            description: Para cambiar las asignaciones, ve a **Qué ofrecemos → Especialidades** y edita **Profesionales del equipo**. Después de guardar, espera unos segundos y vuelve a abrir esta ficha.
           - name: activitySummary
             label: Actividades
             type: text
@@ -261,10 +271,14 @@ content:
             type: string
             pattern: ^https://
           - name: order
-            label: Orden
+            label: Orden en el equipo
             type: number
             required: true
             default: 100
+          - name: specialtyOrder
+            label: Orden en las especialidades
+            description: Déjalo en blanco para usar el orden del equipo. Los números menores aparecen primero.
+            type: number
           - name: visible
             label: Mostrar en la web
             type: boolean
@@ -412,7 +426,7 @@ content:
           primary: title
           fields:
             - title
-            - professionals
+            - professionalSummary
             - order
             - visible
         fields:
@@ -426,16 +440,11 @@ content:
             label: Título
             type: string
             required: true
-          - name: professionals
+          - name: professionalSummary
             label: Profesionales del equipo
-            description: Selecciona a los profesionales. El resumen de cada ficha se actualiza en **Quiénes somos → Profesionales**.
-            type: reference
-            options:
-              collection: equipo
-              multiple: true
-              value: '{fields.id}'
-              label: '{fields.name}'
-              search: name,role
+            type: text
+            readonly: true
+            description: Para cambiar la lista, abre **Quiénes somos → Profesionales** y edita las especialidades de cada persona. Tras guardar, espera unos segundos y vuelve a abrir esta ficha. Los perfiles ocultos se indican entre paréntesis.
           - name: cardTitle
             label: Título en el catálogo
             type: string

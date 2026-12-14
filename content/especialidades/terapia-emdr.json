@@ -25,11 +25,6 @@
     "•    Compatible con otros enfoques terapéuticos.",
     "•    Enfoque centrado en la seguridad, el ritmo y la regulación emocional de la persona."
   ],
-  "professionals": [
-    "marta-sanchez",
-    "elvira-garcia",
-    "irene-saiz"
-  ],
   "area": "adultos",
   "faqs": [
     {
@@ -44,5 +39,6 @@
   "seo": {
     "title": "Terapia EMDR en Valencia - CODA Salud Mental",
     "description": "Terapia EMDR en Valencia. Tratamiento especializado del trauma y experiencias adversas con profesionales acreditados en CODA Salud Mental."
-  }
+  },
+  "professionalSummary": "Marta Sánchez Llorens · Elvira García Trilles · Irene Saiz Arnedo"
 }

@@ -7,5 +7,10 @@
   "visible": true,
   "physician": true,
   "specialtySummary": "Psiquiatría · Salud Mental Infantil y del Adolescente",
-  "activitySummary": "Sin asignar"
+  "activitySummary": "Sin asignar",
+  "specialtyIds": [
+    "psiquiatria",
+    "infancia-adolescencia"
+  ],
+  "specialtyOrder": 5
 }

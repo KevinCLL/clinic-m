@@ -33,15 +33,18 @@ export function createCatalog(files) {
   const people = collection('equipo')
   const areas = collection('areas')
   const directory = new Map(people.map((person) => [person.id, person]))
-  const entries = (name, base) =>
-    collection(name).map((entry) => ({
-      ...entry,
-      link: base + entry.id,
-      team: (entry.professionals || []).map((id) => directory.get(id)).filter(Boolean),
-    }))
-  const activities = entries('actividades', '/actividades/')
-  const services = entries('especialidades', '/servicios/').map((service) => ({
+  const activities = collection('actividades').map((activity) => ({
+    ...activity,
+    link: '/actividades/' + activity.id,
+    team: (activity.professionals || []).map((id) => directory.get(id)).filter(Boolean),
+  }))
+  const specialists = [...people].sort(
+    (a, b) => (a.specialtyOrder ?? a.order) - (b.specialtyOrder ?? b.order),
+  )
+  const services = collection('especialidades').map((service) => ({
     ...service,
+    link: '/servicios/' + service.id,
+    team: specialists.filter((person) => person.specialtyIds?.includes(service.id)),
     theme: 'var(--specialty-' + service.color + ')',
     intervention: areas.find((area) => area.id === service.area),
   }))

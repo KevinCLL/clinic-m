@@ -23,10 +23,6 @@
     "Coordinación con otros profesionales sanitarios",
     "Atención integrada con psicoterapia cuando sea necesario"
   ],
-  "professionals": [
-    "mara-descalzo",
-    "marta-sanchez"
-  ],
   "area": "adultos",
   "faqs": [
     {
@@ -45,5 +41,6 @@
   "seo": {
     "title": "Psiquiatría en Valencia - CODA Salud Mental",
     "description": "Servicio de psiquiatría en Valencia. Valoración, diagnóstico y tratamiento de trastornos mentales con un enfoque integral y personalizado en CODA Salud Mental."
-  }
+  },
+  "professionalSummary": "Mara Descalzo Cabadés · Marta Sánchez Llorens"
 }

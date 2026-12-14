@@ -21,12 +21,6 @@
     "Trabajo en equipo y coordinación con otros profesionales.",
     "Seguimiento cercano y ajustado a la evolución."
   ],
-  "professionals": [
-    "elvira-garcia",
-    "irene-saiz",
-    "diego-scaraffia",
-    "esther-martinez"
-  ],
   "area": "adultos",
   "faqs": [
     {
@@ -45,5 +39,6 @@
   "seo": {
     "title": "Psicología Clínica en Valencia - CODA Salud Mental",
     "description": "Psicología clínica en Valencia. Psicoterapia basada en evidencia para ansiedad, depresión y dificultades emocionales. Psicólogas especialistas en CODA Salud Mental."
-  }
+  },
+  "professionalSummary": "Elvira García Trilles · Irene Saiz Arnedo · Diego Scaraffia · Esther Martínez Roca"
 }

@@ -21,9 +21,6 @@
     "Modalidades individuales o grupales.",
     "Seguimiento para integrar la práctica a largo plazo."
   ],
-  "professionals": [
-    "marta-sanchez"
-  ],
   "area": "adultos",
   "faqs": [
     {
@@ -42,5 +39,6 @@
   "seo": {
     "title": "Mindfulness en Valencia - CODA Salud Mental",
     "description": "Mindfulness en Valencia. Programas de atención plena para reducir el estrés y mejorar el bienestar emocional en CODA Salud Mental."
-  }
+  },
+  "professionalSummary": "Marta Sánchez Llorens"
 }

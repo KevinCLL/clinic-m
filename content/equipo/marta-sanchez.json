@@ -8,5 +8,11 @@
   "visible": true,
   "physician": true,
   "specialtySummary": "Psiquiatría · Terapia EMDR · Mindfulness · Salud Mental Perinatal",
-  "activitySummary": "Grupos de Mindfulness · Retiros"
+  "activitySummary": "Grupos de Mindfulness · Retiros",
+  "specialtyIds": [
+    "psiquiatria",
+    "terapia-emdr",
+    "mindfulness",
+    "perinatal"
+  ]
 }
