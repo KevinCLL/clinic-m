@@ -1,0 +1,86 @@
+{
+  "id": "adultos",
+  "title": "ÁREA PARA ADULTOS",
+  "order": 10,
+  "visible": true,
+  "items": [
+    {
+      "title": "Síntomas ansioso-depresivos y trastornos adaptativos",
+      "details": [
+        "reacciones emocionales a situaciones estresantes o cambios vitales significativos"
+      ]
+    },
+    {
+      "title": "Trastornos relacionados con la ansiedad",
+      "details": [
+        "trastorno de pánico, trastorno de ansiedad generalizada, agorafobia, fobias específicas"
+      ]
+    },
+    {
+      "title": "Trastornos del estado de ánimo",
+      "details": [
+        "depresión mayor, distimia, trastorno bipolar, ciclotimia"
+      ]
+    },
+    {
+      "title": "Estrés y acoso laboral"
+    },
+    {
+      "title": "Trastornos relacionados con el trauma",
+      "details": [
+        "trastorno de estrés agudo, trastorno de estrés postraumático, trauma complejo"
+      ]
+    },
+    {
+      "title": "Problemas relacionales y de pareja"
+    },
+    {
+      "title": "Trastornos del espectro obsesivo compulsivo",
+      "details": [
+        "trastorno obsesivo-compulsivo (TOC), tricotilomanía, hipocondría, trastorno dismórfico corporal"
+      ]
+    },
+    {
+      "title": "Acompañamiento durante el duelo"
+    },
+    {
+      "title": "Trastornos alimentarios y problemas relacionados",
+      "details": [
+        "anorexia, bulimia, trastorno por atracón, trastorno evitativo/restrictivo"
+      ]
+    },
+    {
+      "title": "Trastornos del sueño"
+    },
+    {
+      "title": "Conductas adictivas",
+      "details": [
+        "dependencia de sustancias o comportamientos que interfieren en la vida diaria"
+      ]
+    },
+    {
+      "title": "Trastornos de personalidad",
+      "details": [
+        "patrones persistentes de pensamiento, emoción y comportamiento que causan malestar significativo"
+      ]
+    },
+    {
+      "title": "Trastornos del espectro psicótico",
+      "details": [
+        "esquizofrenia, trastorno esquizoafectivo, trastorno delirante"
+      ]
+    },
+    {
+      "title": "Trastornos disociativos",
+      "details": [
+        "alteraciones en la conciencia, identidad, memoria y percepción del entorno"
+      ]
+    },
+    {
+      "title": "Trastornos somáticos"
+    },
+    {
+      "title": "Crisis y transiciones vitales"
+    }
+  ]
+}

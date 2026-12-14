@@ -1,0 +1,41 @@
+name: Actualizar resumen del equipo
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/equipo/*.json'
+      - 'content/especialidades/*.json'
+      - 'content/actividades/*.json'
+      - 'scripts/sync-team.mjs'
+      - '.github/workflows/resumen-equipo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: resumen-equipo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    if: github.repository == 'KevinCLL/clinic-m-cms-pruebas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sincronizar las fichas sin sobrescribir ediciones simultáneas
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            node scripts/sync-team.mjs
+            git add -- 'content/equipo/*.json'
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Actualizar especialidades y actividades en las fichas del equipo'
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+          done
+          exit 1

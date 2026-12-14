@@ -1,9 +1,10 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
 import viteImagemin from 'vite-plugin-imagemin'
+import { readContent, validateContent, sitemap } from './scripts/content.js'
+import { responsiveImages } from './scripts/resize-images.js'
 
 export default defineConfig(({ mode }) => {
   const isDev = mode === 'development'
@@ -11,7 +12,15 @@ export default defineConfig(({ mode }) => {
   return {
     base: "/",
     plugins: [
-      vueDevTools(),
+      responsiveImages(),
+      {
+        name: 'clinic-content',
+        apply: 'build',
+        buildStart() {
+          const { pages } = validateContent(readContent())
+          this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(pages) })
+        }
+      },
       tailwindcss(),
       vue(),
 
@@ -55,12 +64,7 @@ export default defineConfig(({ mode }) => {
     server: isDev
       ? {
           port: 7777,
-          watch: {
-            usePolling: true,
-          },
-          hmr: {
-            protocol: 'wss',
-          },
+          strictPort: true,
         }
       : undefined,
   }

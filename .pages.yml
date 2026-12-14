@@ -1,0 +1,1115 @@
+media:
+  input: src/assets/images
+  output: /images
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+  rename: random
+  maxsize: 6MB
+components:
+  seo:
+    label: Buscadores
+    type: object
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción
+        type: text
+        required: true
+        description: Puedes usar {equipo} para incluir los nombres del equipo actualizado.
+content:
+  - name: pagina-inicio
+    label: Inicio
+    type: file
+    path: content/paginas/inicio.json
+    format: json
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: image
+        label: Imagen
+        type: image
+        required: true
+      - name: intro
+        label: Presentación
+        type: text
+        required: true
+        list: true
+        description: Usa **negrita** para resaltar palabras.
+      - name: aboutTitle
+        label: Título sobre el nombre
+        type: string
+        required: true
+      - name: about
+        label: Sobre nuestro nombre
+        type: text
+        required: true
+        list: true
+        description: Usa **negrita** para resaltar palabras.
+      - name: featuredTitle
+        label: Título de servicios destacados
+        type: string
+        required: true
+      - name: featuredSubtitle
+        label: Introducción a los servicios
+        type: string
+        required: true
+      - name: featured
+        label: Servicios destacados
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: service
+            label: Especialidad de destino
+            type: reference
+            required: true
+            options:
+              collection: especialidades
+              multiple: false
+              value: '{fields.id}'
+              label: '{fields.title}'
+              search: title
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: description
+            label: Descripción
+            type: text
+            required: true
+          - name: image
+            label: Imagen
+            type: image
+            required: true
+      - name: more
+        label: Botón de detalle
+        type: string
+        required: true
+      - name: all
+        label: Botón del catálogo
+        type: string
+        required: true
+      - name: stagesTitle
+        label: Título de etapas
+        type: string
+        required: true
+      - name: stagesSubtitle
+        label: Introducción a las etapas
+        type: string
+        required: true
+      - name: stages
+        label: Etapas de la vida
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: image
+            label: Imagen
+            type: image
+            required: true
+          - name: alt
+            label: Texto alternativo
+            type: string
+            required: true
+          - name: service
+            label: Especialidad de destino
+            type: reference
+            required: true
+            options:
+              collection: especialidades
+              multiple: false
+              value: '{fields.id}'
+              label: '{fields.title}'
+              search: title
+      - name: contactTitle
+        label: Título de contacto
+        type: string
+        required: true
+      - name: contactSubtitle
+        label: Invitación a contactar
+        type: string
+        required: true
+      - name: seo
+        component: seo
+  - name: quienes-somos
+    label: Quiénes somos
+    type: group
+    items:
+      - name: pagina-quienes-somos
+        label: Página del equipo
+        type: file
+        path: content/paginas/quienes-somos.json
+        format: json
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: image
+            label: Imagen
+            type: image
+            required: true
+          - name: intro
+            label: Presentación
+            type: text
+            required: true
+            list: true
+            description: Usa **negrita** para resaltar palabras.
+          - name: pillarsTitle
+            label: Título de pilares
+            type: string
+            required: true
+          - name: focusTitle
+            label: Título de la mirada integral
+            type: string
+            required: true
+          - name: focus
+            label: Mirada integral
+            type: text
+            required: true
+            description: Usa **negrita** para resaltar palabras.
+          - name: pillars
+            label: Pilares
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: paragraphs
+                label: Párrafos
+                type: text
+                required: true
+                list: true
+                description: Usa **negrita** para resaltar palabras.
+          - name: teamTitle
+            label: Título del equipo
+            type: string
+            required: true
+            description: Para cambiar las fotos y los perfiles, abre **Quiénes somos → Profesionales**.
+          - name: seo
+            component: seo
+      - name: equipo
+        label: Profesionales
+        type: collection
+        path: content/equipo
+        format: json
+        filename: '{fields.id}.json'
+        subfolders: false
+        view:
+          primary: name
+          fields:
+            - name
+            - specialtySummary
+            - order
+            - visible
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            required: true
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+          - name: name
+            label: Nombre
+            type: string
+            required: true
+          - name: role
+            label: Cargo y titulación
+            type: text
+            required: true
+          - name: specialtySummary
+            label: Especialidades
+            type: text
+            readonly: true
+            description: Para cambiar las asignaciones, ve a **Qué ofrecemos → Especialidades** y edita **Profesionales del equipo**. Después de guardar, espera unos segundos y vuelve a abrir esta ficha.
+          - name: activitySummary
+            label: Actividades
+            type: text
+            readonly: true
+            description: Las asignaciones se editan en **Qué ofrecemos → Actividades → Listado**. Las fichas ocultas se indican entre paréntesis.
+          - name: image
+            label: Foto del profesional
+            type: image
+            description: Sube una sola imagen. Una foto cuadrada aprovecha mejor el espacio de la tarjeta.
+            required: true
+          - name: linkedin
+            label: LinkedIn
+            type: string
+            pattern: ^https://
+          - name: order
+            label: Orden
+            type: number
+            required: true
+            default: 100
+          - name: visible
+            label: Mostrar en la web
+            type: boolean
+            default: true
+          - name: physician
+            label: Médico especialista en Psiquiatría
+            type: boolean
+            default: false
+  - name: que-ofrecemos
+    label: Qué ofrecemos
+    type: group
+    items:
+      - name: pagina-que-ofrecemos
+        label: Página de servicios
+        type: file
+        path: content/paginas/que-ofrecemos.json
+        format: json
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: image
+            label: Imagen
+            type: image
+            required: true
+          - name: intro
+            label: Presentación
+            type: text
+            required: true
+            list: true
+            description: Usa **negrita** para resaltar palabras.
+          - name: activityTitle
+            label: Título de la tarjeta de actividades
+            type: string
+            required: true
+            description: Esta tarjeta enlaza a la página de actividades. Edita las fichas en **Qué ofrecemos → Actividades → Listado**.
+          - name: activityText
+            label: Texto de la tarjeta de actividades
+            type: text
+            required: true
+          - name: discover
+            label: Botón para ver las actividades
+            type: string
+            required: true
+          - name: specialtiesTitle
+            label: Título de especialidades
+            type: string
+            required: true
+          - name: more
+            label: Botón de detalle
+            type: string
+            required: true
+          - name: areasTitle
+            label: Título de áreas
+            type: string
+            required: true
+          - name: features
+            label: Título de características
+            type: string
+            required: true
+          - name: professionals
+            label: Título del equipo en las fichas de especialidad
+            type: string
+            required: true
+          - name: faq
+            label: Título de preguntas frecuentes
+            type: string
+            required: true
+          - name: others
+            label: Título de otras especialidades
+            type: string
+            required: true
+          - name: seo
+            component: seo
+      - name: servicios-generales
+        label: Servicios generales
+        type: file
+        path: content/paginas/servicios-generales.json
+        format: json
+        fields:
+          - name: servicesTitle
+            label: Título de servicios
+            type: string
+            required: true
+          - name: cards
+            label: Servicios generales
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: icon
+                label: Icono
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: fa-hands-helping
+                      label: Manos
+                    - value: fa-brain
+                      label: Cerebro
+                    - value: fa-pills
+                      label: Cápsulas
+                    - value: fa-clipboard-check
+                      label: Evaluación
+                    - value: fa-users
+                      label: Grupo
+                    - value: fa-comment-dots
+                      label: Diálogo
+                    - value: fa-heart
+                      label: Corazón
+                    - value: fa-lightbulb
+                      label: Idea
+                    - value: fa-balance-scale
+                      label: Equilibrio
+                    - value: fa-tools
+                      label: Herramientas
+                    - value: fa-house
+                      label: Casa
+                    - value: fa-video
+                      label: Videollamada
+                    - value: fa-film
+                      label: Cine
+                    - value: fa-leaf
+                      label: Hoja
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: description
+                label: Descripción
+                type: text
+                required: true
+      - name: especialidades
+        label: Especialidades
+        type: collection
+        path: content/especialidades
+        format: json
+        filename: '{fields.id}.json'
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+            - professionals
+            - order
+            - visible
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            required: true
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: professionals
+            label: Profesionales del equipo
+            description: Selecciona a los profesionales. El resumen de cada ficha se actualiza en **Quiénes somos → Profesionales**.
+            type: reference
+            options:
+              collection: equipo
+              multiple: true
+              value: '{fields.id}'
+              label: '{fields.name}'
+              search: name,role
+          - name: cardTitle
+            label: Título en el catálogo
+            type: string
+            required: true
+          - name: badge
+            label: Etiqueta en el equipo
+            type: string
+            required: true
+          - name: order
+            label: Orden
+            type: number
+            required: true
+            default: 100
+          - name: visible
+            label: Mostrar en la web
+            type: boolean
+            default: true
+          - name: color
+            label: Color
+            type: select
+            required: true
+            options:
+              values:
+                - value: psiquiatria
+                  label: Verde bosque
+                - value: psicologia-clinica
+                  label: Verde salvia
+                - value: infancia-adolescencia
+                  label: Verde helecho
+                - value: emdr
+                  label: Verde azulado
+                - value: mindfulness
+                  label: Turquesa claro
+                - value: perinatal
+                  label: Turquesa
+          - name: description
+            label: Descripción
+            type: text
+            required: true
+          - name: subtitle
+            label: Subtítulo
+            type: string
+            required: true
+          - name: paragraphs
+            label: Párrafos
+            type: text
+            required: true
+            list: true
+            description: Usa **negrita** para resaltar palabras.
+          - name: characteristics
+            label: Características
+            type: text
+            required: true
+            list: true
+          - name: area
+            label: Área de intervención
+            type: reference
+            required: true
+            options:
+              collection: areas
+              multiple: false
+              value: '{fields.id}'
+              label: '{fields.title}'
+              search: title
+            description: La lista de intervenciones se edita en **Qué ofrecemos → Áreas de intervención** y se comparte entre las especialidades que la utilizan.
+          - name: faqs
+            label: Preguntas frecuentes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{pregunta}'
+            fields:
+              - name: pregunta
+                label: Pregunta
+                type: string
+                required: true
+              - name: respuesta
+                label: Respuesta
+                type: text
+                required: true
+                description: Usa **negrita** para resaltar palabras.
+          - name: seo
+            component: seo
+      - name: areas
+        label: Áreas de intervención
+        type: collection
+        path: content/areas
+        format: json
+        filename: '{fields.id}.json'
+        subfolders: false
+        view:
+          primary: title
+          fields:
+            - title
+            - order
+            - visible
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            required: true
+            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: order
+            label: Orden
+            type: number
+            required: true
+            default: 100
+          - name: visible
+            label: Mostrar en la web
+            type: boolean
+            default: true
+          - name: items
+            label: Intervenciones
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: details
+                label: Detalles
+                type: text
+                list: true
+            description: Estos textos se muestran en **Qué ofrecemos** y en las fichas de especialidad vinculadas a esta área.
+      - name: grupo-actividades
+        label: Actividades
+        type: group
+        items:
+          - name: pagina-actividades
+            label: Presentación
+            type: file
+            path: content/paginas/actividades.json
+            format: json
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+                description: Para añadir o modificar una actividad concreta, abre **Listado**.
+              - name: image
+                label: Imagen
+                type: image
+                required: true
+              - name: intro
+                label: Presentación
+                type: text
+                required: true
+                list: true
+                description: Usa **negrita** para resaltar palabras.
+              - name: more
+                label: Botón de detalle
+                type: string
+                required: true
+              - name: benefitsTitle
+                label: Título de beneficios
+                type: string
+                required: true
+              - name: benefits
+                label: Beneficios
+                type: object
+                required: true
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - name: title
+                    label: Título
+                    type: string
+                    required: true
+                  - name: description
+                    label: Descripción
+                    type: text
+                    required: true
+                  - name: icon
+                    label: Icono
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - value: fa-hands-helping
+                          label: Manos
+                        - value: fa-brain
+                          label: Cerebro
+                        - value: fa-pills
+                          label: Cápsulas
+                        - value: fa-clipboard-check
+                          label: Evaluación
+                        - value: fa-users
+                          label: Grupo
+                        - value: fa-comment-dots
+                          label: Diálogo
+                        - value: fa-heart
+                          label: Corazón
+                        - value: fa-lightbulb
+                          label: Idea
+                        - value: fa-balance-scale
+                          label: Equilibrio
+                        - value: fa-tools
+                          label: Herramientas
+                        - value: fa-house
+                          label: Casa
+                        - value: fa-video
+                          label: Videollamada
+                        - value: fa-film
+                          label: Cine
+                        - value: fa-leaf
+                          label: Hoja
+              - name: info
+                label: Texto de contacto
+                type: string
+                required: true
+              - name: infoTitle
+                label: Título de información
+                type: string
+                required: true
+              - name: contact
+                label: Contacto
+                type: string
+                required: true
+              - name: what
+                label: Título de descripción
+                type: string
+                required: true
+              - name: responsible
+                label: Título de responsables
+                type: string
+                required: true
+              - name: audience
+                label: Título de destinatarios
+                type: string
+                required: true
+              - name: participate
+                label: Título de participación
+                type: string
+                required: true
+              - name: reserve
+                label: Texto de reserva
+                type: string
+                required: true
+              - name: seo
+                component: seo
+          - name: actividades
+            label: Listado
+            type: collection
+            path: content/actividades
+            format: json
+            filename: '{fields.id}.json'
+            subfolders: false
+            view:
+              primary: title
+              fields:
+                - title
+                - order
+                - visible
+            fields:
+              - name: id
+                label: Identificador
+                type: string
+                required: true
+                pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+                description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: badge
+                label: Etiqueta en el equipo
+                type: string
+                required: true
+              - name: order
+                label: Orden
+                type: number
+                required: true
+                default: 100
+              - name: visible
+                label: Mostrar en la web
+                type: boolean
+                default: true
+              - name: image
+                label: Imagen
+                type: image
+                required: true
+              - name: description
+                label: Descripción
+                type: text
+                required: true
+              - name: paragraphs
+                label: Párrafos
+                type: text
+                required: true
+                list: true
+                description: Usa **negrita** para resaltar palabras.
+              - name: targetAudience
+                label: A quién va dirigida
+                type: text
+                required: true
+              - name: professionals
+                label: Profesionales del equipo
+                description: Selecciona a los profesionales. El resumen de cada ficha se actualiza en **Quiénes somos → Profesionales**.
+                type: reference
+                options:
+                  collection: equipo
+                  multiple: true
+                  value: '{fields.id}'
+                  label: '{fields.name}'
+                  search: name
+              - name: seo
+                component: seo
+  - name: pagina-nuestro-espacio
+    label: Nuestro espacio
+    type: file
+    path: content/paginas/nuestro-espacio.json
+    format: json
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: image
+        label: Imagen
+        type: image
+        required: true
+      - name: intro
+        label: Presentación
+        type: text
+        required: true
+        list: true
+        description: Usa **negrita** para resaltar palabras.
+      - name: roomsTitle
+        label: Título de instalaciones
+        type: string
+        required: true
+      - name: rooms
+        label: Instalaciones
+        type: object
+        required: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: description
+            label: Descripción
+            type: text
+            required: true
+          - name: image
+            label: Imagen
+            type: image
+            required: true
+          - name: alt
+            label: Texto alternativo
+            type: string
+            required: true
+      - name: seo
+        component: seo
+  - name: contacto
+    label: Contacto
+    type: group
+    items:
+      - name: pagina-contacto
+        label: Página de contacto
+        type: file
+        path: content/paginas/contacto.json
+        format: json
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: intro
+            label: Presentación
+            type: text
+            required: true
+            description: Este texto se muestra al inicio de la página. El teléfono, los horarios y la dirección se editan por separado en **Contacto**. Revisa también los datos que hayas escrito en **Buscadores**.
+          - name: seo
+            component: seo
+      - name: clinica-contacto
+        label: Tel., correo y redes
+        type: file
+        path: content/clinica/contacto.json
+        format: json
+        fields:
+          - name: phone
+            label: Teléfono de la clínica
+            type: string
+            required: true
+          - name: email
+            label: Correo público de la clínica
+            type: string
+            required: true
+            description: Este correo se muestra en la web. El destinatario del formulario se configura por separado.
+          - name: social
+            label: Redes sociales
+            type: object
+            required: true
+            fields:
+              - name: instagram
+                label: Instagram
+                type: string
+                required: true
+                pattern: ^https://
+              - name: linkedin
+                label: LinkedIn
+                type: string
+                pattern: ^https://
+          - name: contact
+            label: Título de contacto en la web y el pie de página
+            type: string
+            required: true
+      - name: clinica-horarios
+        label: Horarios
+        type: file
+        path: content/clinica/horarios.json
+        format: json
+        fields:
+          - name: schedule
+            label: Días y horas de atención
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label} · {opens} – {closes}'
+            fields:
+              - name: label
+                label: Días tal como se muestran en la web
+                type: string
+                required: true
+              - name: days
+                label: Días para buscadores
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: Monday
+                      label: Lunes
+                    - value: Tuesday
+                      label: Martes
+                    - value: Wednesday
+                      label: Miércoles
+                    - value: Thursday
+                      label: Jueves
+                    - value: Friday
+                      label: Viernes
+                    - value: Saturday
+                      label: Sábado
+                    - value: Sunday
+                      label: Domingo
+                  multiple: true
+              - name: opens
+                label: Apertura
+                type: string
+                required: true
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+              - name: closes
+                label: Cierre
+                type: string
+                required: true
+                pattern: ^([01][0-9]|2[0-3]):[0-5][0-9]$
+            description: Despliega el tramo que quieras cambiar. Usa el formato de 24 horas, por ejemplo 09:00.
+          - name: hours
+            label: Título de la sección de horarios
+            type: string
+            required: true
+      - name: clinica-ubicacion
+        label: Dirección y mapa
+        type: file
+        path: content/clinica/ubicacion.json
+        format: json
+        fields:
+          - name: address
+            label: Dirección
+            type: object
+            required: true
+            fields:
+              - name: street
+                label: Calle y número
+                type: string
+                required: true
+              - name: postalCode
+                label: Código postal
+                type: string
+                required: true
+              - name: city
+                label: Ciudad
+                type: string
+                required: true
+          - name: directions
+            label: Título de la sección Cómo llegar
+            type: string
+            required: true
+          - name: bus
+            label: Autobús
+            type: string
+            required: true
+          - name: metro
+            label: Metro
+            type: string
+            required: true
+          - name: parking
+            label: Aparcamiento
+            type: string
+            required: true
+          - name: map
+            label: Mapa de ubicación
+            type: object
+            required: true
+            fields:
+              - name: embedUrl
+                label: Enlace para insertar el mapa de OpenStreetMap
+                type: string
+                required: true
+                pattern: ^https://www\.openstreetmap\.org/export/embed\.html\?
+              - name: coordinates
+                label: Coordenadas
+                type: object
+                required: true
+                fields:
+                  - name: lat
+                    label: Latitud
+                    type: number
+                    required: true
+                  - name: lng
+                    label: Longitud
+                    type: number
+                    required: true
+            description: Si cambia la dirección, actualiza también el enlace del mapa y sus coordenadas.
+      - name: clinica-formulario
+        label: Formulario
+        type: file
+        path: content/clinica/formulario.json
+        format: json
+        fields:
+          - name: form
+            label: Textos del formulario y confirmación de envío
+            type: object
+            required: true
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: firstName
+                label: Nombre
+                type: string
+                required: true
+              - name: lastName
+                label: Apellidos
+                type: string
+                required: true
+              - name: email
+                label: Etiqueta del campo de correo
+                type: string
+                required: true
+              - name: message
+                label: Mensaje
+                type: string
+                required: true
+              - name: send
+                label: Texto del botón de envío
+                type: string
+                required: true
+              - name: success
+                label: Título de confirmación
+                type: string
+                required: true
+              - name: thanks
+                label: Agradecimiento
+                type: string
+                required: true
+  - name: configuracion-general
+    label: Configuración general
+    type: group
+    items:
+      - name: clinica-identidad
+        label: Nombre y logotipo
+        type: file
+        path: content/clinica/identidad.json
+        format: json
+        fields:
+          - name: clinicName
+            label: Nombre de la clínica
+            type: string
+            required: true
+          - name: clinicShortName
+            label: Nombre abreviado
+            type: string
+            required: true
+          - name: logo
+            label: Logotipo
+            type: image
+            required: true
+      - name: clinica-menu
+        label: Menú y pie de página
+        type: file
+        path: content/clinica/menu.json
+        format: json
+        fields:
+          - name: menu
+            label: Enlaces del menú y del pie de página
+            type: object
+            required: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - name: name
+                label: Nombre
+                type: string
+                required: true
+              - name: path
+                label: Página
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: /
+                      label: Inicio
+                    - value: /quienes-somos
+                      label: Quiénes somos
+                    - value: /que-ofrecemos
+                      label: Qué ofrecemos
+                    - value: /actividades
+                      label: Actividades
+                    - value: /nuestro-espacio
+                      label: Nuestro espacio
+                    - value: /contacto
+                      label: Contacto
+            description: Despliega un enlace para editarlo o arrástralo para cambiar el orden en la web.
+          - name: links
+            label: Título de los enlaces del pie de página
+            type: string
+            required: true
+      - name: clinica-buscadores
+        label: SEO y compartir
+        type: file
+        path: content/clinica/buscadores.json
+        format: json
+        fields:
+          - name: businessDescription
+            label: Descripción de la clínica
+            type: text
+            required: true
+          - name: keywords
+            label: Palabras clave
+            type: text
+            required: true
+            description: Usa {equipo} para incluir automáticamente los nombres de los profesionales visibles.
+          - name: shareTitle
+            label: Título al compartir
+            type: string
+            required: true
+          - name: shareDescription
+            label: Descripción al compartir
+            type: text
+            required: true
+          - name: shareImage
+            label: Imagen al compartir
+            type: image
+            required: true

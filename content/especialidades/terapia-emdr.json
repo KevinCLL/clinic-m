@@ -1,0 +1,48 @@
+{
+  "id": "terapia-emdr",
+  "title": "Terapia EMDR",
+  "cardTitle": "TERAPIA EMDR",
+  "badge": "Terapia EMDR",
+  "order": 40,
+  "visible": true,
+  "color": "emdr",
+  "description": "Método terapéutico eficaz para el tratamiento del trauma y otras dificultades.",
+  "subtitle": "¿Qué ofrecemos desde el EMDR?",
+  "paragraphs": [
+    "La Terapia EMDR (Desensibilización y Reprocesamiento por Movimientos Oculares) es un abordaje psicoterapéutico para tratar experiencias traumáticas o emocionalmente perturbadoras, que ha sido avalado por numerosas instituciones científicas y clínicas a nivel internacional.",
+    "EMDR se basa en la idea de que muchos de nuestros síntomas emocionales (como ansiedad, bloqueos, miedos intensos, reacciones desproporcionadas, etc.) tienen su origen en experiencias pasadas que no han sido correctamente procesadas por el sistema nervioso. Estas experiencias quedan \"atascadas\" en la memoria con la misma carga emocional con la que fueron vividas, y se reactivan una y otra vez ante situaciones actuales.",
+    "La terapia EMDR es conocida a veces por la fase de reprocesamiento (en la que se hacen movimientos oculares), pero es un modelo psicoterapéutico mucho más complejo. Desde un enfoque integrador, combina elementos teórico-clínicos de diferentes orientaciones y trabaja con la historia temprana de la persona, el apego y las experiencias adversas a lo largo de la vida.",
+    "En nuestra clínica, los profesionales que aplican EMDR están formados y acreditados por organismos oficiales, y aplican esta técnica dentro de un marco seguro, empático y profesional.",
+    "## ¿En qué consiste el proceso de la terapia EMDR?",
+    "La terapia comienza con una fase de evaluación y preparación. Antes de iniciar el reprocesamiento de recuerdos dolorosos, se trabajamos la estabilización emocional, asegurándonos de que la persona se encuentra en un momento adecuado para iniciar este proceso y dispone de herramientas suficientes de **regulación emocional** y contención interna. Una vez establecida esta base de seguridad, se identifican experiencias que siguen generando malestar y se trabaja sobre ellas mediante **estimulación bilateral**. Todo el proceso es progresivo, respetuoso y guiado por el terapeuta, adaptándose al ritmo y necesidades de cada persona."
+  ],
+  "characteristics": [
+    "•    Evaluación clínica previa específica para EMDR.",
+    "•    Reprocesamiento de experiencias traumáticas o bloqueadas.",
+    "•    Reducción significativa de síntomas asociados al trauma (ansiedad, flashbacks, insomnio, etc.).",
+    "•    Técnica segura, eficaz y avalada científicamente",
+    "•    Aplicación en adultos, adolescentes y población infantil.",
+    "•    Compatible con otros enfoques terapéuticos.",
+    "•    Enfoque centrado en la seguridad, el ritmo y la regulación emocional de la persona."
+  ],
+  "professionals": [
+    "marta-sanchez",
+    "elvira-garcia",
+    "irene-saiz"
+  ],
+  "area": "adultos",
+  "faqs": [
+    {
+      "pregunta": "¿Qué tipo de problemas se pueden tratar con EMDR?",
+      "respuesta": "Aunque tradicionalmente se ha empleado para tratar las consecuencias de experiencias traumáticas graves (violencia, abusos, catástrofes, accidentes…), el concepto de trauma se ha ido ampliando a lo largo del tiempo. Actualmente sabemos que, muchas veces, lo que genera malestar no es un trauma evidente, sino experiencias acumulativas de rechazo, crítica, inseguridad o vivencias de abandono.\nSi bien el foco suele estar puesto en el tratamiento de trastornos relacionados con el trauma (estrés agudo, estrés postraumático, trastornos disociativos…), es un enfoque versátil que se puede emplear en muchos otros problemas de salud mental (ansiedad, bajo estado de ánimo, problemas relacionales…)."
+    },
+    {
+      "pregunta": "¿Qué significa reprocesar un recuerdo?",
+      "respuesta": "EMDR se basa en la idea de que muchos de nuestros síntomas emocionales (como ansiedad, bloqueos, miedos intensos, reacciones desproporcionadas, etc.) tienen su origen en experiencias pasadas que no han sido correctamente procesadas por el sistema nervioso. Estas experiencias quedan \"atascadas\" en la memoria con la misma carga emocional con la que fueron vividas, y se reactivan una y otra vez ante situaciones actuales.\nDurante las sesiones, el terapeuta guía a la persona en el reprocesamiento de estos recuerdos, ayudando a integrar la experiencia de forma adaptativa. Esto se logra mediante la estimulación bilateral del cerebro (habitualmente a través del movimiento ocular), permitiendo que el sistema nervioso \"archive\" adecuadamente la información, liberando así el malestar emocional."
+    }
+  ],
+  "seo": {
+    "title": "Terapia EMDR en Valencia - CODA Salud Mental",
+    "description": "Terapia EMDR en Valencia. Tratamiento especializado del trauma y experiencias adversas con profesionales acreditados en CODA Salud Mental."
+  }
+}

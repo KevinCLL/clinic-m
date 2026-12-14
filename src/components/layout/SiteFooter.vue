@@ -7,7 +7,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
 
         <div>
-          <h3 class="text-xl font-semibold mb-6">Contacto</h3>
+          <h3 class="text-xl font-semibold mb-6">{{ contactInfo.contact }}</h3>
           
           <div class="space-y-3 mb-6">
             <div class="flex items-center">
@@ -37,13 +37,9 @@
         </div>
 
         <div>
-          <h3 class="text-xl font-semibold mb-6">Enlaces rápidos</h3>
+          <h3 class="text-xl font-semibold mb-6">{{ contactInfo.links }}</h3>
           <ul class="space-y-3">
-            <li><router-link to="/" class="hover:text-white/80 transition">Inicio</router-link></li>
-            <li><router-link to="/quienes-somos" class="hover:text-white/80 transition">Quiénes somos</router-link></li>
-            <li><router-link to="/que-ofrecemos" class="hover:text-white/80 transition">Qué ofrecemos</router-link></li>
-            <li><router-link to="/nuestro-espacio" class="hover:text-white/80 transition">Nuestro espacio</router-link></li>
-            <li><router-link to="/contacto" class="hover:text-white/80 transition">Contacto</router-link></li>
+            <li v-for="item in contactInfo.menu" :key="item.path"><router-link :to="item.path" class="hover:text-white/80 transition">{{ item.name }}</router-link></li>
           </ul>
         </div>
       </div>
@@ -52,7 +48,7 @@
 </template>
 
 <script setup>
-import { contactInfo } from '@/data/contactInfo.js';
+import { contactInfo } from '@/data/catalog.js';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
 </script>

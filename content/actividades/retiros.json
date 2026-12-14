@@ -1,0 +1,24 @@
+{
+  "id": "retiros",
+  "title": "RETIROS DE YOGA Y MEDITACIÓN",
+  "badge": "Retiros",
+  "order": 40,
+  "visible": true,
+  "image": "/images/retiros.jpg",
+  "description": "Momentos de autocuidado consciente en entornos naturales. Una oportunidad para aprender recursos que podrás integrar en tu vida diaria.",
+  "paragraphs": [
+    "Los retiros son una invitación a detener la rutina y abrir un espacio de pausa, silencio y conexión profunda. Son momentos diseñados para cuidar la salud mental, descansar la mente y darle al cuerpo la posibilidad de moverse, soltar y renovarse.",
+    "A través de la práctica de yoga, la meditación y otras dinámicas de autoconocimiento, buscamos favorecer la integración entre mente y cuerpo, creando un ambiente seguro donde cada persona pueda escucharse, reconocer sus necesidades y atenderse con respeto y amabilidad.",
+    "Más allá de una experiencia puntual, un retiro se convierte en un tiempo de autocuidado consciente, en el que aprenderás recursos que podrás llevar contigo a tu vida diaria: prácticas de respiración, técnicas de relajación, herramientas para gestionar el estrés y formas sencillas de cultivar el bienestar en lo cotidiano.",
+    "Es un espacio para volver al centro, compartir con otros desde la autenticidad y, al mismo tiempo, regalarte la oportunidad de estar contigo mismo de una manera distinta: con calma, presencia y compasión."
+  ],
+  "targetAudience": "Recomendado para personas que buscan un espacio de pausa y conexión profunda. Abierto a todas las personas, tanto principiantes como quienes ya tienen experiencia en yoga o meditación.",
+  "professionals": [
+    "marta-sanchez",
+    "responsable-actividades"
+  ],
+  "seo": {
+    "title": "Retiros de Mindfulness - CODA Salud Mental Valencia",
+    "description": "Retiros de mindfulness y bienestar organizados por CODA Salud Mental Valencia. Experiencias de desconexión y crecimiento personal."
+  }
+}

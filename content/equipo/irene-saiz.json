@@ -1,0 +1,11 @@
+{
+  "id": "irene-saiz",
+  "name": "Irene Saiz Arnedo",
+  "role": "Psicóloga Clínica",
+  "image": "/images/foto_corporativa_irene.jpg",
+  "order": 40,
+  "visible": true,
+  "physician": false,
+  "specialtySummary": "Psicología Clínica · Salud Mental Infantil y del Adolescente · Terapia EMDR",
+  "activitySummary": "Sin asignar"
+}

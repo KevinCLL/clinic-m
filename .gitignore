@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 coverage
+/src/assets/generated/
 *.local
 
 /cypress/videos/

@@ -1,0 +1,27 @@
+{
+  "id": "yoga",
+  "title": "YOGA",
+  "badge": "Yoga",
+  "order": 10,
+  "visible": true,
+  "image": "/images/yoga.jpg",
+  "description": "Una herramienta complementaria que combina posturas, respiración y meditación para trabajar conjuntamente el cuerpo, la mente y las emociones. Ofrecemos diferentes modalidades adaptadas a cada persona.",
+  "paragraphs": [
+    "Desde un enfoque integrador, la práctica de Yoga puede potenciar los resultados positivos de diferentes intervenciones médicas o psicológicas, abordando aspectos como la conexión cuerpo-mente, la gestión del estrés y el bienestar general. Se consolida como una herramienta complementaria que combina posturas corporales, técnicas de respiración, relajación y meditación, que permiten trabajar conjuntamente el cuerpo, la mente, las emociones, la escucha, el autoconocimiento y el autocuidado.",
+    "El yoga es para todas las personas que deseen experimentar volver a su centro. En este espacio, te ofrecemos la oportunidad de apreciar desde tu autenticidad un proceso único, partiendo de tus necesidades y posibilidades; un camino en el que irás transitando la evolución que te permitas, respetando siempre tus tiempos.",
+    "Partiendo de este propósito, las sesiones serán inclusivas, adaptadas, respetuosas, amables y sensibles. Serán un lugar de encuentro, de introspección, de calma, con la intención de generar un bonito compartir, en el que todos y todas seremos aprendices y maestras.",
+    "Con este espíritu, ofrecemos diferentes grupos que responden a las distintas etapas, realidades y necesidades de cada persona:",
+    "• **Yoga adaptado**, orientado a quienes requieren prácticas más accesibles y personalizadas, respetando la movilidad, el ritmo y las condiciones particulares de cada cuerpo.",
+    "• **Yoga sensible al trauma**, un espacio cuidado y respetuoso que favorece la autorregulación, el autocuidado y la conexión con el presente, con prácticas suaves y seguras que acompañan procesos de recuperación emocional.",
+    "• **Yoga para niños**, en el que, mediante el juego y la creatividad, los más pequeños aprenden a reconocer y gestionar sus emociones, desarrollar la concentración y disfrutar del movimiento con alegría.",
+    "• **Yoga general**, abierto a todas las personas que deseen profundizar en la práctica, equilibrando cuerpo y mente, liberando tensiones y fortaleciendo el bienestar en la vida cotidiana."
+  ],
+  "targetAudience": "Dirigido a todas las personas que deseen experimentar volver a su centro, independientemente de su nivel de experiencia o condición física. Las sesiones se adaptan a las necesidades individuales, respetando los tiempos y posibilidades de cada participante.",
+  "professionals": [
+    "responsable-actividades"
+  ],
+  "seo": {
+    "title": "Yoga Terapéutico en Valencia - CODA Salud Mental",
+    "description": "Yoga terapéutico en Valencia. Hatha Yoga, yoga adaptado y yoga para niños/as y adolescentes en CODA Salud Mental."
+  }
+}

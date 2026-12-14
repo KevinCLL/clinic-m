@@ -6,6 +6,7 @@
     :alt="alt"
     :loading="loading"
     :class="imgClass"
+    :data-full-frame="imageVariants.fullFrame || undefined"
   />
 </template>
 
@@ -18,6 +19,7 @@ const props = defineProps({
     type: String,
     required: true
   },
+  useOriginal: Boolean,
   alt: {
     type: String,
     default: ''
@@ -36,18 +38,37 @@ const imageVariants = computed(() => getImageWithVariants(props.src));
 const currentSrc = computed(() => imageVariants.value.desktop);
 
 const srcset = computed(() => {
-  const { desktop, mobile } = imageVariants.value;
-  if (mobile && mobile !== desktop) {
+  const { desktop, mobile, desktopWidth, mobileWidth, fullFrame } = imageVariants.value;
+  if (fullFrame && mobileWidth < desktopWidth) {
+    return `${mobile} ${mobileWidth}w, ${desktop} ${desktopWidth}w`;
+  }
+  if (!props.useOriginal && mobile && mobile !== desktop) {
     return `${mobile} 768w, ${desktop} 1920w`;
   }
   return desktop;
 });
 
 const sizes = computed(() => {
+  if (imageVariants.value.fullFrame) return '100vw';
   const { desktop, mobile } = imageVariants.value;
-  if (mobile && mobile !== desktop) {
+  if (!props.useOriginal && mobile && mobile !== desktop) {
     return '(max-width: 768px) 768px, 1920px';
   }
   return '100vw';
 });
 </script>
+
+<style scoped>
+img[data-full-frame] {
+  object-fit: contain !important;
+  transform: none !important;
+  scale: none !important;
+}
+
+/* Keep the corners of a square inside the circular life-stage frame. */
+.stage-photo[data-full-frame] {
+  padding: 16%;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+</style>

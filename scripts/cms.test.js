@@ -1,0 +1,154 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import sharp from 'sharp'
+import { build, createServer } from 'vite'
+import { syncTeam } from './sync-team.mjs'
+import { prepareImage, responsiveImages } from './resize-images.js'
+
+function fixture(t) {
+  mkdirSync('coverage', { recursive: true })
+  const root = mkdtempSync(resolve('coverage/clinic-cms-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  return root
+}
+
+test('El resumen sigue las altas, bajas, cambios de nombre y visibilidad sin editar otros campos', (t) => {
+  const root = fixture(t)
+  cpSync('content', join(root, 'content'), { recursive: true })
+  const service = join(root, 'content/especialidades/demo.json')
+  const person = join(root, 'content/equipo/mara-descalzo.json')
+  const read = () => JSON.parse(readFileSync(person, 'utf8'))
+  syncTeam(root)
+  const original = read()
+  const save = (title, professionals, visible = true) =>
+    writeFileSync(
+      service,
+      JSON.stringify({ id: 'demo', title, professionals, visible, order: 999 }),
+    )
+  save('Nueva', [original.id])
+  assert.equal(syncTeam(root), 1)
+  assert.match(read().specialtySummary, /Nueva/)
+  assert.equal(syncTeam(root), 0)
+  save('Cambio', [original.id], false)
+  syncTeam(root)
+  assert.match(read().specialtySummary, /Cambio \(oculta\)/)
+  save('Cambio', [])
+  syncTeam(root)
+  assert.deepEqual(read(), original)
+})
+
+test('Los archivos aprobados mantienen sus versiones exactas', async () => {
+  assert.deepEqual(await prepareImage('.', 'inicio.jpg'), {
+    desktop: 'src/assets/images/inicio.jpg',
+    mobile: 'src/assets/variants/inicio-mobile.jpg',
+  })
+})
+
+test('La vista de desarrollo carga las variantes desde Vite', async (t) => {
+  const root = fixture(t)
+  mkdirSync(join(root, 'src/assets/images'), { recursive: true })
+  mkdirSync(join(root, 'src/assets/variants'), { recursive: true })
+  for (const path of ['images/logo.png', 'variants/logo-mobile.png']) {
+    cpSync('src/assets/' + path, join(root, 'src/assets', path))
+  }
+  const server = await createServer({
+    root,
+    configFile: false,
+    plugins: [responsiveImages()],
+    cacheDir: join(root, '.vite'),
+    optimizeDeps: { noDiscovery: true },
+    server: { middlewareMode: true, hmr: false, watch: null },
+  })
+  try {
+    const result = await server.transformRequest('virtual:clinic-images')
+    assert.match(result.code, /variants\/logo-mobile\.png/)
+  } finally {
+    await server.close()
+  }
+})
+
+test('Vite sirve las dos versiones orientadas de una subida con nombre aleatorio', async (t) => {
+  const root = fixture(t)
+  const dir = join(root, 'src/assets/images')
+  mkdirSync(dir, { recursive: true })
+  const input = await sharp({
+    create: { width: 1200, height: 600, channels: 3, background: 'orange' },
+  })
+    .withMetadata({ orientation: 6 })
+    .jpeg()
+    .toBuffer()
+  writeFileSync(join(dir, 'abc123.jpeg'), input)
+  writeFileSync(join(root, 'index.html'), '<script type="module" src="/main.js"></script>')
+  writeFileSync(
+    join(root, 'main.js'),
+    "import images from 'virtual:clinic-images'; console.log(images)",
+  )
+  const { output } = await build({
+    root,
+    configFile: false,
+    plugins: [responsiveImages()],
+    logLevel: 'silent',
+    build: { write: false, minify: false },
+  })
+  const images = output.filter((file) => file.type === 'asset' && file.fileName !== 'index.html')
+  assert.equal(images.length, 2)
+  const sizes = []
+  for (const image of images) {
+    const meta = await sharp(image.source).metadata()
+    assert.equal(meta.format, 'webp')
+    sizes.push([meta.width, meta.height])
+  }
+  assert.deepEqual(sizes.sort(), [
+    [480, 960],
+    [600, 1200],
+  ])
+})
+
+for (const [width, height] of [
+  [3200, 800],
+  [720, 2880],
+  [240, 160],
+]) {
+  test('Una foto nueva de ' + width + '×' + height + ' conserva el marco completo', async (t) => {
+    const root = fixture(t)
+    const dir = join(root, 'src/assets/images')
+    mkdirSync(dir, { recursive: true })
+    const name = 'inicio.jpg'
+    const file = join(dir, name)
+    const border = 40
+    const buffer = await sharp({
+      create: {
+        width: width - 2 * border,
+        height: height - 2 * border,
+        channels: 3,
+        background: 'white',
+      },
+    })
+      .extend({ top: border, right: border, bottom: border, left: border, background: 'red' })
+      .jpeg()
+      .toBuffer()
+    writeFileSync(file, buffer)
+    const variants = await prepareImage(root, name)
+    assert.ok(variants.fullFrame)
+    assert.deepEqual(readFileSync(file), buffer)
+    for (const [key, max] of [
+      ['desktop', 2560],
+      ['mobile', 960],
+    ]) {
+      const { data, info } = await sharp(readFileSync(join(root, variants[key])))
+        .raw()
+        .toBuffer({ resolveWithObject: true })
+      assert.equal(Math.max(info.width, info.height), Math.min(max, Math.max(width, height)))
+      assert.equal(info.width / info.height, width / height)
+      assert.equal(info.width, variants[key + 'Width'])
+      for (const y of [0, info.height - 1]) {
+        for (const x of [0, info.width - 1]) {
+          const index = (y * info.width + x) * info.channels
+          assert.ok(data[index] > 220 && data[index + 1] < 30 && data[index + 2] < 30)
+        }
+      }
+    }
+  })
+}

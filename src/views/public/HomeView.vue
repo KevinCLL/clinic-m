@@ -1,18 +1,8 @@
 <template>
   <div class="overflow-hidden">
 
-    <SectionHeader title="Atención integral a la Salud Mental" :backgroundImage="mainBackgroundImg">
-      <p class="text-justify">
-        La salud mental es un estado de bienestar que permite a las personas afrontar el estrés cotidiano, desarrollar sus capacidades, aprender, trabajar y participar activamente en la comunidad. Va más allá de la simple ausencia de trastornos mentales, ya que constituye un derecho humano fundamental y un pilar clave para el desarrollo personal, social y económico. Se trata de un proceso complejo, que cada persona vive de forma única, con distintos niveles de dificultad y angustia, y con desenlaces sociales y clínicos diversos.
-      </p>
-
-      <p class="text-justify">
-        Nuestra forma de entender la salud mental es <strong>integral</strong>, contemplando a la persona en todas sus dimensiones: <strong>biológica, psicológica, social, emocional, espiritual y cultural</strong>.
-      </p>
-
-      <p class="text-justify">
-        Así pues, nuestro enfoque no está puesto solo en el tratamiento de síntomas, sino en buscar el <strong>bienestar completo y equilibrado</strong> de la persona. El <strong>acompañamiento</strong> es lo que vertebra la atención que damos, incluyendo en el proceso la <strong>prevención</strong>, la <strong>promoción de la salud</strong>, el <strong>tratamiento</strong> y la <strong>rehabilitación</strong>.
-      </p>
+    <SectionHeader :title="page.title" :backgroundImage="page.image">
+      <p v-for="(text, i) in page.intro" :key="i" class="text-justify"><InlineText :text="text" /></p>
     </SectionHeader>
 
     <!-- Sección "Sobre nuestro nombre" -->
@@ -23,16 +13,8 @@
       <div class="container mx-auto px-4 relative z-10">
         <div class="max-w-7xl mx-auto">
           <div class="bg-white rounded-xl shadow-soft overflow-hidden p-6">
-            <h3 class="text-xl md:text-2xl font-bold text-center text-primary-600 uppercase mb-6" style="font-family: 'Montserrat', sans-serif;">SOBRE NUESTRO NOMBRE</h3>
-            <p class="text-gray-700 text-justify mb-4 text-base md:text-lg">
-              Elegimos el nombre CODA inspirándonos en el lenguaje musical. En una partitura, la coda es la sección final de una obra: un pasaje que no se limita a concluir, sino que <strong>aporta un cierre con sentido</strong>, reuniendo y transformando los motivos principales de la composición.
-            </p>
-            <p class="text-gray-700 text-justify mb-4 text-base md:text-lg">
-              Trasladado al ámbito de la salud mental, <strong>la CODA simboliza la posibilidad de dar forma y significado a la propia experiencia</strong>. En un proceso terapéutico, no se trata únicamente de "terminar algo", sino de poder recoger la propia historia y darle un nuevo significado que permita a la persona abrirse a una manera distinta de relacionarse consigo misma, con los demás y con su historia.
-            </p>
-            <p class="text-gray-700 text-justify text-base md:text-lg">
-              Así, la coda simboliza el acompañamiento que ofrecemos, <strong>un espacio donde todo lo que se ha escuchado antes encuentra integración, armonía y dirección</strong>. Al igual que en la música, este cierre no es el fin, sino que permite abrir la puerta a una nueva cadencia vital, más armónica, consciente y plena.
-            </p>
+            <h3 class="text-xl md:text-2xl font-bold text-center text-primary-600 uppercase mb-6" style="font-family: 'Montserrat', sans-serif;">{{ page.aboutTitle }}</h3>
+            <p v-for="(text, i) in page.about" :key="i" class="text-gray-700 text-justify text-base md:text-lg" :class="{ 'mb-4': i < page.about.length - 1 }"><InlineText :text="text" /></p>
           </div>
         </div>
       </div>
@@ -45,62 +27,30 @@
       <ResponsiveImage :src="plantImages.ramasFondoDerecha2" alt="" img-class="absolute right-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8">NUESTROS SERVICIOS</h2>
-        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12 text-base md:text-lg">Descubre nuestro enfoque integral para acompañarte en tu proceso terapéutico</p>
+        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8">{{ page.featuredTitle }}</h2>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12 text-base md:text-lg">{{ page.featuredSubtitle }}</p>
 
         <div class="flex flex-wrap justify-center gap-8 lg:gap-10">
 
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
+          <div v-for="item in featured" :key="item.service" class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
             <div class="h-60 overflow-hidden">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'psicologia-clinica' }}">
-                <ResponsiveImage :src="imgPsychotherapy" alt="Psicoterapia" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <router-link :to="'/servicios/' + item.service">
+                <ResponsiveImage :src="item.image" :alt="item.title" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </router-link>
             </div>
             <div class="p-6 border-t border-primary-50 flex flex-col flex-grow">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'psicologia-clinica' }}">
-                <h3 class="text-xl md:text-2xl font-semibold text-primary-700 hover:text-primary-600 transition-colors mb-4">Psicoterapia</h3>
+              <router-link :to="'/servicios/' + item.service">
+                <h3 class="text-xl md:text-2xl font-semibold text-primary-700 hover:text-primary-600 transition-colors mb-4">{{ item.title }}</h3>
               </router-link>
-              <p class="text-base md:text-lg text-gray-700 mb-4 flex-grow">Intervención terapéutica adaptada a cada persona, con un enfoque integrador.</p>
-              <Button :to="{ name: 'servicio-detalle', params: { id: 'psicologia-clinica' }}" text="Más información" variant="outline-teal" class="transform transition-all duration-300 hover:scale-105 mt-auto" />
-            </div>
-          </div>
-
-
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
-            <div class="h-60 overflow-hidden">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'psiquiatria' }}">
-                <ResponsiveImage :src="imgPsychiatry" alt="Psiquiatría" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </router-link>
-            </div>
-            <div class="p-6 border-t border-primary-50 flex flex-col flex-grow">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'psiquiatria' }}">
-                <h3 class="text-xl md:text-2xl font-semibold text-primary-700 hover:text-primary-600 transition-colors mb-4">Psiquiatría</h3>
-              </router-link>
-              <p class="text-base md:text-lg text-gray-700 mb-4 flex-grow">Evaluación, diagnóstico y tratamiento farmacológico de trastornos mentales.</p>
-              <Button :to="{ name: 'servicio-detalle', params: { id: 'psiquiatria' }}" text="Más información" variant="outline-teal" class="transform transition-all duration-300 hover:scale-105 mt-auto" />
-            </div>
-          </div>
-
-
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
-            <div class="h-60 overflow-hidden">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'mindfulness' }}">
-                <ResponsiveImage :src="imgMindfulness" alt="Mindfulness" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </router-link>
-            </div>
-            <div class="p-6 border-t border-primary-50 flex flex-col flex-grow">
-              <router-link :to="{ name: 'servicio-detalle', params: { id: 'mindfulness' }}">
-                <h3 class="text-xl md:text-2xl font-semibold text-primary-700 hover:text-primary-600 transition-colors mb-4">Mindfulness</h3>
-              </router-link>
-              <p class="text-base md:text-lg text-gray-700 mb-4 flex-grow">Aprende técnicas de atención plena para reducir el estrés, mejorar la concentración y cultivar el bienestar emocional.</p>
-              <Button :to="{ name: 'servicio-detalle', params: { id: 'mindfulness' }}" text="Más información" variant="outline-teal" class="transform transition-all duration-300 hover:scale-105 mt-auto" />
+              <p class="text-base md:text-lg text-gray-700 mb-4 flex-grow">{{ item.description }}</p>
+              <Button :to="'/servicios/' + item.service" :text="page.more" variant="outline-teal" class="transform transition-all duration-300 hover:scale-105 mt-auto" />
             </div>
           </div>
         </div>
       </div>
 
       <div class="text-center mt-12">
-        <Button :to="{ name: 'que-ofrecemos' }" text="Ver todos los servicios" variant="teal" class="shadow-primary transform transition-all duration-300 hover:scale-105" />
+        <Button :to="{ name: 'que-ofrecemos' }" :text="page.all" variant="teal" class="shadow-primary transform transition-all duration-300 hover:scale-105" />
       </div>
     </section>
 
@@ -109,15 +59,15 @@
       <ResponsiveImage :src="plantImages.ramasFondoDerecha" alt="" img-class="absolute right-0 top-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-6">TE ACOMPAÑAMOS EN TODAS LAS ETAPAS DE LA VIDA</h2>
-        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12 text-base md:text-lg">Nuestro equipo de especialistas te ofrece apoyo profesional adaptado a cada momento vital</p>
+        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-6">{{ page.stagesTitle }}</h2>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12 text-base md:text-lg">{{ page.stagesSubtitle }}</p>
 
         <!-- Versión móvil (hasta sm) -->
         <div class="flex flex-wrap justify-center gap-3 sm:hidden">
           <div v-for="(stage, index) in lifeStages" :key="`mobile-${index}`" class="flex flex-col items-center w-[calc(50%-0.375rem)]">
-            <router-link :to="stage.route" class="block group flex flex-col items-center w-full">
+            <router-link :to="'/servicios/' + stage.service" class="block group flex flex-col items-center w-full">
               <div class="w-full aspect-square rounded-full overflow-hidden mb-3 relative transition-transform duration-700 group-hover:scale-110">
-                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
+                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
               </div>
               <h3 class="text-base font-semibold text-primary-700 group-hover:text-primary-600 transition-colors text-center">{{ stage.title }}</h3>
             </router-link>
@@ -127,9 +77,9 @@
         <!-- Versión tablet/desktop (sm y superior) -->
         <div class="hidden sm:flex sm:flex-wrap sm:justify-center gap-4 lg:gap-6 max-w-7xl mx-auto">
           <div v-for="(stage, index) in lifeStages" :key="`desktop-${index}`" class="flex flex-col items-center w-[calc(33.333%-0.667rem)] lg:w-[calc(20%-1.2rem)] max-w-[280px]">
-            <router-link :to="stage.route" class="block group flex flex-col items-center w-full">
+            <router-link :to="'/servicios/' + stage.service" class="block group flex flex-col items-center w-full">
               <div class="w-full aspect-square rounded-full overflow-hidden mb-3 relative transition-transform duration-700 group-hover:scale-110">
-                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
+                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
               </div>
               <h3 class="text-lg font-semibold text-primary-700 group-hover:text-primary-600 transition-colors text-center">{{ stage.title }}</h3>
             </router-link>
@@ -137,87 +87,28 @@
         </div>
 
         <div class="text-center mt-12">
-          <Button :to="{ name: 'que-ofrecemos' }" text="Ver todos los servicios" variant="teal" class="shadow-primary transform transition-all duration-300 hover:scale-105" />
+          <Button :to="{ name: 'que-ofrecemos' }" :text="page.all" variant="teal" class="shadow-primary transform transition-all duration-300 hover:scale-105" />
         </div>
       </div>
     </section>
 
     <ContactSection
-      title="Contacto"
-      subtitle="Estamos aquí para escucharte y acompañarte en tu proceso"
-      @form-submitted="handleHomeFormSubmit"
+      :title="page.contactTitle"
+      :subtitle="page.contactSubtitle"
+      :form-title="contactInfo.form.title"
     />
   </div>
 </template>
 
 <script setup>
-import { useHead } from '@vueuse/head';
+import page from '../../../content/paginas/inicio.json';
+import { InlineText } from '@/components/InlineText.js';
+import { featured, lifeStages, contactInfo } from '@/data/catalog.js';
 import Button from '@/components/Button.vue';
 import ContactSection from '@/components/ContactSection.vue';
 import SectionHeader from '@/components/SectionHeader.vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
-import mainBackgroundImg from '@/assets/images/inicio.jpg';
-
-useHead({
-  meta: [
-    { name: 'description', content: 'CODA - Clínica de Salud Mental Integral en Valencia. Psiquiatría, psicología clínica, terapia EMDR, mindfulness y salud mental perinatal. Equipo multidisciplinar especializado en el acompañamiento terapéutico para todas las etapas de la vida.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://codasaludmental.es/' }
-  ]
-});
-
-
-import imgChild from '@/assets/images/child.jpg';
-import imgTeen from '@/assets/images/teen.jpg';
-import imgAdult from '@/assets/images/adult.jpg';
-import imgPerinatal from '@/assets/images/perinatal.jpg';
-import imgThirdAge from '@/assets/images/third_age.jpg';
-import imgPsychotherapy from '@/assets/images/psychotherapy.jpg';
-import imgPsychiatry from '@/assets/images/psychiatry.jpg';
-import imgMindfulness from '@/assets/images/mindfulness.jpg';
-
-const lifeStages = [
-  {
-    title: 'Infancia',
-    alt: 'Niños jugando',
-    image: imgChild,
-    route: { name: 'servicio-detalle', params: { id: 'infancia-adolescencia' }}
-  },
-  {
-    title: 'Adolescencia',
-    alt: 'Adolescentes',
-    image: imgTeen,
-    route: { name: 'servicio-detalle', params: { id: 'infancia-adolescencia' }}
-  },
-  {
-    title: 'Adultos',
-    alt: 'Adultos',
-    image: imgAdult,
-    route: { name: 'servicio-detalle', params: { id: 'psicologia-clinica' }}
-  },
-  {
-    title: 'Perinatal',
-    alt: 'Embarazo y maternidad',
-    image: imgPerinatal,
-    route: { name: 'servicio-detalle', params: { id: 'perinatal' }}
-  },
-  {
-    title: 'Tercera edad',
-    alt: 'Adultos mayores',
-    image: imgThirdAge,
-    route: { name: 'servicio-detalle', params: { id: 'psicologia-clinica' }}
-  }
-];
-
-const handleHomeFormSubmit = () => {
-
-
-
-
-  alert('Gracias por tu mensaje. Nos pondremos en contacto contigo pronto.');
-};
 </script>
 
 <style scoped>

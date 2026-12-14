@@ -1,0 +1,18 @@
+{
+  "address": {
+    "street": "Avinguda Peris i Valero 178",
+    "postalCode": "46006",
+    "city": "Valencia"
+  },
+  "directions": "Cómo llegar:",
+  "bus": "Bus: Líneas C3, 14, 18, 19 y 40",
+  "metro": "Metro: Línea 10 (Amado Granell – Montolivet)",
+  "parking": "Aparcamiento: zona azul en Av. Peris y Valero",
+  "map": {
+    "embedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=-0.3646%2C39.4613%2C-0.3626%2C39.4623&amp;layer=mapnik&amp;marker=39.4618267%2C-0.3636078",
+    "coordinates": {
+      "lat": 39.4618267,
+      "lng": -0.3636078
+    }
+  }
+}

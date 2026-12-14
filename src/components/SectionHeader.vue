@@ -31,9 +31,10 @@ const props = defineProps({
   }
 });
 
-const { imagePath } = useResponsiveImage(props.backgroundImage);
+const { imagePath, fullFrame } = useResponsiveImage(props.backgroundImage);
 const responsiveBackgroundStyle = computed(() => ({
-  backgroundImage: `url(${imagePath.value})`
+  backgroundImage: `url(${imagePath.value})`,
+  ...(fullFrame.value ? { backgroundSize: 'contain', animation: 'none' } : {})
 }));
 </script>
 

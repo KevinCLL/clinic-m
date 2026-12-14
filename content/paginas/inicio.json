@@ -1,0 +1,79 @@
+{
+  "seo": {
+    "title": "CODA - Salud Mental Integral en Valencia | Psiquiatría y Psicología Clínica",
+    "description": "CODA - Clínica de Salud Mental Integral en Valencia. Psiquiatría, psicología clínica, terapia EMDR, mindfulness y salud mental perinatal. Equipo multidisciplinar especializado en el acompañamiento terapéutico para todas las etapas de la vida."
+  },
+  "title": "Atención integral a la Salud Mental",
+  "image": "/images/inicio.jpg",
+  "intro": [
+    "La salud mental es un estado de bienestar que permite a las personas afrontar el estrés cotidiano, desarrollar sus capacidades, aprender, trabajar y participar activamente en la comunidad. Va más allá de la simple ausencia de trastornos mentales, ya que constituye un derecho humano fundamental y un pilar clave para el desarrollo personal, social y económico. Se trata de un proceso complejo, que cada persona vive de forma única, con distintos niveles de dificultad y angustia, y con desenlaces sociales y clínicos diversos.",
+    "Nuestra forma de entender la salud mental es **integral**, contemplando a la persona en todas sus dimensiones: **biológica, psicológica, social, emocional, espiritual y cultural**.",
+    "Así pues, nuestro enfoque no está puesto solo en el tratamiento de síntomas, sino en buscar el **bienestar completo y equilibrado** de la persona. El **acompañamiento** es lo que vertebra la atención que damos, incluyendo en el proceso la **prevención**, la **promoción de la salud**, el **tratamiento** y la **rehabilitación**."
+  ],
+  "aboutTitle": "SOBRE NUESTRO NOMBRE",
+  "about": [
+    "Elegimos el nombre CODA inspirándonos en el lenguaje musical. En una partitura, la coda es la sección final de una obra: un pasaje que no se limita a concluir, sino que **aporta un cierre con sentido**, reuniendo y transformando los motivos principales de la composición.",
+    "Trasladado al ámbito de la salud mental, **la CODA simboliza la posibilidad de dar forma y significado a la propia experiencia**. En un proceso terapéutico, no se trata únicamente de \"terminar algo\", sino de poder recoger la propia historia y darle un nuevo significado que permita a la persona abrirse a una manera distinta de relacionarse consigo misma, con los demás y con su historia.",
+    "Así, la coda simboliza el acompañamiento que ofrecemos, **un espacio donde todo lo que se ha escuchado antes encuentra integración, armonía y dirección**. Al igual que en la música, este cierre no es el fin, sino que permite abrir la puerta a una nueva cadencia vital, más armónica, consciente y plena."
+  ],
+  "featuredTitle": "NUESTROS SERVICIOS",
+  "featuredSubtitle": "Descubre nuestro enfoque integral para acompañarte en tu proceso terapéutico",
+  "featured": [
+    {
+      "service": "psicologia-clinica",
+      "title": "Psicoterapia",
+      "description": "Intervención terapéutica adaptada a cada persona, con un enfoque integrador.",
+      "image": "/images/psychotherapy.jpg"
+    },
+    {
+      "service": "psiquiatria",
+      "title": "Psiquiatría",
+      "description": "Evaluación, diagnóstico y tratamiento farmacológico de trastornos mentales.",
+      "image": "/images/psychiatry.jpg"
+    },
+    {
+      "service": "mindfulness",
+      "title": "Mindfulness",
+      "description": "Aprende técnicas de atención plena para reducir el estrés, mejorar la concentración y cultivar el bienestar emocional.",
+      "image": "/images/mindfulness.jpg"
+    }
+  ],
+  "more": "Más información",
+  "all": "Ver todos los servicios",
+  "stagesTitle": "TE ACOMPAÑAMOS EN TODAS LAS ETAPAS DE LA VIDA",
+  "stagesSubtitle": "Nuestro equipo de especialistas te ofrece apoyo profesional adaptado a cada momento vital",
+  "stages": [
+    {
+      "title": "Infancia",
+      "image": "/images/child.jpg",
+      "alt": "Niños jugando",
+      "service": "infancia-adolescencia"
+    },
+    {
+      "title": "Adolescencia",
+      "image": "/images/teen.jpg",
+      "alt": "Adolescentes",
+      "service": "infancia-adolescencia"
+    },
+    {
+      "title": "Adultos",
+      "image": "/images/adult.jpg",
+      "alt": "Adultos",
+      "service": "psicologia-clinica"
+    },
+    {
+      "title": "Perinatal",
+      "image": "/images/perinatal.jpg",
+      "alt": "Embarazo y maternidad",
+      "service": "perinatal"
+    },
+    {
+      "title": "Tercera edad",
+      "image": "/images/third_age.jpg",
+      "alt": "Adultos mayores",
+      "service": "psicologia-clinica"
+    }
+  ],
+  "contactTitle": "Contacto",
+  "contactSubtitle": "Estamos aquí para escucharte y acompañarte en tu proceso"
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODA · Comparación visual</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eef4f2; color: #173c38; font: 15px/1.5 system-ui, sans-serif }
+    header { position: sticky; top: 0; z-index: 1; background: white; border-bottom: 1px solid #cde2de; padding: 14px 4vw }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; max-width: 1440px; margin: auto }
+    h1 { font-size: 19px; margin: 0 auto 0 0 }
+    a, strong { color: #007971; font-weight: 600 }
+    select { font: inherit; max-width: 100%; color: inherit; background: white; padding: 5px 8px; border: 1px solid #93b4ad; border-radius: 6px }
+    input { accent-color: #007971; width: min(230px, 42vw); vertical-align: middle }
+    .row + .row { margin-top: 10px }
+    main { position: relative; margin: 22px auto; max-width: 100%; box-shadow: 0 4px 20px #173c381c }
+    img { display: block; width: 100% }
+    #before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+    main::after { content: ''; position: absolute; top: 0; left: var(--split); height: 100%; border-left: 1px solid #00877e; pointer-events: none }
+    small { color: #526e68 }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <h1>CODA · Comparación visual</h1>
+      <select aria-label="Página" id="path"></select>
+      <select aria-label="Anchura" id="width"></select>
+      <strong id="status"></strong>
+    </div>
+    <div class="row">
+      <a id="prod" target="_blank" rel="noopener">Producción ↗</a>
+      <input id="split" type="range" min="0" max="100" value="50" aria-label="Proporción de producción visible">
+      <a id="local" target="_blank" rel="noopener">Local ↗</a>
+      <small>Desliza para comparar las capturas. Animaciones pausadas y mapa externo oculto.</small>
+    </div>
+  </header>
+  <main><img id="after" alt="Versión local"><img id="before" alt="Producción"></main>
+  <script>
+    const results = __RESULTS__
+    const get = id => document.getElementById(id)
+    for (const path of new Set(results.map(r => r.path))) get('path').add(new Option(path === '/' ? 'Inicio' : path, path))
+    for (const width of new Set(results.map(r => r.width))) get('width').add(new Option(width + ' px', width))
+    get('width').value = '1440'
+    function show() {
+      const row = results.find(item => item.path === get('path').value && item.width === Number(get('width').value))
+      const name = row.width + row.path.replaceAll('/', '-') + '.png'
+      get('before').src = 'prod/' + name
+      get('after').src = 'local/' + name
+      get('prod').href = 'https://www.codasaludmental.es' + row.path
+      get('local').href = 'http://localhost:4173' + row.path
+      get('status').textContent = row.pixels.toLocaleString('es-ES') + ' píxeles distintos' + (row.changed.length ? ' · ' + row.changed.join(', ') : '')
+      document.querySelector('main').style.width = row.width + 'px'
+      window.scrollTo(0, 0)
+    }
+    get('split').oninput = () => document.documentElement.style.setProperty('--split', get('split').value + '%')
+    get('path').onchange = get('width').onchange = show
+    get('split').oninput()
+    show()
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "yoga-trauma",
+  "title": "YOGA SENSIBLE AL TRAUMA",
+  "badge": "Yoga Sensible al Trauma",
+  "order": 20,
+  "visible": true,
+  "image": "/images/yoga_sensible.jpg",
+  "description": "Un espacio seguro y respetuoso donde lo central es la posibilidad de elegir, escuchar y sentir el propio cuerpo en el momento presente.",
+  "paragraphs": [
+    "Es una práctica especialmente diseñada para acompañar a personas que han vivido experiencias difíciles, de estrés crónico o situaciones traumáticas. A diferencia de otras formas de yoga, aquí lo central no es la forma externa de la postura, sino la posibilidad de elegir, de escuchar y de sentir el propio cuerpo en el momento presente. En este espacio se cuidan aspectos como:",
+    "o    **Seguridad y confianza**: se propone un ambiente respetuoso, predecible y amable, donde cada persona puede explorar sin exigencias.",
+    "o    **Elección y autonomía**: cada propuesta es una invitación, no una instrucción rígida, lo que permite recuperar la sensación de control sobre el propio cuerpo y sus límites.",
+    "o    **Conexión con el presente**: a través de movimientos suaves, respiración consciente y prácticas de atención, se fomenta volver poco a poco al \"aquí y ahora\".",
+    "o    **Autorregulación y autocuidado**: las sesiones ayudan a reconocer las señales internas y a cultivar recursos para gestionar emociones, tensión o ansiedad.",
+    "Más que una técnica, es un espacio terapéutico y compasivo, donde el yoga se convierte en una herramienta de acompañamiento y de reencuentro con uno mismo."
+  ],
+  "targetAudience": "Dirigido a personas que han experimentado trauma y buscan reconectar con su cuerpo de forma segura. Es recomendable estar en proceso terapéutico o haber completado un proceso previo.",
+  "professionals": [
+    "responsable-actividades"
+  ],
+  "seo": {
+    "title": "Yoga Sensible al Trauma en Valencia - CODA Salud Mental",
+    "description": "Yoga sensible al trauma en Valencia. Práctica adaptada y segura para personas que han vivido experiencias traumáticas en CODA Salud Mental."
+  }
+}

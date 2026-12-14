@@ -6,14 +6,14 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute right-10 top-1/2 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-float-right transform scale-y-[-1]" loading="lazy" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-6">CONTACTO</h2>
+        <h2 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-6">{{ page.title }}</h2>
         <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
-          Estamos aquí para ayudarte. No dudes en contactarnos para solicitar información o concertar una cita.
+          {{ page.intro }}
         </p>
 
         <div class="max-w-5xl mx-auto">
           <ContactForm
-            title="Envíanos un mensaje"
+            :title="contactInfo.form.title"
             :messageRows="isMobile ? 3 : 14"
             :showIcon="true"
             :showPrivacidad="false"
@@ -26,7 +26,8 @@
 </template>
 
 <script setup>
-import { useHead } from '@vueuse/head';
+import page from '../../../content/paginas/contacto.json';
+import { contactInfo } from '@/data/catalog.js';
 import ContactForm from '@/components/ContactForm.vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
@@ -36,14 +37,7 @@ defineOptions({
   name: 'ContactoView'
 });
 
-useHead({
-  meta: [
-    { name: 'description', content: 'Contacta con CODA Salud Mental en Valencia. Avinguda Peris i Valero 178, 46006 Valencia. Teléfono: 688 764 073. Horario: Lunes a Jueves 9:00-20:00, Viernes 9:00-14:00. Pide tu cita.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://codasaludmental.es/contacto' }
-  ]
-});
+
 
 const isMobile = ref(window.innerWidth < 768);
 

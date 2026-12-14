@@ -1,9 +1,4 @@
-const images = import.meta.glob('@/assets/images/*.{png,jpg,jpeg}', { eager: true, import: 'default' });
-
-const getImage = (name) => {
-  const key = `/src/assets/images/${name}`;
-  return images[key] || '';
-};
+const getImage = (name) => '/images/' + name;
 
 export const plantImages = {
   ramasFondoDerecha: getImage('ramas_fondo_derecha.png'),

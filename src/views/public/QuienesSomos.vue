@@ -1,18 +1,8 @@
 <template>
   <div class="overflow-hidden">
 
-    <SectionHeader title="Sobre Nosotras" :backgroundImage="quienesSomosImg">
-      <p class="text-justify">
-        En nuestra Clínica de Salud Mental somos un <strong>equipo interdisciplinar</strong> compuesto por profesionales con formación especializada en salud mental (psiquiatría y psicologías clínicas). Acompañamos a personas en todas las etapas de la vida, teniendo en cuenta su individualidad, acordando los objetivos de tratamiento de forma conjunta.
-      </p>
-
-      <p class="text-justify">
-        <strong>Entendemos la salud mental no solo como la ausencia de enfermedad</strong>, sino como un estado de bienestar que permite a la persona desarrollar sus capacidades, relacionarse, trabajar, aprender y disfrutar de su vida. Por eso, además del <strong>tratamiento</strong> de los problemas de salud mental, también <strong>apostamos por la promoción activa del bienestar y la prevención</strong>, a través de actividades grupales, talleres y propuestas que fomenten la conciencia, la reflexión y el autocuidado.
-      </p>
-
-      <p class="text-justify">
-        Creemos en la importancia de crear un <strong>espacio de encuentro en el que cualquier persona pueda sentirse segura, aceptada y acompañada</strong>, contemplando la diversidad de cada persona (sexual, de género, raza, etnia, creencias religiosas, modelos relacionales, diversidad funcional, estilo de vida...) y sus vivencias subjetivas.
-      </p>
+    <SectionHeader :title="page.title" :backgroundImage="page.image">
+      <p v-for="(text, i) in page.intro" :key="i" class="text-justify"><InlineText :text="text" /></p>
     </SectionHeader>
 
     <section class="py-8 md:py-12 bg-gray-50 relative overflow-hidden">
@@ -20,58 +10,25 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute left-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-breeze-reverse" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8">PILARES DEL PROYECTO</h2>
+        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-8">{{ page.pillarsTitle }}</h2>
 
         <div class="max-w-4xl mx-auto mb-8">
           <div class="bg-white rounded-xl shadow-soft overflow-hidden p-6">
-            <h3 class="text-xl md:text-2xl font-bold text-center text-primary-600 uppercase mb-6" style="font-family: 'Montserrat', sans-serif;">UNA MIRADA INTEGRAL QUE PONE EN EL CENTRO A LA PERSONA</h3>
+            <h3 class="text-xl md:text-2xl font-bold text-center text-primary-600 uppercase mb-6" style="font-family: 'Montserrat', sans-serif;">{{ page.focusTitle }}</h3>
             <p class="text-gray-700 text-justify text-base md:text-lg">
-              Atendemos a las personas desde una mirada integral, considerando a cada una en todas sus dimensiones: biológica, psicológica, social, relacional y espiritual. Atender la salud mental desde una perspectiva integral significa tener en cuenta no solo los síntomas o diagnósticos, sino también el contexto de vida, la historia personal, las relaciones, los recursos internos y externos de cada persona y su forma única de experimentar el malestar o el bienestar.
+              <InlineText :text="page.focus" />
             </p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
 
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden hover:shadow-primary-lg transition-all duration-300 transform hover:-translate-y-1">
+          <div v-for="(pillar, i) in page.pillars" :key="i" class="bg-white rounded-xl shadow-soft overflow-hidden hover:shadow-primary-lg transition-all duration-300 transform hover:-translate-y-1">
             <div class="bg-primary-600 text-white py-3 px-4 rounded-lg mb-4">
-              <h3 class="text-xl font-bold text-center uppercase">VÍNCULO TERAPÉUTICO</h3>
+              <h3 class="text-xl font-bold text-center uppercase">{{ pillar.title }}</h3>
             </div>
             <div class="px-6 pb-6">
-              <p class="text-gray-700 text-base md:text-lg leading-relaxed mb-4 text-justify">
-                Ponemos en el centro la atención a la persona, considerando que lo más importante es el <strong>vínculo</strong>, es decir, la <strong>relación de confianza, empatía y respeto</strong> mutuo que establecemos entre terapeuta y paciente.
-              </p>
-              <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
-                <strong>Acompañamos cada proceso desde el respeto, la empatía y la colaboración</strong>, concibiendo a la persona que tenemos delante como un todo, reconociendo su complejidad y unicidad y atendiendo a sus preferencias, prioridades y necesidades.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden hover:shadow-primary-lg transition-all duration-300 transform hover:-translate-y-1">
-            <div class="bg-primary-600 text-white py-3 px-4 rounded-lg mb-4">
-              <h3 class="text-xl font-bold text-center uppercase">EQUIPO</h3>
-            </div>
-            <div class="px-6 pb-6">
-              <p class="text-gray-700 text-base md:text-lg leading-relaxed mb-4 text-justify">
-                Nuestro <strong>abordaje clínico es integrativo</strong>. Aunque cada profesional del equipo se ha formado en una o varias corrientes psicoterapéuticas, compartimos una forma de trabajar que <strong>combina herramientas de distintos modelos terapéuticos</strong>, siempre desde una <strong>mirada amplia, flexible y basada en la evidencia científica</strong> que nos permite adaptar la intervención a las necesidades de cada persona.
-              </p>
-              <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
-                <strong>Trabajamos en equipo</strong>, seguimos en formación continua y nos supervisamos para profundizar y ampliar nuestra comprensión de las personas a las que acompañamos.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl shadow-soft overflow-hidden hover:shadow-primary-lg transition-all duration-300 transform hover:-translate-y-1">
-            <div class="bg-primary-600 text-white py-3 px-4 rounded-lg mb-4">
-              <h3 class="text-xl font-bold text-center uppercase">PERSPECTIVA INTEGRADORA</h3>
-            </div>
-            <div class="px-6 pb-6">
-              <p class="text-gray-700 text-base leading-relaxed mb-4 text-justify">
-                Desde una perspectiva integradora, apostamos por una <strong>atención coordinada y continua</strong>, que ponga en diálogo a los <strong>distintos profesionales</strong> implicados en el cuidado de la salud mental y también que incluya y acompañe a las <strong>familias</strong>.
-              </p>
-              <p class="text-gray-700 text-base md:text-lg leading-relaxed text-justify">
-                <strong>Trabajamos en red</strong> para evitar la fragmentación del cuidado y facilitar el acceso a diferentes niveles de atención, asegurando que las personas se sientan acompañadas de forma coherente y sostenida en su proceso.
-              </p>
+              <p v-for="(text, j) in pillar.paragraphs" :key="j" class="text-gray-700 text-base leading-relaxed text-justify" :class="{ 'mb-4': j < pillar.paragraphs.length - 1, 'md:text-lg': i !== 2 || j !== 0 }"><InlineText :text="text" /></p>
             </div>
           </div>
         </div>
@@ -84,7 +41,7 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute left-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-breeze-reverse" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">CONOCE A NUESTRO EQUIPO</h2>
+        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ page.teamTitle }}</h2>
 
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-wrap justify-center gap-8">
@@ -106,24 +63,13 @@
 </template>
 
 <script setup>
-import { useHead } from '@vueuse/head';
+import page from '../../../content/paginas/quienes-somos.json';
+import { InlineText } from '@/components/InlineText.js';
+import { teamMembers } from '@/data/catalog.js';
 import TeamCard from '@/components/TeamCard.vue';
 import SectionHeader from '@/components/SectionHeader.vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
-import quienesSomosImg from '@/assets/images/quienes_somos.jpg';
-
-useHead({
-  meta: [
-    { name: 'description', content: 'Equipo de profesionales de CODA Salud Mental en Valencia: Marta Sánchez Llorens, Mara Descalzo Cabadés, Elvira García Trilles, Irene Saiz Arnedo, Diego Scaraffia, Esther Martínez Roca y Ana González Valeiras. Psiquiatras, psicólogas clínicas y especialistas en bienestar.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://codasaludmental.es/quienes-somos' }
-  ]
-});
-import { getTeamMembersWithSpecialtyColors } from '@/data/team.js';
-
-const teamMembers = getTeamMembersWithSpecialtyColors();
 </script>
 
 <style scoped>

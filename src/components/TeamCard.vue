@@ -17,7 +17,7 @@
           :key="specialty.id"
           :to="specialty.link"
           class="inline-block px-3 py-1 rounded-full text-sm font-medium specialty-badge transition-all hover:opacity-90"
-          :data-specialty="specialty.id"
+          :style="{ backgroundColor: specialty.color }"
         >
           {{ specialty.name }}
         </router-link>
@@ -61,58 +61,7 @@ defineProps({
   color: var(--primary-800);
 }
 
-.specialty-badge[data-specialty="psiquiatria"] {
-  background-color: var(--specialty-psiquiatria);
-  color: white;
-}
-
-.specialty-badge[data-specialty="psicologia-clinica"] {
-  background-color: var(--specialty-psicologia-clinica);
-  color: white;
-}
-
-.specialty-badge[data-specialty="infancia-adolescencia"] {
-  background-color: var(--specialty-infancia-adolescencia);
-  color: white;
-}
-
-.specialty-badge[data-specialty="perinatal"] {
-  background-color: var(--specialty-perinatal);
-  color: white;
-}
-
-.specialty-badge[data-specialty="terapia-emdr"] {
-  background-color: var(--specialty-emdr);
-  color: white;
-}
-
-.specialty-badge[data-specialty="mindfulness"] {
-  background-color: var(--specialty-mindfulness);
-  color: white;
-}
-
-.specialty-badge[data-specialty="actividades"] {
-  background-color: var(--secondary-600);
-  color: white;
-}
-
-.specialty-badge[data-specialty="grupos-mindfulness"] {
-  background-color: var(--secondary-600);
-  color: white;
-}
-
-.specialty-badge[data-specialty="retiros"] {
-  background-color: var(--secondary-600);
-  color: white;
-}
-
-.specialty-badge[data-specialty="yoga"] {
-  background-color: var(--secondary-600);
-  color: white;
-}
-
-.specialty-badge[data-specialty="yoga-trauma"] {
-  background-color: var(--secondary-600);
+.specialty-badge {
   color: white;
 }
 </style>

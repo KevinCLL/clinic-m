@@ -1,0 +1,11 @@
+{
+  "id": "elvira-garcia",
+  "name": "Elvira García Trilles",
+  "role": "Psicóloga clínica",
+  "image": "/images/foto_corporativa_elvira.jpg",
+  "order": 30,
+  "visible": true,
+  "physician": false,
+  "specialtySummary": "Psicología Clínica · Terapia EMDR",
+  "activitySummary": "Sin asignar"
+}

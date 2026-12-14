@@ -1,11 +1,8 @@
 <template>
   <div class="overflow-hidden">
 
-    <SectionHeader title="Nuestro Espacio" :backgroundImage="nuestroEspacioImg">
-      <p class="text-justify">
-        En nuestra clínica, entendemos que <strong>el entorno juega un papel crucial en el bienestar emocional</strong> de las personas que nos consultan.
-        Por eso, hemos diseñado cada espacio para crear un <strong>ambiente de seguridad y calidez</strong> que promueva la relajación y <strong>reduzca el estrés</strong>. Utilizamos colores suaves y naturales, iluminación adecuada, materiales orgánicos y elementos naturales como plantas para generar una sensación de tranquilidad y conexión.
-      </p>
+    <SectionHeader :title="page.title" :backgroundImage="page.image">
+      <p v-for="(text, i) in page.intro" :key="i" class="text-justify"><InlineText :text="text" /></p>
     </SectionHeader>
 
 
@@ -13,124 +10,40 @@
       <ResponsiveImage :src="plantImages.ramasFondoDerecha" alt="" img-class="absolute right-0 top-40 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-pulse-slow z-0" loading="lazy" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-12">NUESTRAS INSTALACIONES</h2>
+        <h2 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-12">{{ page.roomsTitle }}</h2>
 
 
-        <div class="max-w-6xl mx-auto facility-item relative z-20">
-          <div class="flex flex-col md:flex-row items-center">
-            <div class="facility-image-wrapper group">
-              <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                <ResponsiveImage :src="zonaEsperaImg" alt="Zona de Espera" img-class="facility-image" loading="lazy" />
+        <template v-for="(room, i) in page.rooms" :key="i">
+          <ResponsiveImage v-if="i === 1" :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute -left-10 top-[300px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-sway-subtle z-0" loading="lazy" />
+          <ResponsiveImage v-if="i === 3" :src="plantImages.ramasFondoDerecha" alt="" img-class="absolute -right-10 top-[700px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-sway-subtle-reverse z-0" loading="lazy" />
+          <ResponsiveImage v-if="i === 4" :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute -left-10 bottom-[200px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-float-subtle z-0" loading="lazy" />
+          <div class="max-w-6xl mx-auto facility-item relative z-20">
+            <div class="flex flex-col items-center" :class="i % 2 ? 'md:flex-row-reverse relative' : 'md:flex-row'">
+              <div class="facility-image-wrapper group" :class="{ 'md:pl-8': i % 2 }">
+                <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
+                  <ResponsiveImage :src="room.image" :alt="room.alt" img-class="facility-image" loading="lazy" />
+                </div>
+              </div>
+              <div class="facility-content" :class="{ 'md:pr-8': i % 2 }" :data-aos="i % 2 ? 'fade-right' : 'fade-left'">
+                <h3 class="facility-title text-primary">{{ room.title }}</h3>
+                <p class="text-gray-700 facility-description text-justify">
+                  {{ room.description }}
+                </p>
               </div>
             </div>
-            <div class="facility-content" data-aos="fade-left">
-              <h3 class="facility-title text-primary">Zona de Espera</h3>
-              <p class="text-gray-700 facility-description text-justify">
-                Un espacio diseñado para tu comodidad mientras aguardas tu sesión. Con asientos confortables, iluminación natural y un ambiente tranquilo, nuestra zona de espera te invita a relajarte y prepararte mentalmente para tu consulta en un entorno sereno y acogedor.
-              </p>
-            </div>
           </div>
-        </div>
-
-
-        <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute -left-10 top-[300px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-sway-subtle z-0" loading="lazy" />
-
-        <div class="max-w-6xl mx-auto facility-item relative z-20">
-          <div class="flex flex-col md:flex-row-reverse items-center relative">
-            <div class="facility-image-wrapper group md:pl-8">
-              <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                <ResponsiveImage :src="salaTerapiaImg" alt="Sala de terapia" img-class="facility-image" loading="lazy" />
-              </div>
-            </div>
-            <div class="facility-content md:pr-8" data-aos="fade-right">
-              <h3 class="facility-title text-primary">Sala de Terapia</h3>
-              <p class="text-gray-700 facility-description text-justify">
-                Nuestras salas de terapia individual están diseñadas para proporcionar un ambiente íntimo y seguro donde puedas expresarte con total libertad y confianza. Con aislamiento acústico, mobiliario confortable y una iluminación cuidadosamente seleccionada, creamos el entorno perfecto para el proceso terapéutico.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-
-        <div class="max-w-6xl mx-auto facility-item relative z-20">
-          <div class="flex flex-col md:flex-row items-center">
-            <div class="facility-image-wrapper group">
-              <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                <ResponsiveImage :src="espacioInfantojuvenilImg" alt="Sala infantil" img-class="facility-image" loading="lazy" />
-              </div>
-            </div>
-            <div class="facility-content" data-aos="fade-left">
-              <h3 class="facility-title text-primary">Espacio Infantojuvenil</h3>
-              <p class="text-gray-700 facility-description text-justify">
-                Un ambiente colorido y adaptado para los más pequeños, con materiales y juegos terapéuticos que facilitan la expresión y el desarrollo de habilidades socioemocionales. El espacio está especialmente diseñado para que niños y adolescentes se sientan cómodos y tengan juegos, materiales y recursos adaptados a su momento evolutivo.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-        <ResponsiveImage :src="plantImages.ramasFondoDerecha" alt="" img-class="absolute -right-10 top-[700px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-sway-subtle-reverse z-0" loading="lazy" />
-
-        <div class="max-w-6xl mx-auto facility-item relative z-20">
-          <div class="flex flex-col md:flex-row-reverse items-center relative">
-            <div class="facility-image-wrapper group md:pl-8">
-              <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                <ResponsiveImage :src="salaGrupalImg" alt="Sala de terapia grupal" img-class="facility-image" loading="lazy" />
-              </div>
-            </div>
-            <div class="facility-content md:pr-8" data-aos="fade-right">
-              <h3 class="facility-title text-primary">Sala grupal</h3>
-              <p class="text-gray-700 facility-description text-justify">
-                Espacio amplio y versátil para sesiones grupales, talleres de mindfulness, práctica de yoga… diseñado para fomentar la interacción y el aprendizaje compartido. Equipado con todo lo necesario para diversas dinámicas terapéuticas y formativas.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-        <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute -left-10 bottom-[200px] w-48 md:w-64 lg:w-80 h-auto opacity-7 pointer-events-none animate-float-subtle z-0" loading="lazy" />
-
-        <div class="max-w-6xl mx-auto facility-item relative z-20">
-          <div class="flex flex-col md:flex-row items-center">
-            <div class="facility-image-wrapper group">
-              <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                <ResponsiveImage :src="fachadaImg" alt="Exterior" img-class="facility-image" loading="lazy" />
-              </div>
-            </div>
-            <div class="facility-content" data-aos="fade-left">
-              <h3 class="facility-title text-primary">Exterior</h3>
-              <p class="text-gray-700 facility-description text-justify">
-                La fachada y entrada a nuestra clínica, con acceso adaptado y un diseño que refleja la calidez y profesionalidad que encontrarás en nuestro interior. Nuestra ubicación ofrece comodidad y accesibilidad para todos nuestros visitantes.
-              </p>
-            </div>
-          </div>
-        </div>
+        </template>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { useHead } from '@vueuse/head';
+import page from '../../../content/paginas/nuestro-espacio.json';
+import { InlineText } from '@/components/InlineText.js';
 import SectionHeader from '@/components/SectionHeader.vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
-import nuestroEspacioImg from '@/assets/images/nuestro_espacio.jpg';
-
-useHead({
-  meta: [
-    { name: 'description', content: 'Conoce las instalaciones de CODA Salud Mental en Valencia. Espacios cálidos y acogedores diseñados para tu bienestar: salas de terapia individual, sala grupal, espacio infantojuvenil y zona de espera.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://codasaludmental.es/nuestro-espacio' }
-  ]
-});
-import zonaEsperaImg from '@/assets/images/zona_espera.jpg';
-import salaTerapiaImg from '@/assets/images/sala_terapia.jpg';
-import espacioInfantojuvenilImg from '@/assets/images/espacio_infantojuvenil.jpg';
-import salaGrupalImg from '@/assets/images/sala_grupal.jpg';
-import fachadaImg from '@/assets/images/fachada.jpg';
 </script>
 
 <style scoped>

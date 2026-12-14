@@ -1,0 +1,11 @@
+{
+  "id": "responsable-actividades",
+  "name": "Ana González Valeiras",
+  "role": "Profesora de Yoga",
+  "image": "/images/foto_corporativa_ana.jpg",
+  "order": 70,
+  "visible": true,
+  "physician": false,
+  "specialtySummary": "Sin asignar",
+  "activitySummary": "Yoga · Yoga Sensible al Trauma · Retiros"
+}

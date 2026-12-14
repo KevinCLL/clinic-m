@@ -1,14 +1,14 @@
 <template>
-  <div class="overflow-hidden">
+  <div v-if="activity" class="overflow-hidden">
 
     <section class="relative py-12 md:py-16 bg-gradient-to-br from-secondary-50 to-white overflow-hidden">
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda2" alt="" img-class="absolute left-0 top-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-sway" loading="lazy" />
       <ResponsiveImage :src="plantImages.ramasFondoDerecha2" alt="" img-class="absolute right-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-sway-delayed" loading="lazy" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h1 class="text-3xl md:text-4xl font-bold text-center text-secondary-800 mb-6">{{ actividadActual.titulo }}</h1>
+        <h1 class="text-3xl md:text-4xl font-bold text-center text-secondary-800 mb-6">{{ activity.title }}</h1>
         <p class="text-center text-gray-700 max-w-3xl mx-auto text-lg leading-relaxed">
-          {{ actividadActual.descripcionCorta }}
+          {{ activity.description }}
         </p>
       </div>
     </section>
@@ -24,11 +24,10 @@
 
             <div class="md:w-2/3">
               <div class="bg-white rounded-xl shadow-soft p-8 mb-8">
-                <h2 class="text-2xl md:text-3xl font-bold text-secondary-700 mb-6">¿En qué consiste esta actividad?</h2>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary-700 mb-6">{{ page.what }}</h2>
 
                 <div class="prose prose-lg max-w-none text-gray-700">
-                  <p v-for="(parrafo, index) in actividadActual.contenido" :key="index" class="mb-4 text-justify" v-html="parrafo">
-                  </p>
+                  <p v-for="(parrafo, index) in activity.paragraphs" :key="index" class="mb-4 text-justify" ><InlineText :text="parrafo" /></p>
                 </div>
               </div>
 
@@ -40,10 +39,10 @@
 
 
 
-              <div class="bg-white rounded-xl shadow-soft p-6 mb-6">
-                <h3 class="text-xl font-bold text-secondary-700 mb-4">Responsables</h3>
+              <div v-if="activity.team.length" class="bg-white rounded-xl shadow-soft p-6 mb-6">
+                <h3 class="text-xl font-bold text-secondary-700 mb-4">{{ page.responsible }}</h3>
                 <ul class="space-y-3">
-                  <li v-for="responsable in actividadActual.responsables" :key="responsable.name" class="flex items-center">
+                  <li v-for="responsable in activity.team" :key="responsable.name" class="flex items-center">
                     <div class="flex-shrink-0 h-5 w-5 text-secondary-500 mr-2">
                       <i class="fas fa-user"></i>
                     </div>
@@ -57,14 +56,14 @@
 
 
               <div class="bg-white rounded-xl shadow-soft p-6">
-                <h3 class="text-xl font-bold text-secondary-700 mb-4">¿A quién va dirigido?</h3>
-                <p class="text-gray-700 mb-4 text-justify">{{ actividadActual.destinatarios }}</p>
+                <h3 class="text-xl font-bold text-secondary-700 mb-4">{{ page.audience }}</h3>
+                <p class="text-gray-700 mb-4 text-justify">{{ activity.targetAudience }}</p>
 
                 <div class="space-y-3 mt-6">
-                  <h4 class="font-medium text-secondary-600">¿Quieres participar?</h4>
-                  <p class="text-gray-600 text-sm mb-4">Reserva tu plaza o solicita más información</p>
+                  <h4 class="font-medium text-secondary-600">{{ page.participate }}</h4>
+                  <p class="text-gray-600 text-sm mb-4">{{ page.reserve }}</p>
                   <router-link to="/contacto" class="inline-block w-full py-2 bg-secondary-600 text-white font-medium rounded-lg text-center hover:bg-secondary-700 transition-colors duration-300">
-                    Contactar ahora
+                    {{ page.contact }}
                   </router-link>
                 </div>
               </div>
@@ -77,65 +76,23 @@
 
     <InfoComponent
       colorTheme="secondary"
-      message="Descubre todas nuestras actividades para mejorar tu bienestar"
+      :message="page.info"
     />
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue';
-import { useHead } from '@vueuse/head';
-import { useRoute } from 'vue-router';
-import InfoComponent from '@/components/InfoComponent.vue';
-import ResponsiveImage from '@/components/ResponsiveImage.vue';
-import { plantImages } from '@/assets/plantImages.js';
-import { getActivityWithResponsables } from '@/data/activities.js';
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { activities } from '@/data/catalog.js'
+import { InlineText } from '@/components/InlineText.js'
+import page from '../../../content/paginas/actividades.json'
+import InfoComponent from '@/components/InfoComponent.vue'
+import ResponsiveImage from '@/components/ResponsiveImage.vue'
+import { plantImages } from '@/assets/plantImages.js'
 
-
-defineOptions({
-  name: 'ActividadDetalleView'
-});
-
-const route = useRoute();
-const actividadId = route.params.id;
-
-const activityMetaDescriptions = {
-  'yoga': 'Yoga terapéutico en Valencia. Hatha Yoga, yoga adaptado y yoga para niños/as y adolescentes en CODA Salud Mental.',
-  'yoga-trauma': 'Yoga sensible al trauma en Valencia. Práctica adaptada y segura para personas que han vivido experiencias traumáticas en CODA Salud Mental.',
-  'mindfulness': 'Grupos de mindfulness en Valencia. Practica la atención plena en grupo con profesionales especializados en CODA Salud Mental.',
-  'retiros': 'Retiros de mindfulness y bienestar organizados por CODA Salud Mental Valencia. Experiencias de desconexión y crecimiento personal.'
-};
-
-useHead({
-  meta: [
-    { name: 'description', content: activityMetaDescriptions[actividadId] || 'Actividades de bienestar en CODA Salud Mental Valencia.' }
-  ],
-  link: [
-    { rel: 'canonical', href: `https://codasaludmental.es/actividades/${actividadId}` }
-  ]
-});
-
-
-const actividadActual = computed(() => {
-  const activityData = getActivityWithResponsables(actividadId);
-
-  if (!activityData) {
-    return {
-      titulo: 'Actividad no encontrada',
-      descripcionCorta: 'La actividad solicitada no está disponible.',
-      contenido: ['Lo sentimos, la actividad solicitada no está disponible actualmente.'],
-      responsables: []
-    };
-  }
-
-  return {
-    titulo: activityData.title,
-    descripcionCorta: activityData.shortDescription,
-    contenido: activityData.content,
-    responsables: activityData.responsables,
-    destinatarios: activityData.targetAudience
-  };
-});
+const route = useRoute()
+const activity = computed(() => activities.find(item => item.id === route.params.id))
 </script>
 
 <style scoped>

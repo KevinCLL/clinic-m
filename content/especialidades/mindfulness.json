@@ -1,0 +1,46 @@
+{
+  "id": "mindfulness",
+  "title": "Mindfulness",
+  "cardTitle": "MINDFULNESS",
+  "badge": "Mindfulness",
+  "order": 50,
+  "visible": true,
+  "color": "mindfulness",
+  "description": "Prácticas de atención plena para reducir el estrés y mejorar la salud mental.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio de Mindfulness?",
+  "paragraphs": [
+    "Ofrecemos programas de entrenamiento en mindfulness (atención plena) dirigidos a personas que deseen mejorar su bienestar emocional, reducir el estrés y cultivar una mayor conexión consigo mismas.",
+    "Mindfulness es una práctica avalada científicamente que ayuda a desarrollar la capacidad de vivir en el presente, con una actitud de aceptación y sin juicio. Está especialmente indicado para problemas como ansiedad, estrés crónico, dolor persistente, insomnio, y también como complemento en procesos psicoterapéuticos.",
+    "Nuestros programas se adaptan a diferentes niveles de experiencia y pueden realizarse individualmente o en grupo. Además de poder integrarlo en la psicoterapia individual, también ofrecemos grupos de iniciación y trabajamos con protocolos estructurados (como MBCT o MSC)."
+  ],
+  "characteristics": [
+    "Entrenamiento progresivo en atención plena.",
+    "Reducción de estrés y mejora del bienestar.",
+    "Prácticas formales e informales adaptadas a la vida cotidiana.",
+    "Integración con procesos psicoterapéuticos o médicos.",
+    "Modalidades individuales o grupales.",
+    "Seguimiento para integrar la práctica a largo plazo."
+  ],
+  "professionals": [
+    "marta-sanchez"
+  ],
+  "area": "adultos",
+  "faqs": [
+    {
+      "pregunta": "¿Qué es exactamente el mindfulness y para qué sirve?",
+      "respuesta": "Mindfulness es la capacidad de prestar atención plena al momento presente, con aceptación y sin juicio. Se ha demostrado eficaz para reducir el estrés, mejorar la regulación emocional y aumentar el bienestar general."
+    },
+    {
+      "pregunta": "¿Necesito tener experiencia previa para participar en los programas?",
+      "respuesta": "No, no es necesario. Ofrecemos programas adaptados tanto para principiantes como para personas con experiencia en meditación. Se empieza con prácticas muy sencillas que se integran progresivamente en la vida diaria."
+    },
+    {
+      "pregunta": "¿El mindfulness sustituye a una terapia psicológica o médica?",
+      "respuesta": "No necesariamente. El mindfulness puede ser un excelente complemento a una psicoterapia o tratamiento médico, pero no sustituye un abordaje clínico cuando este es necesario. Evaluamos cada caso para asegurar la intervención más adecuada."
+    }
+  ],
+  "seo": {
+    "title": "Mindfulness en Valencia - CODA Salud Mental",
+    "description": "Mindfulness en Valencia. Programas de atención plena para reducir el estrés y mejorar el bienestar emocional en CODA Salud Mental."
+  }
+}

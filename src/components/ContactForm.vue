@@ -21,32 +21,32 @@
 
 
       <div class="bg-primary-50 p-4 text-sm text-primary-800">
-        <h4 class="font-bold mb-1 text-primary-800">Cómo llegar:</h4>
+        <h4 class="font-bold mb-1 text-primary-800">{{ contactInfo.directions }}</h4>
         <ul class="space-y-1">
           <li class="flex items-start">
             <div class="flex-shrink-0 h-4 w-4 text-primary-600 mr-1 mt-0.5">
               <i class="fas fa-bus"></i>
             </div>
-            <span>Bus: Líneas C3, 14, 18, 19 y 40</span>
+            <span>{{ contactInfo.bus }}</span>
           </li>
           <li class="flex items-start">
             <div class="flex-shrink-0 h-4 w-4 text-primary-600 mr-1 mt-0.5">
               <i class="fas fa-subway"></i>
             </div>
-            <span>Metro: Línea 10 (Amado Granell – Montolivet)</span>
+            <span>{{ contactInfo.metro }}</span>
           </li>
           <li class="flex items-start">
             <div class="flex-shrink-0 h-4 w-4 text-primary-600 mr-1 mt-0.5">
               <i class="fas fa-car"></i>
             </div>
-            <span>Aparcamiento: zona azul en Av. Peris y Valero</span>
+            <span>{{ contactInfo.parking }}</span>
           </li>
         </ul>
       </div>
 
 
       <div class="bg-primary-600 text-white p-4 lg:p-6 flex-grow rounded-b-xl">
-        <h2 class="text-xl font-bold mb-4">Contacto</h2>
+        <h2 class="text-xl font-bold mb-4">{{ contactInfo.contact }}</h2>
 
         <div class="mb-4 space-y-2 text-sm">
           <div class="flex items-center">
@@ -65,15 +65,11 @@
           </div>
         </div>
 
-        <h3 class="text-lg font-bold mb-2">Horario</h3>
+        <h3 class="text-lg font-bold mb-2">{{ contactInfo.hours }}</h3>
         <div class="mb-6 space-y-1 text-sm">
-          <div class="flex justify-between">
-            <span>Lunes a Jueves</span>
-            <span>9:00 - 20:00</span>
-          </div>
-          <div class="flex justify-between">
-            <span>Viernes</span>
-            <span>9:00 - 14:00</span>
+          <div v-for="row in contactInfo.schedule" :key="row.label" class="flex justify-between">
+            <span>{{ row.label }}</span>
+            <span>{{ row.opens.replace(/^0/, '') }} - {{ row.closes.replace(/^0/, '') }}</span>
           </div>
         </div>
 
@@ -90,13 +86,13 @@
 
 
     <div class="bg-white p-6 lg:p-8 lg:w-2/3">
-      <h2 class="text-xl font-bold text-primary-800 mb-6">{{ title || 'Envíanos un mensaje' }}</h2>
+      <h2 class="text-xl font-bold text-primary-800 mb-6">{{ title || contactInfo.form.title }}</h2>
 
       <form ref="contactForm" action="https://formsubmit.co/info@codasaludmental.es" method="POST" @submit="handleSubmit" class="space-y-4">
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label for="nombre" class="block text-sm text-gray-600 mb-1">Nombre</label>
+            <label for="nombre" class="block text-sm text-gray-600 mb-1">{{ contactInfo.form.firstName }}</label>
             <input
               type="text"
               id="nombre"
@@ -106,7 +102,7 @@
             >
           </div>
           <div>
-            <label for="apellidos" class="block text-sm text-gray-600 mb-1">Apellidos</label>
+            <label for="apellidos" class="block text-sm text-gray-600 mb-1">{{ contactInfo.form.lastName }}</label>
             <input
               type="text"
               id="apellidos"
@@ -119,7 +115,7 @@
 
 
         <div>
-          <label for="email" class="block text-sm text-gray-600 mb-1">Email *</label>
+          <label for="email" class="block text-sm text-gray-600 mb-1">{{ contactInfo.form.email }}</label>
           <input
             type="email"
             id="email"
@@ -132,7 +128,7 @@
 
 
         <div>
-          <label for="mensaje" class="block text-sm text-gray-600 mb-1">Mensaje</label>
+          <label for="mensaje" class="block text-sm text-gray-600 mb-1">{{ contactInfo.form.message }}</label>
           <textarea
             id="mensaje"
             name="mensaje"
@@ -153,7 +149,7 @@
           type="submit"
           class="w-full py-3 bg-primary-600 text-white font-medium rounded-lg hover:bg-primary-700 transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 cursor-pointer"
         >
-          Enviar
+          {{ contactInfo.form.send }}
           <i v-if="showIcon" class="fas fa-paper-plane ml-2"></i>
         </button>
       </form>
@@ -166,8 +162,8 @@
           <div class="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
             <i class="fas fa-check text-green-600 text-2xl"></i>
           </div>
-          <h3 class="text-xl font-bold text-gray-800 mb-2">¡Mensaje enviado!</h3>
-          <p class="text-gray-600">Gracias por contactarnos. Nos pondremos en contacto contigo pronto.</p>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">{{ contactInfo.form.success }}</h3>
+          <p class="text-gray-600">{{ contactInfo.form.thanks }}</p>
         </div>
       </div>
     </div>
@@ -175,8 +171,8 @@
 </template>
 
 <script setup>
-import { ref, defineProps, defineEmits, onMounted } from 'vue';
-import { contactInfo } from '@/data/contactInfo.js';
+import { ref, onMounted } from 'vue';
+import { contactInfo } from '@/data/catalog.js';
 
 
 defineProps({
@@ -212,7 +208,12 @@ const form = ref({
   privacidad: false
 });
 
-const handleSubmit = () => {
+const handleSubmit = (event) => {
+  if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
+    event.preventDefault()
+    alert('Vista previa local. No se ha enviado el mensaje.')
+    return
+  }
 
 
 

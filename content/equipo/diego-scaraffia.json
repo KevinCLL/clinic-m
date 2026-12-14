@@ -1,0 +1,12 @@
+{
+  "id": "diego-scaraffia",
+  "name": "Diego Scaraffia",
+  "role": "Psicólogo clínico",
+  "image": "/images/foto_corporativa_diego.jpg",
+  "linkedin": "https://www.linkedin.com/in/diegoscaraffia/",
+  "order": 50,
+  "visible": true,
+  "physician": false,
+  "specialtySummary": "Psicología Clínica",
+  "activitySummary": "Sin asignar"
+}

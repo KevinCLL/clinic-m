@@ -1,266 +1,105 @@
-import sharp from 'sharp';
-import { promises as fs } from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { argv } from 'node:process'
+import { pathToFileURL } from 'node:url'
+import sharp from 'sharp'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// Only the exact files from the visually approved version may reuse their old variants.
+const approved = JSON.parse(readFileSync(new URL('./approved-images.json', import.meta.url)))
+const sourceDir = 'src/assets/images'
+const outputDir = 'src/assets/generated'
 
-const IMAGE_SIZES = {
-  'main_background.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-  'nuestro_espacio.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-  'que_ofrecemos.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-  'quienes_somos.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-  'inicio.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-
-  'psychotherapy.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'psychiatry.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'mindfulness.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-
-  'child.jpg': {
-    desktop: { width: 600, height: 600 },
-    mobile: { width: 300, height: 300 }
-  },
-  'teen.jpg': {
-    desktop: { width: 600, height: 600 },
-    mobile: { width: 300, height: 300 }
-  },
-  'adult.jpg': {
-    desktop: { width: 600, height: 600 },
-    mobile: { width: 300, height: 300 }
-  },
-  'perinatal.jpg': {
-    desktop: { width: 600, height: 600 },
-    mobile: { width: 300, height: 300 }
-  },
-  'third_age.jpg': {
-    desktop: { width: 600, height: 600 },
-    mobile: { width: 300, height: 300 }
-  },
-
-  'sala_terapia.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'espacio_infantil.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'terapia_grupal.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'exterior.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'recepcion.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'sala_espera.png': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-
-  'zona_espera.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'sala_terapia.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'espacio_infantojuvenil.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'sala_grupal.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-  'fachada.jpg': {
-    desktop: { width: 800, height: 600 },
-    mobile: { width: 400, height: 300 }
-  },
-
-  'grupos_mindfulness.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'yoga.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'yoga_sensible.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'retiros.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'otras_actividades.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-
-  'ramas_fondo_derecha.png': {
-    desktop: { width: 400, height: 600 },
-    mobile: { width: 200, height: 300 }
-  },
-  'ramas_fondo_derecha_2.png': {
-    desktop: { width: 400, height: 600 },
-    mobile: { width: 200, height: 300 }
-  },
-  'ramas_fondo_izquierda.png': {
-    desktop: { width: 400, height: 600 },
-    mobile: { width: 200, height: 300 }
-  },
-  'ramas_fondo_izquierda_2.png': {
-    desktop: { width: 400, height: 600 },
-    mobile: { width: 200, height: 300 }
-  },
-
-  'logo.png': {
-    desktop: { width: 300, height: 300 },
-    mobile: { width: 150, height: 150 }
-  },
-
-  'actividades.jpg': {
-    desktop: { width: 1920, height: 1080 },
-    mobile: { width: 800, height: 600 }
-  },
-  'grupos_mindfulness.jpg': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'retiros.jpg': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'yoga.jpg': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'yoga_sensible.jpg': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 400, height: 300 }
-  },
-  'unknown.jpg': {
-    desktop: { width: 800, height: 800 },
-    mobile: { width: 400, height: 400 }
-  },
-
-  'ramas_fondo_abajo.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 300, height: 200 }
-  },
-  'ramas_fondo_abajo_2.png': {
-    desktop: { width: 600, height: 400 },
-    mobile: { width: 300, height: 200 }
-  },
-};
-
-async function resizeImages() {
-  const imagesDir = path.join(__dirname, '..', 'src', 'assets', 'images');
-  const backupDir = path.join(__dirname, '..', 'src', 'assets', 'images-original');
-
-  try {
-    await fs.mkdir(backupDir, { recursive: true });
-  } catch (err) {
-    console.log('Backup directory already exists or error:', err.message);
+export async function prepareImage(root, name) {
+  const source = sourceDir + '/' + name
+  const buffer = readFileSync(join(root, source))
+  const hash = createHash('sha256').update(buffer).digest('hex')
+  if (approved[name] === hash) {
+    const mobile = 'src/assets/variants/' + name.replace(/\.[^.]+$/, '-mobile$&')
+    return { desktop: source, mobile: existsSync(join(root, mobile)) ? mobile : source }
   }
 
-  const files = await fs.readdir(imagesDir);
-
-  for (const file of files) {
-    if (IMAGE_SIZES[file]) {
-      const inputPath = path.join(imagesDir, file);
-      const backupPath = path.join(backupDir, file);
-      const ext = path.extname(file);
-      const baseName = path.basename(file, ext);
-
-      try {
-        try {
-          await fs.access(backupPath);
-          console.log(`✓ Backup already exists for ${file}`);
-        } catch {
-          await fs.copyFile(inputPath, backupPath);
-          console.log(`✓ Backed up ${file}`);
-        }
-
-        const metadata = await sharp(backupPath).metadata();
-        const sizes = IMAGE_SIZES[file];
-
-        const desktopSize = sizes.desktop;
-        if (metadata.width > desktopSize.width || metadata.height > desktopSize.height) {
-          await sharp(backupPath)
-            .resize(desktopSize.width, desktopSize.height, {
-              fit: 'inside',
-              withoutEnlargement: true
-            })
-            .jpeg({ quality: 85, progressive: true })
-            .png({ quality: 85, compressionLevel: 9 })
-            .toFile(inputPath);
-
-          const desktopSize_stat = (await fs.stat(inputPath)).size;
-          const reduction = Math.round((1 - desktopSize_stat / (await fs.stat(backupPath)).size) * 100);
-          console.log(`✅ ${file}: ${metadata.width}x${metadata.height} → ${desktopSize.width}x${desktopSize.height} (${reduction}% smaller)`);
-        } else {
-          await fs.copyFile(backupPath, inputPath);
-          console.log(`⏭️  ${file}: Already optimal size (${metadata.width}x${metadata.height})`);
-        }
-
-        const mobileSize = sizes.mobile;
-        const mobilePath = path.join(imagesDir, `${baseName}-mobile${ext}`);
-
-        await sharp(backupPath)
-          .resize(mobileSize.width, mobileSize.height, {
-            fit: 'inside',
-            withoutEnlargement: true
-          })
-          .jpeg({ quality: 75, progressive: true })
-          .png({ quality: 75, compressionLevel: 9 })
-          .toFile(mobilePath);
-
-        const mobileSize_stat = (await fs.stat(mobilePath)).size;
-        const mobileReduction = Math.round((1 - mobileSize_stat / (await fs.stat(backupPath)).size) * 100);
-        console.log(`📱 ${baseName}-mobile${ext}: ${metadata.width}x${metadata.height} → ${mobileSize.width}x${mobileSize.height} (${mobileReduction}% smaller)`);
-
-      } catch (error) {
-        console.error(`❌ Error processing ${file}:`, error.message);
-      }
-    }
+  const metadata = await sharp(buffer).metadata()
+  if (metadata.pages > 1) throw new Error('Usa una imagen estática para ' + name)
+  mkdirSync(join(root, outputDir), { recursive: true })
+  async function variant(size) {
+    const file = outputDir + '/' + hash + '-' + size + '.webp'
+    const { width } = await sharp(buffer)
+      .rotate()
+      .resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 90, smartSubsample: true, lossless: metadata.hasAlpha })
+      .toFile(join(root, file))
+    return { file, width }
   }
 
-  console.log('\n✨ Image resizing complete!');
-  console.log('💾 Original images backed up in:', backupDir);
-  console.log('🎯 Desktop and mobile versions created');
+  const desktop = await variant(2560)
+  const mobile = Math.max(metadata.width, metadata.height) > 960 ? await variant(960) : desktop
+  return {
+    desktop: desktop.file,
+    mobile: mobile.file,
+    desktopWidth: desktop.width,
+    mobileWidth: mobile.width,
+    fullFrame: true,
+  }
 }
 
-resizeImages().catch(console.error);
+async function prepareImages(root) {
+  const images = {}
+  for (const name of readdirSync(join(root, sourceDir))) {
+    if (/\.(png|jpe?g|webp)$/i.test(name)) images[name] = await prepareImage(root, name)
+  }
+  return images
+}
+
+// Import only the final files into Vite. Uploaded originals remain outside the bundle.
+export function responsiveImages() {
+  const id = 'virtual:clinic-images'
+  let root
+  return {
+    name: 'clinic-images',
+    configResolved(config) {
+      root = config.root
+    },
+    resolveId(source) {
+      if (source === id) return '\0' + id
+    },
+    handleHotUpdate({ file, server }) {
+      if (resolve(dirname(file)) === resolve(root, sourceDir)) {
+        const module = server.moduleGraph.getModuleById('\0' + id)
+        if (module) return [module]
+      }
+    },
+    async load(source) {
+      if (source !== '\0' + id) return
+      const images = await prepareImages(root)
+      const imports = new Map()
+      function asset(file) {
+        if (!imports.has(file)) imports.set(file, 'image' + imports.size)
+        return imports.get(file)
+      }
+      const fields = Object.entries(images).map(
+        ([name, { desktop, mobile, ...props }]) =>
+          JSON.stringify(name) +
+          ': { desktop: ' +
+          asset(desktop) +
+          ', mobile: ' +
+          asset(mobile) +
+          ', ...' +
+          JSON.stringify(props) +
+          ' }',
+      )
+      return [
+        ...Array.from(imports, ([file, key]) => {
+          const query = file.startsWith(outputDir + '/') ? '?no-inline' : ''
+          return 'import ' + key + ' from ' + JSON.stringify('/' + file + query)
+        }),
+        'export default {' + fields.join(',\n') + '}',
+      ].join('\n')
+    },
+  }
+}
+
+if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
+  const images = await prepareImages('.')
+  console.log('Imágenes preparadas', Object.keys(images).length)
+}

@@ -1,0 +1,11 @@
+{
+  "id": "mara-descalzo",
+  "name": "Mara Descalzo Cabadés",
+  "role": "Psiquiatra y psicoterapeuta infantojuvenil",
+  "image": "/images/foto_corporativa_mara.jpg",
+  "order": 20,
+  "visible": true,
+  "physician": true,
+  "specialtySummary": "Psiquiatría · Salud Mental Infantil y del Adolescente",
+  "activitySummary": "Sin asignar"
+}

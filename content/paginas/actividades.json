@@ -1,0 +1,53 @@
+{
+  "seo": {
+    "title": "Actividades - CODA Salud Mental Valencia | Yoga, Mindfulness, Retiros",
+    "description": "Actividades de bienestar en CODA Salud Mental Valencia: yoga terapéutico, yoga sensible al trauma, grupos de mindfulness y retiros. Complementa tu proceso terapéutico con nuestras actividades grupales."
+  },
+  "title": "Actividades de promoción de la salud mental",
+  "image": "/images/actividades.jpg",
+  "intro": [
+    "Complementamos nuestros servicios terapéuticos con actividades que promueven el bienestar integral. Nuestro enfoque va más allá de la terapia tradicional, ofreciendo herramientas para el autocuidado y el desarrollo personal."
+  ],
+  "more": "Saber más",
+  "benefitsTitle": "Beneficios de nuestras actividades",
+  "benefits": [
+    {
+      "title": "Reducción del estrés",
+      "description": "Aprende técnicas efectivas para reducir los niveles de ansiedad y estrés en tu día a día.",
+      "icon": "fa-brain"
+    },
+    {
+      "title": "Bienestar emocional",
+      "description": "Cultiva estados emocionales positivos y desarrolla una mayor estabilidad ante las dificultades.",
+      "icon": "fa-heart"
+    },
+    {
+      "title": "Conexión con otros",
+      "description": "Forma parte de una comunidad que comparte intereses y objetivos similares respecto al bienestar personal.",
+      "icon": "fa-users"
+    },
+    {
+      "title": "Autoconocimiento",
+      "description": "Explora aspectos de ti mismo/a que te permitirán tomar decisiones más alineadas con tus valores y necesidades.",
+      "icon": "fa-lightbulb"
+    },
+    {
+      "title": "Equilibrio mente-cuerpo",
+      "description": "Integra la dimensión física y mental para un enfoque holístico de tu salud y bienestar.",
+      "icon": "fa-balance-scale"
+    },
+    {
+      "title": "Herramientas para la vida",
+      "description": "Adquiere recursos prácticos que podrás aplicar en tu día a día para gestionar situaciones difíciles.",
+      "icon": "fa-tools"
+    }
+  ],
+  "info": "Descubre todas nuestras actividades para mejorar tu bienestar",
+  "infoTitle": "¿Necesitas más información?",
+  "contact": "Contactar ahora",
+  "what": "¿En qué consiste esta actividad?",
+  "responsible": "Responsables",
+  "audience": "¿A quién va dirigido?",
+  "participate": "¿Quieres participar?",
+  "reserve": "Reserva tu plaza o solicita más información"
+}

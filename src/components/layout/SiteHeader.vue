@@ -23,7 +23,7 @@
 
       <div class="flex justify-center" ref="logoContainer">
         <router-link to="/" class="flex items-center space-x-4">
-          <ResponsiveImage :src="logoImg" :alt="contactInfo.clinicName" img-class="h-20 w-auto" loading="eager" />
+          <ResponsiveImage :src="contactInfo.logo" :alt="contactInfo.clinicName" img-class="h-20 w-auto" loading="eager" />
         </router-link>
       </div>
     </div>
@@ -47,7 +47,7 @@
           <div class="flex items-center justify-between">
             <transition name="fade-slide">
               <div v-if="isSticky" class="text-primary-600 font-semibold py-4 pl-4 transition-all duration-300 text-base">
-                CODA - SALUD MENTAL INTEGRAL
+                {{ contactInfo.clinicName.toUpperCase() }}
               </div>
             </transition>
             <button @click="toggleMobileMenu" class="p-4 text-primary-600 ml-auto">
@@ -77,9 +77,8 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import { contactInfo } from '@/data/contactInfo.js';
+import { contactInfo } from '@/data/catalog.js';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
-import logoImg from '@/assets/images/logo.png';
 import { plantImages } from '@/assets/plantImages.js';
 
 const mobileMenuOpen = ref(false);
@@ -107,13 +106,7 @@ onUnmounted(() => {
   window.removeEventListener('scroll', checkStickyNav);
 });
 
-const menuItems = [
-  { name: 'Inicio', path: '/' },
-  { name: 'Quiénes somos', path: '/quienes-somos' },
-  { name: 'Qué ofrecemos', path: '/que-ofrecemos' },
-  { name: 'Nuestro espacio', path: '/nuestro-espacio' },
-  { name: 'Contacto', path: '/contacto' }
-];
+const menuItems = contactInfo.menu;
 </script>
 
 <style scoped>

@@ -1,0 +1,12 @@
+{
+  "form": {
+    "title": "Envíanos un mensaje",
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+    "email": "Email *",
+    "message": "Mensaje",
+    "send": "Enviar",
+    "success": "¡Mensaje enviado!",
+    "thanks": "Gracias por contactarnos. Nos pondremos en contacto contigo pronto."
+  }
+}

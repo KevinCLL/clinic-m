@@ -1,0 +1,28 @@
+{
+  "id": "mindfulness",
+  "title": "GRUPOS DE MINDFULNESS",
+  "badge": "Grupos de Mindfulness",
+  "order": 30,
+  "visible": true,
+  "image": "/images/grupos_mindfulness.jpg",
+  "description": "Entrenar la capacidad de estar presentes con apertura y amabilidad. El acompañamiento grupal potencia los beneficios y crea un espacio de aprendizaje compartido.",
+  "paragraphs": [
+    "El mindfulness o atención plena es una práctica que nos invita a entrenar la capacidad de estar presentes, cultivando una actitud de apertura, curiosidad y amabilidad hacia lo que ocurre en nuestro interior y a nuestro alrededor. No se trata de \"dejar la mente en blanco\", sino de aprender a observar con conciencia nuestros pensamientos, emociones y sensaciones, sin juzgarlas y sin reaccionar de manera automática.",
+    "Practicar mindfulness en grupo potencia sus beneficios, ya que el acompañamiento mutuo crea un espacio de confianza, motivación y aprendizaje compartido. Cada persona transita su propio camino, pero el grupo se convierte en un lugar de sostén donde compartir la experiencia y enriquecerse de la diversidad de miradas.",
+    "Entre los beneficios más destacados de la práctica de mindfulness se encuentran:",
+    "•    Reducción del estrés y la ansiedad.",
+    "•    Mejora de la concentración y la claridad mental.",
+    "•    Mayor regulación emocional y capacidad de autocuidado.",
+    "•    Incremento de la resiliencia y la autocompasión.",
+    "•    Desarrollo de la conexión cuerpo–mente y del bienestar general.",
+    "Los grupos de mindfulness ofrecen una oportunidad para detener el ritmo, encontrar calma y entrenar recursos que luego pueden aplicarse a la vida cotidiana, mejorando la manera en que nos relacionamos con nosotros mismos, con los demás y con los desafíos del día a día."
+  ],
+  "targetAudience": "Dirigido a cualquier persona interesada en aprender técnicas de mindfulness, ya sea para mejorar su bienestar general, gestionar situaciones de estrés o ansiedad, o complementar un proceso terapéutico. No se requiere experiencia previa.",
+  "professionals": [
+    "marta-sanchez"
+  ],
+  "seo": {
+    "title": "Grupos de Mindfulness en Valencia - CODA Salud Mental",
+    "description": "Grupos de mindfulness en Valencia. Practica la atención plena en grupo con profesionales especializados en CODA Salud Mental."
+  }
+}

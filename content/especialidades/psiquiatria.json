@@ -1,0 +1,49 @@
+{
+  "id": "psiquiatria",
+  "title": "Psiquiatría",
+  "cardTitle": "PSIQUIATRÍA",
+  "badge": "Psiquiatría",
+  "order": 10,
+  "visible": true,
+  "color": "psiquiatria",
+  "description": "Valoración, diagnóstico y tratamiento de trastornos mentales desde una perspectiva integral.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio?",
+  "paragraphs": [
+    "Nuestro enfoque en psiquiatría se centra en **la persona y no solo en los síntomas**, combinando la precisión diagnóstica con un trato humano y cercano. Entendemos que cada persona es única y que requiere un abordaje personalizado.",
+    "Realizamos una **evaluación exhaustiva** para determinar tanto factores biológicos como psicológicos y sociales que puedan estar influyendo en el malestar, para poder ofrecer el tratamiento más adecuado en cada caso.",
+    "Además de la intervención farmacológica cuando sea necesaria, ofrecemos un **seguimiento regular y cuidadoso**, ajustando el tratamiento según la evolución y en estrecha colaboración con los demás profesionales implicados en el cuidado (psicólogos, médicos de familia, etc.)",
+    "Nuestro objetivo es que la persona comprenda su problemática, sea partícipe de las decisiones sobre su tratamiento y disponga de herramientas para mantener su bienestar a largo plazo."
+  ],
+  "characteristics": [
+    "Valoración clínica inicial completa",
+    "Diagnóstico diferencial",
+    "Tratamiento farmacológico personalizado",
+    "Seguimiento regular de la evolución",
+    "Psicoeducación sobre el trastorno y el tratamiento",
+    "Coordinación con otros profesionales sanitarios",
+    "Atención integrada con psicoterapia cuando sea necesario"
+  ],
+  "professionals": [
+    "mara-descalzo",
+    "marta-sanchez"
+  ],
+  "area": "adultos",
+  "faqs": [
+    {
+      "pregunta": "¿Cuándo debo acudir al psiquiatra?",
+      "respuesta": "Es recomendable consultar cuando experimentas síntomas que **afectan significativamente tu funcionamiento diario**, como cambios de humor persistentes, ansiedad intensa, pensamientos perturbadores, problemas de sueño graves o cuando otras intervenciones no han sido suficientes."
+    },
+    {
+      "pregunta": "¿La medicación psiquiátrica crea adicción?",
+      "respuesta": "La mayoría de los fármacos utilizados en psiquiatría **no generan adicción** cuando se utilizan correctamente y bajo supervisión médica. Siempre se valoran cuidadosamente los beneficios y posibles efectos secundarios."
+    },
+    {
+      "pregunta": "¿Puedo combinar psicoterapia con medicación?",
+      "respuesta": "Sí, de hecho, en muchos casos la **combinación de ambos abordajes resulta más efectiva** que cualquiera de ellos por separado. En nuestra clínica fomentamos este enfoque integrado."
+    }
+  ],
+  "seo": {
+    "title": "Psiquiatría en Valencia - CODA Salud Mental",
+    "description": "Servicio de psiquiatría en Valencia. Valoración, diagnóstico y tratamiento de trastornos mentales con un enfoque integral y personalizado en CODA Salud Mental."
+  }
+}

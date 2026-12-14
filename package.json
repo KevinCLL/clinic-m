@@ -5,16 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:cms": "node scripts/preview-cms.js",
     "build": "vite build",
     "build:prerender": "vite build && node scripts/prerender.js",
     "build:analyze": "vite build --mode analyze",
     "deploy": "npm run build:prerender && npx gh-pages -d dist",
     "preview": "vite preview",
+    "test": "node --test scripts/content.test.js scripts/cms.test.js",
+    "compare:prod": "node scripts/compare.js --baseline",
+    "compare:local": "node scripts/compare.js",
+    "compare:live": "node scripts/compare.js --live",
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "optimize:images": "npm run build -- --mode production",
     "resize:images": "node scripts/resize-images.js",
-    "images:full": "npm run resize:images && npm run build"
+    "images:full": "npm run build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.3",
@@ -34,6 +39,7 @@
     "gh-pages": "^6.3.0",
     "imagemin-webp": "^8.0.0",
     "imagemin-webp-webpack-plugin": "^3.3.6",
+    "js-yaml": "^4.3.3",
     "prettier": "^3.3.3",
     "puppeteer": "^24.38.0",
     "sharp": "^0.34.3",

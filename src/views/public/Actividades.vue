@@ -1,10 +1,8 @@
 <template>
   <div class="overflow-hidden">
 
-    <SectionHeader title="Actividades de promoción de la salud mental" :backgroundImage="actividadesBackgroundImg">
-      <p class="text-justify">
-        Complementamos nuestros servicios terapéuticos con actividades que promueven el bienestar integral. Nuestro enfoque va más allá de la terapia tradicional, ofreciendo herramientas para el autocuidado y el desarrollo personal.
-      </p>
+    <SectionHeader :title="page.title" :backgroundImage="page.image">
+      <p v-for="(text, i) in page.intro" :key="i" class="text-justify"><InlineText :text="text" /></p>
     </SectionHeader>
 
 
@@ -21,13 +19,13 @@
               class="bg-white card-rounded shadow-soft overflow-hidden transition-all duration-500 ease-in-out hover:shadow-secondary-lg hover:-translate-y-1 group"
             >
               <router-link :to="`/actividades/${activity.id}`" class="h-64 overflow-hidden block">
-                <ResponsiveImage :src="activity.image" :alt="activity.title" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <ResponsiveImage use-original :src="activity.image" :alt="activity.title" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </router-link>
               <div class="p-6">
                 <h3 class="text-xl md:text-2xl font-semibold text-secondary-700 mb-4">{{ activity.title }}</h3>
-                <p class="text-gray-600 text-base md:text-lg mb-4">{{ activity.shortDescription }}</p>
+                <p class="text-gray-600 text-base md:text-lg mb-4">{{ activity.description }}</p>
                 <router-link :to="`/actividades/${activity.id}`" class="text-secondary-600 hover:text-secondary-500 font-medium-weight inline-flex items-center transition-colors">
-                  Saber más <i class="fas fa-chevron-right icon-margin text-sm"></i>
+                  {{ page.more }} <i class="fas fa-chevron-right icon-margin text-sm"></i>
                 </router-link>
               </div>
             </div>
@@ -43,74 +41,19 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute left-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-sway-reverse" loading="lazy" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center text-secondary-800 mb-12">Beneficios de nuestras actividades</h2>
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center text-secondary-800 mb-12">{{ page.benefitsTitle }}</h2>
 
         <div class="max-w-5xl mx-auto">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
+            <div v-for="item in page.benefits" :key="item.title" class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
               <div class="flex items-center benefit-header">
                 <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-brain icon-size"></i>
+                  <i class="fas icon-size" :class="item.icon"></i>
                 </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Reducción del estrés</h3>
+                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">{{ item.title }}</h3>
               </div>
-              <p class="text-gray-600">Aprende técnicas efectivas para reducir los niveles de ansiedad y estrés en tu día a día.</p>
-            </div>
-
-
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
-              <div class="flex items-center benefit-header">
-                <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-heart icon-size"></i>
-                </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Bienestar emocional</h3>
-              </div>
-              <p class="text-gray-600">Cultiva estados emocionales positivos y desarrolla una mayor estabilidad ante las dificultades.</p>
-            </div>
-
-
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
-              <div class="flex items-center benefit-header">
-                <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-users icon-size"></i>
-                </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Conexión con otros</h3>
-              </div>
-              <p class="text-gray-600">Forma parte de una comunidad que comparte intereses y objetivos similares respecto al bienestar personal.</p>
-            </div>
-
-
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
-              <div class="flex items-center benefit-header">
-                <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-lightbulb icon-size"></i>
-                </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Autoconocimiento</h3>
-              </div>
-              <p class="text-gray-600">Explora aspectos de ti mismo/a que te permitirán tomar decisiones más alineadas con tus valores y necesidades.</p>
-            </div>
-
-
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
-              <div class="flex items-center benefit-header">
-                <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-balance-scale icon-size"></i>
-                </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Equilibrio mente-cuerpo</h3>
-              </div>
-              <p class="text-gray-600">Integra la dimensión física y mental para un enfoque holístico de tu salud y bienestar.</p>
-            </div>
-
-
-            <div class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
-              <div class="flex items-center benefit-header">
-                <div class="icon-container bg-secondary-100 text-secondary-600">
-                  <i class="fas fa-tools icon-size"></i>
-                </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-secondary-700">Herramientas para la vida</h3>
-              </div>
-              <p class="text-gray-600">Adquiere recursos prácticos que podrás aplicar en tu día a día para gestionar situaciones difíciles.</p>
+              <p class="text-gray-600">{{ item.description }}</p>
             </div>
           </div>
         </div>
@@ -120,31 +63,22 @@
 
     <InfoComponent
       colorTheme="secondary"
-      message="Descubre todas nuestras actividades para mejorar tu bienestar"
+      :message="page.info"
     />
   </div>
 </template>
 
 <script setup>
-import { useHead } from '@vueuse/head';
+import page from '../../../content/paginas/actividades.json';
+import { InlineText } from '@/components/InlineText.js';
 import InfoComponent from '@/components/InfoComponent.vue';
 import SectionHeader from '@/components/SectionHeader.vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';
-import { activities } from '@/data/activities.js';
-import actividadesBackgroundImg from '@/assets/images/actividades.jpg';
+import { activities } from '@/data/catalog.js';
 
 defineOptions({
   name: 'ActividadesView'
-});
-
-useHead({
-  meta: [
-    { name: 'description', content: 'Actividades de bienestar en CODA Salud Mental Valencia: yoga terapéutico, yoga sensible al trauma, grupos de mindfulness y retiros. Complementa tu proceso terapéutico con nuestras actividades grupales.' },
-  ],
-  link: [
-    { rel: 'canonical', href: 'https://codasaludmental.es/actividades' }
-  ]
 });
 </script>
 

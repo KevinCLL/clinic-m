@@ -1,0 +1,74 @@
+{
+  "id": "perinatal",
+  "title": "ÁREA PERINATAL",
+  "order": 30,
+  "visible": true,
+  "items": [
+    {
+      "title": "Baby blues",
+      "details": [
+        "tristeza, irritabilidad y cambios emocionales leves y transitorios tras el parto"
+      ]
+    },
+    {
+      "title": "Depresión perinatal",
+      "details": [
+        "tanto en el embarazo como en el posparto"
+      ]
+    },
+    {
+      "title": "Ansiedad perinatal",
+      "details": [
+        "preocupaciones excesivas, insomnio, ataques de pánico…"
+      ]
+    },
+    {
+      "title": "Otros trastornos mentales iniciados o exacerbados en periodo perinatal",
+      "details": [
+        "TOC, Trastorno bipolar, trastornos psicóticos…"
+      ]
+    },
+    {
+      "title": "Trauma perinatal",
+      "details": [
+        "vivencias difíciles o traumáticas durante el embarazo, el parto o postparto"
+      ]
+    },
+    {
+      "title": "Duelo perinatal",
+      "details": [
+        "procesos de pérdida gestacional o neonatal, duelos acontecidos en el periodo perinatal, duelo por enfermedad..."
+      ]
+    },
+    {
+      "title": "Problemas en el vínculo madre–bebé",
+      "details": [
+        "sensación de desconexión, rechazo o dificultad en la relación temprana"
+      ]
+    },
+    {
+      "title": "Adaptación a la maternidad/paternidad",
+      "details": [
+        "sobrecarga emocional, culpa o dificultad en el ajuste a los nuevos roles"
+      ]
+    },
+    {
+      "title": "Preparación emocional para el parto",
+      "details": [
+        "acompañamiento para afrontar miedos, expectativas y deseos en torno al nacimiento"
+      ]
+    },
+    {
+      "title": "Acompañamiento durante el embarazo",
+      "details": [
+        "apoyo en los cambios emocionales, relacionales y vitales propios de esta etapa"
+      ]
+    },
+    {
+      "title": "Apoyo en decisiones relacionadas con la fertilidad y la reproducción asistida",
+      "details": [
+        "acompañamiento en los procesos médicos, emocionales y de incertidumbre"
+      ]
+    }
+  ]
+}

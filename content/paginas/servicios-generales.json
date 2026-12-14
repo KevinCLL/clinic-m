@@ -1,0 +1,35 @@
+{
+  "servicesTitle": "NUESTROS SERVICIOS",
+  "cards": [
+    {
+      "icon": "fa-hands-helping",
+      "title": "Acompañamiento terapéutico",
+      "description": "Ofrecemos un acompañamiento personalizado durante todo el proceso, adaptándonos a las necesidades individuales."
+    },
+    {
+      "icon": "fa-brain",
+      "title": "Psicoterapia",
+      "description": "Intervenciones psicológicas basadas en la evidencia, para el tratamiento de los distintos problemas de salud mental."
+    },
+    {
+      "icon": "fa-pills",
+      "title": "Tratamiento psicofarmacológico",
+      "description": "Evaluación y prescripción de medicación cuando sea necesario, con seguimiento personalizado."
+    },
+    {
+      "icon": "fa-clipboard-check",
+      "title": "Evaluación y diagnóstico",
+      "description": "Valoraciones clínicas exhaustivas para detectar dificultades y desarrollar planes de tratamiento adecuados."
+    },
+    {
+      "icon": "fa-users",
+      "title": "Orientación familiar",
+      "description": "Apoyo y asesoramiento para familias que necesitan herramientas para gestionar situaciones difíciles."
+    },
+    {
+      "icon": "fa-comment-dots",
+      "title": "Terapia grupal",
+      "description": "Intervenciones terapéuticas en grupo, facilitando el aprendizaje compartido y el apoyo entre iguales."
+    }
+  ]
+}

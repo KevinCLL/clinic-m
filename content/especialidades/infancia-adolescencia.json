@@ -1,0 +1,35 @@
+{
+  "id": "infancia-adolescencia",
+  "title": "Salud Mental Infantil y del Adolescente",
+  "cardTitle": "INFANCIA Y ADOLESCENCIA",
+  "badge": "Infancia y Adolescencia",
+  "order": 30,
+  "visible": true,
+  "color": "infancia-adolescencia",
+  "description": "Atención especializada para niños y adolescentes con diferentes dificultades.",
+  "subtitle": "Salud Mental Infantil y del Adolescente",
+  "paragraphs": [
+    "Contamos con un equipo especializado en la atención a la salud mental de niños, niñas y adolescentes, integrado por una psiquiatra y una psicóloga clínica. Desde este marco, se ofrece un acompañamiento que incluye **evaluación, diagnóstico e intervención psicoterapéutica**, atendiendo a las diferentes **dificultades emocionales, conductuales y relacionales** que puedan presentarse en la infancia y la adolescencia.",
+    "La finalidad es **ayudar al desarrollo psicoemocional del menor** tanto para prevenir patología mental, para acompañar en los procesos madurativos en las distintas etapas como para ayudar en el acompañamiento de las dificultades que pueda presentar. La psicoterapia facilita cambios profundos y duraderos en la psique del menor, ayuda a mejorar la manera en la que pensamos, sentimos y nos relacionamos con nosotros mismos y con los demás.",
+    "En este espacio se ofrece un **entorno seguro, confidencial y personalizado** desde la perspectiva psicodinámica. Entendemos por enfoque psicodinámico, una manera diferente de entender al menor en el que los síntomas no son únicamente manifestaciones aisladas, sino expresiones de conflictos internos, de la historia vincular y de la manera en que el niño o adolescente se ha constituido en relación con sus figuras significativas. El menor no es un ser aislado, sino que está inmerso en una sociedad y en una familia, por lo que se trata de llegar hasta él mediante un abordaje profundo y completo.",
+    "Aunque el punto de partida es psicodinámico, se pueden integrar herramientas y técnicas de otros modelos terapéuticos que enriquezcan la intervención y se adapten a las necesidades particulares de cada menor. El objetivo es siempre ofrecer un tratamiento flexible, individualizado y respetuoso con el momento vital y la singularidad de cada niño, niña o adolescente.",
+    "En este espacio, además, se tiene en cuenta a las **familias**, que son **parte fundamental del proceso** y acompañan al menor en su camino de crecimiento y transformación."
+  ],
+  "characteristics": [
+    "Evaluación, diagnóstico e intervención en salud mental infanto-juvenil.",
+    "Abordaje integral, incluyendo el contexto familiar y social en el acompañamiento del menor.",
+    "Acompañamiento en los diferentes procesos madurativos y prevención de problemas de salud mental",
+    "Integración de herramientas de otros modelos según las necesidades individuales.",
+    "Apoyo y participación activa de la familia en el proceso terapéutico."
+  ],
+  "professionals": [
+    "mara-descalzo",
+    "irene-saiz"
+  ],
+  "area": "infanto-juvenil",
+  "faqs": [],
+  "seo": {
+    "title": "Salud Mental Infantil y Adolescente en Valencia - CODA",
+    "description": "Psicología infantil y del adolescente en Valencia. Evaluación, diagnóstico e intervención especializada para niños y adolescentes en CODA Salud Mental."
+  }
+}

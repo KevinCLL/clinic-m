@@ -15,6 +15,9 @@
 <script setup>
 import SiteHeader from '@/components/layout/SiteHeader.vue';
 import SiteFooter from '@/components/layout/SiteFooter.vue';
+import { useSiteHead } from '@/composables/useSiteHead.js';
+
+useSiteHead();
 </script>
 
 <style scoped>

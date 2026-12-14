@@ -1,0 +1,12 @@
+{
+  "id": "marta-sanchez",
+  "name": "Marta Sánchez Llorens",
+  "role": "Directora Médica\nPsiquiatra y psicoterapeuta",
+  "image": "/images/foto_corporativa_marta.jpg",
+  "linkedin": "https://www.linkedin.com/in/marta-sanchez-llorens-4684181a8/",
+  "order": 10,
+  "visible": true,
+  "physician": true,
+  "specialtySummary": "Psiquiatría · Terapia EMDR · Mindfulness · Salud Mental Perinatal",
+  "activitySummary": "Grupos de Mindfulness · Retiros"
+}

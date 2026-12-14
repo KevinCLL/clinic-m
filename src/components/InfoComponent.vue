@@ -5,7 +5,7 @@
 
     <div class="container mx-auto px-4 relative z-10">
       <div class="max-w-5xl mx-auto text-center">
-        <h2 class="text-2xl md:text-3xl font-bold mb-6" :class="titleColorClass">¿Necesitas más información?</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-6" :class="titleColorClass">{{ page.infoTitle }}</h2>
         <p class="text-xl text-gray-700 mb-8 text-center">
           {{ message }}
         </p>
@@ -16,7 +16,7 @@
             buttonColorClass
           ]"
         >
-          Contactar ahora
+          {{ page.contact }}
         </router-link>
       </div>
     </div>
@@ -24,6 +24,7 @@
 </template>
 
 <script setup>
+import page from '../../content/paginas/actividades.json';
 import { computed } from 'vue';
 import ResponsiveImage from '@/components/ResponsiveImage.vue';
 import { plantImages } from '@/assets/plantImages.js';

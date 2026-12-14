@@ -1,0 +1,45 @@
+{
+  "id": "perinatal",
+  "title": "Salud Mental Perinatal",
+  "cardTitle": "PERINATAL",
+  "badge": "Perinatal",
+  "order": 60,
+  "visible": true,
+  "color": "perinatal",
+  "description": "Acompañamiento especializado durante embarazo, parto y posparto.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio de Salud Mental Perinatal?",
+  "paragraphs": [
+    "Acompañamos emocionalmente a las mujeres (y a sus parejas) antes, durante y después del embarazo. Sabemos que la etapa perinatal puede ser especialmente vulnerable, y por ello ofrecemos un espacio seguro y especializado donde abordar los cambios físicos, psicoemocionales y relacionales (pareja/familia) que surgen en esta etapa.",
+    "También realizamos un seguimiento estrecho, para prevenir, acompañar y tratar (si lo requieren) diferentes problemas de salud mental como ansiedad en el embarazo, depresión postparto, duelo gestacional o perinatal, dificultades de vínculo, cambios en los roles… Nuestro enfoque es sensible al momento vital y promueve el cuidado integral de la diada (madre-bebé) y del entorno.",
+    "Trabajamos de forma coordinada con otros profesionales (ginecología, pediatría, matronas) para ofrecer un acompañamiento completo."
+  ],
+  "characteristics": [
+    "•    Atención psicológica especializada a las mujeres en embarazo y posparto.",
+    "•    Prevención y tratamiento del malestar emocional perinatal.",
+    "•    Intervención ante experiencias traumáticas o pérdidas.",
+    "•    Espacios de escucha, validación y acompañamiento.",
+    "•    Coordinación con profesionales sanitarios del ámbito materno-infantil."
+  ],
+  "professionals": [
+    "marta-sanchez"
+  ],
+  "area": "perinatal",
+  "faqs": [
+    {
+      "pregunta": "¿Es normal sentir malestar emocional durante el embarazo o después del parto?",
+      "respuesta": "Sí, muchas mujeres experimentan ansiedad, tristeza o cambios emocionales intensos en el embarazo o el posparto. No estás sola. Si sientes que el malestar te desborda o se mantiene, es importante pedir ayuda especializada."
+    },
+    {
+      "pregunta": "¿Puedo acudir aunque no tenga un diagnóstico o trastorno?",
+      "respuesta": "Por supuesto. Atendemos a mujeres (y parejas) que simplemente necesitan un espacio de acompañamiento emocional en este momento vital. La prevención también es parte fundamental de la salud mental perinatal."
+    },
+    {
+      "pregunta": "¿Qué ocurre si estoy recibiendo también atención médica?",
+      "respuesta": "Trabajamos en coordinación con otros profesionales (ginecología, pediatría, matronas, etc.) cuando es necesario, para ofrecer una atención integral. Siempre con tu consentimiento y respetando la confidencialidad."
+    }
+  ],
+  "seo": {
+    "title": "Salud Mental Perinatal en Valencia - CODA",
+    "description": "Salud mental perinatal en Valencia. Acompañamiento especializado durante embarazo, parto y posparto en CODA Salud Mental."
+  }
+}

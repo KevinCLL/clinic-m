@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Nuestro Espacio - CODA Salud Mental Valencia",
+    "description": "Conoce las instalaciones de CODA Salud Mental en Valencia. Espacios cálidos y acogedores diseñados para tu bienestar: salas de terapia individual, sala grupal, espacio infantojuvenil y zona de espera."
+  },
+  "title": "Nuestro Espacio",
+  "image": "/images/nuestro_espacio.jpg",
+  "intro": [
+    "En nuestra clínica, entendemos que **el entorno juega un papel crucial en el bienestar emocional** de las personas que nos consultan. Por eso, hemos diseñado cada espacio para crear un **ambiente de seguridad y calidez** que promueva la relajación y **reduzca el estrés**. Utilizamos colores suaves y naturales, iluminación adecuada, materiales orgánicos y elementos naturales como plantas para generar una sensación de tranquilidad y conexión."
+  ],
+  "roomsTitle": "NUESTRAS INSTALACIONES",
+  "rooms": [
+    {
+      "title": "Zona de Espera",
+      "description": "Un espacio diseñado para tu comodidad mientras aguardas tu sesión. Con asientos confortables, iluminación natural y un ambiente tranquilo, nuestra zona de espera te invita a relajarte y prepararte mentalmente para tu consulta en un entorno sereno y acogedor.",
+      "image": "/images/zona_espera.jpg",
+      "alt": "Zona de Espera"
+    },
+    {
+      "title": "Sala de Terapia",
+      "description": "Nuestras salas de terapia individual están diseñadas para proporcionar un ambiente íntimo y seguro donde puedas expresarte con total libertad y confianza. Con aislamiento acústico, mobiliario confortable y una iluminación cuidadosamente seleccionada, creamos el entorno perfecto para el proceso terapéutico.",
+      "image": "/images/sala_terapia.jpg",
+      "alt": "Sala de terapia"
+    },
+    {
+      "title": "Espacio Infantojuvenil",
+      "description": "Un ambiente colorido y adaptado para los más pequeños, con materiales y juegos terapéuticos que facilitan la expresión y el desarrollo de habilidades socioemocionales. El espacio está especialmente diseñado para que niños y adolescentes se sientan cómodos y tengan juegos, materiales y recursos adaptados a su momento evolutivo.",
+      "image": "/images/espacio_infantojuvenil.jpg",
+      "alt": "Sala infantil"
+    },
+    {
+      "title": "Sala grupal",
+      "description": "Espacio amplio y versátil para sesiones grupales, talleres de mindfulness, práctica de yoga… diseñado para fomentar la interacción y el aprendizaje compartido. Equipado con todo lo necesario para diversas dinámicas terapéuticas y formativas.",
+      "image": "/images/sala_grupal.jpg",
+      "alt": "Sala de terapia grupal"
+    },
+    {
+      "title": "Exterior",
+      "description": "La fachada y entrada a nuestra clínica, con acceso adaptado y un diseño que refleja la calidez y profesionalidad que encontrarás en nuestro interior. Nuestra ubicación ofrece comodidad y accesibilidad para todos nuestros visitantes.",
+      "image": "/images/fachada.jpg",
+      "alt": "Exterior"
+    }
+  ]
+}

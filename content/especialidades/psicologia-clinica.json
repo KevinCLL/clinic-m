@@ -1,0 +1,49 @@
+{
+  "id": "psicologia-clinica",
+  "title": "Psicología Clínica",
+  "cardTitle": "PSICOLOGÍA CLÍNICA",
+  "badge": "Psicología Clínica",
+  "order": 20,
+  "visible": true,
+  "color": "psicologia-clinica",
+  "description": "Abordaje terapéutico de problemas emocionales y dificultades psicológicas.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio de Psicología Clínica?",
+  "paragraphs": [
+    "En nuestro servicio de Psicología Clínica trabajamos desde un enfoque integrador, que se nutre de diferentes modelos psicoterapéuticos basados en la evidencia (como la terapia cognitivo-conductual, terapias contextuales, humanistas, sistémica y EMDR entre otras), y que pone el foco en la persona en su totalidad, no solo en el síntoma.",
+    "Sabemos que cada persona es única y merece una intervención adaptada a sus características, historia, contexto vital y objetivos personales. Por eso diseñamos un plan terapéutico personalizado que acompañe desde el respeto, la calidez y la profesionalidad cada proceso de cambio.",
+    "Realizamos una evaluación psicológica detallada que nos permite comprender en profundidad los factores predisponentes, precipitantes y mantenedores del malestar emocional, y establecer así la intervención que mejor se adapte a las características de cada persona."
+  ],
+  "characteristics": [
+    "Psicólogas especializadas en psicología clínica.",
+    "Evaluación psicológica individualizada.",
+    "Psicoterapia basada en la evidencia científica.",
+    "Entrenamiento en estrategias de afrontamiento y regulación emocional.",
+    "Trabajo en equipo y coordinación con otros profesionales.",
+    "Seguimiento cercano y ajustado a la evolución."
+  ],
+  "professionals": [
+    "elvira-garcia",
+    "irene-saiz",
+    "diego-scaraffia",
+    "esther-martinez"
+  ],
+  "area": "adultos",
+  "faqs": [
+    {
+      "pregunta": "¿Qué quiere decir \"especialista en psicología clínica\"?",
+      "respuesta": "La especialidad en psicología clínica vía PIR implica que, tras el grado de psicología y las pertinentes formaciones de postgrado, las profesionales de nuestra clínica han realizado una formación sanitaria especializada. Esta formación consiste en 4 años de residencia en un departamento del sistema de salud público, en el que se realizan formación y trabajo supervisado en diversos dispositivos especializados (salud mental de adultos, salud mental infanto-juvenil, adicciones, salud sexual y reproductiva, psicología de la salud, trastornos alimentarios, trastornos de personalidad…). Además de esto, cada profesional profundiza en uno o más ámbitos de su interés, pudiendo complementar la clínica con la investigación o la formación en el extranjero. Todo esto garantiza una formación altamente especializada, diversa e integral que permite abordar y acompañar la complejidad de los diferentes problemas de salud mental."
+    },
+    {
+      "pregunta": "¿Cómo sé si necesito acudir a un psicólogo?",
+      "respuesta": "Si estás atravesando un momento de malestar emocional, dificultades en tus relaciones, cambios importantes en tu vida, sientes que no estás pudiendo gestionar tus emociones o tu malestar interfiere en tu vida cotidiana, es un buen momento para pedir ayuda. No hace falta \"tocar fondo\" para comenzar un proceso terapéutico."
+    },
+    {
+      "pregunta": "¿Cuánto dura una terapia psicológica?",
+      "respuesta": "La duración varía mucho según el motivo de consulta, los objetivos terapéuticos y el ritmo de cada persona. A lo largo del seguimiento, la profesional que te acompañe podrá orientarte al respecto. Lo importante es que te sientas acompañado/a y respetado/a en tu proceso."
+    }
+  ],
+  "seo": {
+    "title": "Psicología Clínica en Valencia - CODA Salud Mental",
+    "description": "Psicología clínica en Valencia. Psicoterapia basada en evidencia para ansiedad, depresión y dificultades emocionales. Psicólogas especialistas en CODA Salud Mental."
+  }
+}
