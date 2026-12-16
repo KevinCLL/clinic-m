@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { load } from 'js-yaml'
-import { createCatalog, siteUrl } from '../src/data/model.js'
+import { createCatalog, canonicalUrl } from '../src/data/model.js'
 
 const config = load(readFileSync('.pages.yml', 'utf8'))
 function contentSections(items) {
@@ -113,7 +113,7 @@ export function sitemap(pages) {
   const entries = Object.keys(pages).map((path) =>
     [
       '  <url>',
-      '    <loc>' + siteUrl + path + '</loc>',
+      '    <loc>' + canonicalUrl(path) + '</loc>',
       '    <changefreq>' + (path === '/' ? 'weekly' : 'monthly') + '</changefreq>',
       '    <priority>' +
         (priorities[path] || (path.startsWith('/servicios/') ? '0.8' : '0.7')) +

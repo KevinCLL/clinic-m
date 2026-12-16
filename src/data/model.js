@@ -1,4 +1,7 @@
-export const siteUrl = 'https://codasaludmental.es'
+export const siteUrl = 'https://www.codasaludmental.es'
+export const canonicalUrl = (path) => siteUrl + path.replace(/\/$/, '') + '/'
+export const profilePath = (person) => '/quienes-somos/' + (person.profile?.slug || person.id)
+export const redirects = { '/servicios/infancia-adolescencia': '/que-ofrecemos#especialidades' }
 export const pageIds = [
   'inicio',
   'quienes-somos',
@@ -31,7 +34,7 @@ export function createCatalog(files) {
       .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
 
   const people = collection('equipo')
-  const areas = collection('areas')
+  const areas = collection('areas').map((area) => ({ ...area, link: '/areas/' + area.id }))
   const directory = new Map(people.map((person) => [person.id, person]))
   const activities = collection('actividades').map((activity) => ({
     ...activity,
@@ -43,30 +46,51 @@ export function createCatalog(files) {
   )
   const services = collection('especialidades').map((service) => ({
     ...service,
+    faqs: (service.faqs || []).filter((faq) => faq.visible !== false),
     link: '/servicios/' + service.id,
     team: specialists.filter((person) => person.specialtyIds?.includes(service.id)),
     theme: 'var(--specialty-' + service.color + ')',
     intervention: areas.find((area) => area.id === service.area),
   }))
-  const details = [...services, ...activities]
-  const teamMembers = people.map((person) => ({
-    ...person,
-    specialties: details
-      .filter((entry) => entry.team.includes(person))
-      .map((entry) => ({
+  const details = [...services, ...activities, ...areas]
+  const teamMembers = people.map((person) => {
+    const groups = {
+      specialties: services.filter((s) => s.team.includes(person)),
+      activities: activities.filter((a) => a.team.includes(person)),
+      areas: areas.filter((area) => person.areaIds?.includes(area.id)),
+    }
+    const specialties = Object.entries(groups).flatMap(([kind, entries]) =>
+      entries.map((entry) => ({
         id: entry.link,
         name: entry.badge,
         link: entry.link,
-        color: entry.theme || 'var(--secondary-600)',
+        color: entry.theme || (kind === 'areas' ? 'var(--primary-600)' : 'var(--secondary-600)'),
       })),
-  }))
+    )
+    const role = person.role.replaceAll('\n', '. ')
+    const clinic = settings.clinicShortName + ' ' + city
+    const summary = [person.name, role + ' en ' + clinic].join('. ') + '.'
+    const topics = new Intl.ListFormat('es').format(specialties.map((s) => s.name))
+    return {
+      ...person,
+      link: profilePath(person),
+      specialties,
+      groups,
+      seo: {
+        title: person.profile?.seoTitle || [person.name, person.role.split('\n').at(-1), clinic].join(' | '),
+        description: person.profile?.seoDescription || (topics ? summary + ' ' + topics + '.' : summary),
+      },
+    }
+  })
   const home = files['paginas/inicio']
-  const visibleLinks = (items) =>
-    (items || []).filter((item) => services.some((s) => s.id === item.service))
   const pages = Object.fromEntries(
     pageIds.map((id) => [id === 'inicio' ? '/' : '/' + id, files['paginas/' + id].seo]),
   )
   for (const entry of details) pages[entry.link] = entry.seo
+  for (const member of teamMembers) {
+    if (Object.hasOwn(pages, member.link)) throw new Error('Dirección de perfil repetida: ' + member.link)
+    pages[member.link] = member.seo
+  }
 
   return {
     contactInfo,
@@ -75,7 +99,7 @@ export function createCatalog(files) {
     teamMembers,
     areas,
     pages,
-    featured: visibleLinks(home.featured),
-    lifeStages: visibleLinks(home.stages),
+    featured: (home.featured || []).filter((item) => services.some((s) => s.id === item.service)),
+    lifeStages: (home.stages || []).filter((stage) => areas.some((a) => a.id === stage.area)),
   }
 }

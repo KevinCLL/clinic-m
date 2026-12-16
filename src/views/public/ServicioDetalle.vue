@@ -45,7 +45,7 @@
                     <div class="flex-shrink-0 h-6 w-6 text-primary-500 mr-2">
                       <i class="fas fa-check-circle"></i>
                     </div>
-                    <span class="text-gray-700 text-base md:text-lg">{{ caracteristica }}</span>
+                    <span class="text-gray-700 text-base md:text-lg"><InlineText :text="caracteristica" /></span>
                   </li>
                 </ul>
               </div>
@@ -63,7 +63,7 @@
                     </div>
                     <div class="flex items-center gap-2">
                       <div>
-                        <p class="font-medium text-black">{{ profesional.name }}</p>
+                        <router-link :to="profilePath(profesional)" class="font-medium text-primary-700 underline underline-offset-4">{{ profesional.name }}</router-link>
                         <p class="text-sm md:text-base text-gray-500">{{ profesional.role }}</p>
                       </div>
                       <a v-if="profesional.linkedin" :href="profesional.linkedin" target="_blank" rel="noopener noreferrer" class="text-primary-500 hover:text-primary-700 transition-colors ml-1" aria-label="LinkedIn">
@@ -110,18 +110,13 @@
 
       <div class="container mx-auto px-4 relative z-10">
         <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center text-gray-800 mb-8">{{ page.others }}</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
           <router-link
-            v-for="specialty in services"
+            v-for="specialty in otherServices"
             :key="specialty.id"
-            :to="service.id === specialty.id ? '' : { name: 'servicio-detalle', params: { id: specialty.id } }"
-
-            class="px-6 py-3 font-semibold rounded-lg shadow-md transition-all duration-300 specialty-button text-center flex items-center justify-center min-h-[4rem]"
-            :class="{
-              'text-white transform hover:scale-105 hover:shadow-lg cursor-pointer': service.id !== specialty.id,
-              'text-gray-500 bg-gray-200 opacity-60 pointer-events-none': service.id === specialty.id
-            }"
-            :style="service.id !== specialty.id ? { backgroundColor: specialty.theme } : {}"
+            :to="specialty.link"
+            class="px-4 py-3 font-semibold rounded-lg shadow-md transition-all duration-300 specialty-button text-center flex items-center justify-center min-h-[4rem] text-white hover:scale-105 hover:shadow-lg"
+            :style="{ backgroundColor: specialty.theme }"
           >
             {{ specialty.cardTitle }}
           </router-link>
@@ -135,6 +130,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { services } from '@/data/catalog.js'
+import { profilePath } from '@/data/model.js'
 import page from '../../../content/paginas/que-ofrecemos.json'
 import { InlineText } from '@/components/InlineText.js'
 import AreaIntervencion from '@/components/AreaIntervencion.vue'
@@ -143,6 +139,7 @@ import { plantImages } from '@/assets/plantImages.js'
 
 const route = useRoute()
 const service = computed(() => services.find(item => item.id === route.params.id))
+const otherServices = computed(() => services.filter(item => item.id !== route.params.id))
 </script>
 
 <style scoped>

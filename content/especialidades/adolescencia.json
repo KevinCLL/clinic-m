@@ -1,0 +1,41 @@
+{
+  "id": "adolescencia",
+  "title": "Salud Mental en la Adolescencia",
+  "cardTitle": "PSICOLOGÍA CLÍNICA CON ADOLESCENTES",
+  "badge": "Adolescencia",
+  "order": 35,
+  "visible": true,
+  "color": "infancia-adolescencia",
+  "description": "Un espacio terapéutico para escuchar y acompañar el malestar emocional, los conflictos y las preguntas que surgen durante la adolescencia, atendiendo a las transformaciones del cuerpo, la identidad y los vínculos.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio de Psicología Clínica de Adolescentes?",
+  "paragraphs": [
+    "En Coda entendemos la adolescencia como un momento de transformación en el que los cambios corporales de la pubertad introducen algo nuevo que cada adolescente necesita elaborar. El cuerpo infantil cambia, adquiere nuevas formas y despierta sensaciones, deseos e inquietudes que no siempre resultan fáciles de reconocer o poner en palabras. Por la complejidad de este momento vital, contamos con un equipo multidisciplinar integrado por profesionales de Psicología y Psiquiatría.",
+    "Es también un tiempo de separación y búsqueda de una identidad propia. Los referentes familiares comienzan a cuestionarse y los vínculos con los iguales adquieren un lugar central. El adolescente necesita encontrar sus propias referencias, reconocer sus deseos, construir límites y descubrir una manera singular de ser, más allá de las expectativas de los otros. Es un camino hacia una mayor autonomía y hacia la vida adulta, que no siempre se transita sin conflictos.",
+    "Ofrecemos un espacio terapéutico centrado en el adolescente, donde la palabra ocupa un lugar fundamental. A través de la escucha y, cuando es necesario, de recursos lúdicos o expresivos, trabajamos para que pueda dar sentido a aquello que le sucede y encontrar otras formas de expresar y elaborar su malestar. Las familias pueden participar mediante entrevistas o encuentros vinculares cuando las circunstancias lo aconsejan, sin que esto sea una condición del tratamiento."
+  ],
+  "characteristics": [
+    "**Abordaje multidisciplinar**: intervención conjunta desde Psicología Clínica y Psiquiatría, con posibilidad de coordinación con centros educativos y otras instituciones cuando las necesidades del caso lo requieran.",
+    "**Espacio psicoterapéutico propio**: trabajo fundamentalmente a través de la palabra, ofreciendo un lugar donde expresar y elaborar dudas, conflictos, frustraciones, angustias y contradicciones propias de esta etapa.",
+    "**Elaboración de los cambios puberales**: acompañamiento de la transformación del cuerpo infantil, las nuevas sensaciones corporales y sexuales y las dificultades que pueden surgir en la relación con la propia imagen.",
+    "**Identificaciones y construcción de la identidad**: trabajo sobre los cambios en las referencias infantiles, la identificación con los iguales, la pertenencia a los grupos y la búsqueda de una manera propia de ser.",
+    "**Sexualidad y deseo**: acompañamiento de las inquietudes relacionadas con el despertar sexual, el deseo, la orientación sexual, la identidad y expresión de género y las primeras relaciones afectivas.",
+    "**Autonomía y diferenciación**: elaboración de los conflictos con las figuras de autoridad, la separación progresiva de los referentes familiares, la construcción de límites propios y la toma de decisiones.",
+    "**Vínculos familiares y sociales**: atención a los cambios en las relaciones con la familia y los iguales, con posibilidad de realizar entrevistas vinculares cuando resulte conveniente para el proceso terapéutico."
+  ],
+  "area": "adolescencia",
+  "faqs": [
+    {
+      "pregunta": "¿Qué puede motivar una consulta psicológica durante la adolescencia?",
+      "respuesta": "La adolescencia es un momento fundamental en la constitución subjetiva, en el que se reorganizan las identificaciones, se transforma la relación con el propio cuerpo y comienzan a construirse nuevas formas de desear, vincularse y posicionarse frente al mundo. Las experiencias y los conflictos que tienen lugar durante este período participan en la construcción de la identidad y en los cimientos de la vida adulta.\n\nPor ello, el acompañamiento psicológico resulta especialmente valioso, tanto para el adolescente, que necesita un espacio propio donde elaborar estos cambios, como para su familia, que también debe encontrar nuevas maneras de relacionarse y acompañar su crecimiento."
+    },
+    {
+      "pregunta": "¿Cuánto dura una terapia psicológica con adolescentes?",
+      "respuesta": "La duración de la terapia depende de las necesidades de cada adolescente y su familia, del motivo de consulta y de cómo evoluciona el proceso. El tiempo se acuerda conjuntamente, teniendo en cuenta las circunstancias y el deseo del paciente. Puede ser un proceso breve o prolongarse en el tiempo, según lo que necesite trabajar."
+    }
+  ],
+  "seo": {
+    "title": "Salud Mental en la Adolescencia en Valencia - CODA",
+    "description": "Un espacio terapéutico para escuchar y acompañar el malestar emocional, los conflictos y las preguntas que surgen durante la adolescencia, atendiendo a las transformaciones del cuerpo, la identidad y los vínculos."
+  },
+  "professionalSummary": "Mara Descalzo Cabadés · Sofía Vélez Kloster · Rocío Gómez Mardarás"
+}

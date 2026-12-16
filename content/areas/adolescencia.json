@@ -1,0 +1,103 @@
+{
+  "id": "adolescencia",
+  "title": "ÁREA DE ADOLESCENCIAS",
+  "badge": "Adolescencia",
+  "order": 25,
+  "visible": true,
+  "items": [
+    {
+      "title": "Dificultades emocionales",
+      "details": [
+        "ansiedad, angustia, tristeza, irritabilidad, miedos, inseguridad, sentimientos de soledad y oscilaciones intensas del estado de ánimo."
+      ]
+    },
+    {
+      "title": "Inhibición y dificultades en la expresión",
+      "details": [
+        "timidez, retraimiento, aislamiento, dificultades para hablar de lo que sucede e inhibición emocional."
+      ]
+    },
+    {
+      "title": "Impulsividad y desregulación",
+      "details": [
+        "inquietud, respuestas impulsivas, conductas desafiantes, conductas autolesivas, dificultad para establecer límites y comportamientos de riesgo."
+      ]
+    },
+    {
+      "title": "Dificultades de atención y aprendizaje",
+      "details": [
+        "problemas de concentración, organización y planificación, dificultades en el rendimiento escolar y desmotivación académica."
+      ]
+    },
+    {
+      "title": "Trastornos del neurodesarrollo",
+      "details": [
+        "Trastorno por Déficit de Atención e Hiperactividad (TDAH) y Trastorno del Espectro Autista (TEA)."
+      ]
+    },
+    {
+      "title": "Dificultades escolares y orientación vocacional",
+      "details": [
+        "rechazo escolar, dificultades de adaptación, presión académica, elección de estudios, incertidumbre ante el futuro y construcción de un proyecto personal y profesional."
+      ]
+    },
+    {
+      "title": "Dificultades en relaciones",
+      "details": [
+        "conflictos familiares, problemas en las relaciones con los iguales, dependencia emocional, rechazo, dificultades de integración y acoso escolar (bullying y ciberacoso)."
+      ]
+    },
+    {
+      "title": "Alimentación e imagen corporal",
+      "details": [
+        "anorexia nerviosa, bulimia nerviosa, trastorno por atracón, restricción alimentaria y malestar con el propio cuerpo."
+      ]
+    },
+    {
+      "title": "Pubertad y sexualidad",
+      "details": [
+        "dificultades para reconocer y aceptar los cambios corporales, inquietudes sobre el deseo, las primeras experiencias afectivas y sexuales, la orientación sexual y la identidad y expresión de género."
+      ]
+    },
+    {
+      "title": "Tecnología y entornos digitales",
+      "details": [
+        "uso problemático de pantallas, redes sociales y videojuegos, dificultades para regular el tiempo de conexión y malestar relacionado con la exposición y la comparación en redes."
+      ]
+    },
+    {
+      "title": "Consumo y conductas adictivas",
+      "details": [
+        "consumo de alcohol y otras sustancias, uso problemático de videojuegos y otras conductas que pueden adquirir un carácter compulsivo."
+      ]
+    },
+    {
+      "title": "Sueño y manifestaciones corporales",
+      "details": [
+        "alteraciones del sueño, dolores, molestias físicas y otras manifestaciones corporales relacionadas con el malestar emocional."
+      ]
+    },
+    {
+      "title": "Experiencias difíciles",
+      "details": [
+        "pérdidas, separaciones, violencia, abuso, discriminación y otras situaciones que pueden dejar huellas en la vida emocional."
+      ]
+    },
+    {
+      "title": "Manifestaciones de sufrimiento psíquico",
+      "details": [
+        "sentimientos de vacío o desesperanza, dificultades para encontrar formas de expresar el malestar y conductas que pueden comprometer el propio bienestar."
+      ]
+    },
+    {
+      "title": "Identidad y autonomía",
+      "details": [
+        "dificultades en la construcción de una identidad propia, la diferenciación familiar, la toma de decisiones y la elaboración de un proyecto personal."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Áreas de intervención en la adolescencia - CODA Valencia",
+    "description": "Un espacio terapéutico para escuchar y acompañar el malestar emocional, los conflictos y las preguntas que surgen durante la adolescencia, atendiendo a las transformaciones del cuerpo, la identidad y los vínculos."
+  }
+}

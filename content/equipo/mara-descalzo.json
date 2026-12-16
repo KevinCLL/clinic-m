@@ -6,11 +6,15 @@
   "order": 20,
   "visible": true,
   "physician": true,
-  "specialtySummary": "Psiquiatría · Salud Mental Infantil y del Adolescente",
+  "specialtySummary": "Psiquiatría · Salud Mental Infantil · Salud Mental en la Adolescencia",
   "activitySummary": "Sin asignar",
   "specialtyIds": [
     "psiquiatria",
-    "infancia-adolescencia"
+    "infancia",
+    "adolescencia"
   ],
-  "specialtyOrder": 5
+  "specialtyOrder": 5,
+  "profile": {
+    "slug": "mara-descalzo-cabades"
+  }
 }

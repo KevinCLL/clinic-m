@@ -8,5 +8,8 @@
   "physician": false,
   "specialtySummary": "Sin asignar",
   "activitySummary": "Yoga · Yoga Sensible al Trauma · Retiros",
-  "specialtyIds": []
+  "specialtyIds": [],
+  "profile": {
+    "slug": "ana-gonzalez-valeiras"
+  }
 }

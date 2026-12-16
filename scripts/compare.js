@@ -4,16 +4,18 @@ import puppeteer from 'puppeteer'
 import sharp from 'sharp'
 import process from 'node:process'
 
-const root = 'coverage/comparison'
+const review = process.argv.includes('--review')
+const root = review ? 'coverage/review' : 'coverage/comparison'
 const baseline = process.argv.includes('--baseline')
 const live = process.argv.includes('--live')
 const production = 'https://www.codasaludmental.es'
 const local = process.argv.includes('--dev') ? 'http://localhost:7777' : 'http://localhost:4173'
+const routePath = (match) => new URL(match[1]).pathname.replace(/\/$/, '') || '/'
 for (const name of ['prod', 'local']) mkdirSync(join(root, name), { recursive: true })
 const browser = await puppeteer.launch({ args: ['--disable-gpu', '--disable-lcd-text'] })
 const results = []
 
-async function capture(page, path, width, reference) {
+async function capture(page, path, width, reference, isNew = false) {
   const host = reference ? production : local
   const folder = join(root, reference ? 'prod' : 'local')
   await page.setViewport({ width, height: 900, deviceScaleFactor: 1 })
@@ -60,6 +62,10 @@ async function capture(page, path, width, reference) {
   writeFileSync(join(folder, name + '.json'), JSON.stringify(info, null, 2))
   const image = await page.screenshot({ path: join(folder, name + '.png'), fullPage: true })
   if (reference) return
+  if (isNew) {
+    results.push({ path, width, isNew: true, changed: [] })
+    return
+  }
   const before = JSON.parse(readFileSync(join(root, 'prod', name + '.json')))
   const changed = Object.keys(info).filter(
     (key) => JSON.stringify(info[key]) !== JSON.stringify(before[key]),
@@ -83,16 +89,20 @@ async function capture(page, path, width, reference) {
 }
 
 try {
-  const paths =
+  const productionPaths =
     baseline || live
       ? [
           ...(await (await fetch(production + '/sitemap.xml')).text()).matchAll(
             /<loc>(.*?)<\/loc>/g,
           ),
-        ].map((m) => new URL(m[1]).pathname)
+        ].map(routePath)
       : JSON.parse(readFileSync(join(root, 'paths.json')))
-  if (!paths.length) throw new Error('Empty sitemap')
-  if (baseline || live) writeFileSync(join(root, 'paths.json'), JSON.stringify(paths))
+  const paths = review
+    ? [...(await (await fetch(local + '/sitemap.xml')).text()).matchAll(/<loc>(.*?)<\/loc>/g)]
+        .map(routePath)
+    : productionPaths
+  if (!paths.length || !productionPaths.length) throw new Error('Empty sitemap')
+  if (baseline || live) writeFileSync(join(root, 'paths.json'), JSON.stringify(productionPaths))
   for (const width of [390, 768, 1440]) {
     const page = await browser.newPage()
     page.on('pageerror', (err) => console.error(err.message))
@@ -103,8 +113,9 @@ try {
         : req.continue(),
     )
     for (const path of paths) {
-      if (live || baseline) await capture(page, path, width, true)
-      if (!baseline) await capture(page, path, width, false)
+      const isNew = !productionPaths.includes(path)
+      if ((live || baseline) && !isNew) await capture(page, path, width, true)
+      if (!baseline) await capture(page, path, width, false, isNew)
     }
     await page.close()
     console.log(width, paths.length)
@@ -116,7 +127,7 @@ try {
       join(root, 'index.html'),
       report.replace('__RESULTS__', () => JSON.stringify(results).replaceAll('<', '\\u003c')),
     )
-    if (results.some((r) => r.pixels || r.changed.length)) process.exitCode = 1
+    if (!review && results.some((r) => r.pixels || r.changed.length)) process.exitCode = 1
   }
 } finally {
   await browser.close()

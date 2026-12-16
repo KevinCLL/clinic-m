@@ -16,8 +16,12 @@
     .row + .row { margin-top: 10px }
     main { position: relative; margin: 22px auto; max-width: 100%; box-shadow: 0 4px 20px #173c381c }
     img { display: block; width: 100% }
-    #before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0) }
-    main::after { content: ''; position: absolute; top: 0; left: var(--split); height: 100%; border-left: 1px solid #00877e; pointer-events: none }
+    main { display: grid; align-items: start }
+    main img { grid-area: 1 / 1 }
+    main:not(.new) #after { clip-path: inset(0 0 0 var(--split)) }
+    #before { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+    main:not(.new)::after { content: ''; position: absolute; top: 0; left: var(--split); height: 100%; border-left: 1px solid #00877e; pointer-events: none }
+    [hidden] { display: none }
     small { color: #526e68 }
   </style>
 </head>
@@ -46,11 +50,14 @@
     function show() {
       const row = results.find(item => item.path === get('path').value && item.width === Number(get('width').value))
       const name = row.width + row.path.replaceAll('/', '-') + '.png'
-      get('before').src = 'prod/' + name
+      document.querySelector('main').classList.toggle('new', !!row.isNew)
+      for (const id of ['before','split','prod']) get(id).hidden = !!row.isNew
+      document.querySelector('small').hidden = !!row.isNew
+      if (!row.isNew) get('before').src = 'prod/' + name
       get('after').src = 'local/' + name
       get('prod').href = 'https://www.codasaludmental.es' + row.path
       get('local').href = 'http://localhost:4173' + row.path
-      get('status').textContent = row.pixels.toLocaleString('es-ES') + ' píxeles distintos' + (row.changed.length ? ' · ' + row.changed.join(', ') : '')
+      get('status').textContent = row.isNew ? 'Página nueva' : row.pixels.toLocaleString('es-ES') + ' píxeles distintos' + (row.changed.length ? ' · ' + row.changed.join(', ') : '')
       document.querySelector('main').style.width = row.width + 'px'
       window.scrollTo(0, 0)
     }

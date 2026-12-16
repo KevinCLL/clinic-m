@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Equipo de Profesionales - CODA Salud Mental Valencia",
-    "description": "Equipo de profesionales de CODA Salud Mental en Valencia: {equipo}. Psiquiatras, psicólogas clínicas y especialistas en bienestar."
+    "description": "Equipo de profesionales de CODA Salud Mental en Valencia: {equipo}. Psiquiatras, psicólogas y profesionales del bienestar."
   },
   "title": "Sobre Nosotras",
   "image": "/images/quienes_somos.jpg",
@@ -24,8 +24,8 @@
     {
       "title": "EQUIPO",
       "paragraphs": [
-        "Nuestro **abordaje clínico es integrativo**. Aunque cada profesional del equipo se ha formado en una o varias corrientes psicoterapéuticas, compartimos una forma de trabajar que **combina herramientas de distintos modelos terapéuticos**, siempre desde una **mirada amplia, flexible y basada en la evidencia científica** que nos permite adaptar la intervención a las necesidades de cada persona.",
-        "**Trabajamos en equipo**, seguimos en formación continua y nos supervisamos para profundizar y ampliar nuestra comprensión de las personas a las que acompañamos."
+        "Nuestro **abordaje clínico es integrativo**. Aunque cada profesional del equipo se ha formado en una o varias corrientes psicoterapéuticas, compartimos una forma de trabajar que **combina herramientas de distintos modelos terapéuticos**, siempre desde una **mirada amplia y flexible** que nos permita adaptar la intervención a las necesidades de cada persona.",
+        "**Trabajamos en equipo**, seguimos en formación continua y supervisamos nuestro trabajo para profundizar y ampliar nuestra comprensión de las personas a las que acompañamos."
       ]
     },
     {
@@ -36,5 +36,13 @@
       ]
     }
   ],
-  "teamTitle": "CONOCE A NUESTRO EQUIPO"
+  "teamTitle": "CONOCE A NUESTRO EQUIPO",
+  "profileLabels": {
+    "back": "Volver al equipo",
+    "specialties": "Especialidades",
+    "areas": "Áreas de intervención",
+    "activities": "Actividades",
+    "training": "Formación",
+    "experience": "Experiencia"
+  }
 }

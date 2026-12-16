@@ -6,39 +6,39 @@
   "order": 20,
   "visible": true,
   "color": "psicologia-clinica",
-  "description": "Abordaje terapéutico de problemas emocionales y dificultades psicológicas.",
+  "description": "Un espacio de escucha, acompañamiento y elaboración del malestar subjetivo.",
   "subtitle": "¿Qué ofrecemos en nuestro servicio de Psicología Clínica?",
   "paragraphs": [
-    "En nuestro servicio de Psicología Clínica trabajamos desde un enfoque integrador, que se nutre de diferentes modelos psicoterapéuticos basados en la evidencia (como la terapia cognitivo-conductual, terapias contextuales, humanistas, sistémica y EMDR entre otras), y que pone el foco en la persona en su totalidad, no solo en el síntoma.",
-    "Sabemos que cada persona es única y merece una intervención adaptada a sus características, historia, contexto vital y objetivos personales. Por eso diseñamos un plan terapéutico personalizado que acompañe desde el respeto, la calidez y la profesionalidad cada proceso de cambio.",
-    "Realizamos una evaluación psicológica detallada que nos permite comprender en profundidad los factores predisponentes, precipitantes y mantenedores del malestar emocional, y establecer así la intervención que mejor se adapte a las características de cada persona."
+    "En Coda se considera la Psicología Clínica como un espacio de escucha y encuentro, donde cada persona pueda poner en palabras aquello que le genera interrogantes, malestar o angustia. A través de la palabra y del vínculo terapéutico, se busca posibilitar una nueva mirada sobre aquello que incomoda, con el objetivo de comprender lo que sucede y mejorar la relación con uno mismo y con los demás.",
+    "Se parte de la idea de que cada persona es única y singular, con una historia, una forma particular de sentir y de relacionarse con el mundo. Es por esto que, el malestar no puede abordarse de manera aislada, sino teniendo en cuenta las experiencias, los vínculos, la historia personal y aquellos aspectos del ser que no siempre resultan evidentes o fáciles de reconocer.",
+    "El trabajo se sostiene a partir de la construcción de un vínculo terapéutico basado en la escucha activa, el respeto, la calidez y la confidencialidad. Se ofrece un espacio de confianza en el que cada persona pueda desplegar su historia, explorar sus preguntas y dar lugar a aquello que necesita ser escuchado, sin juicios y libre de valoraciones personales."
   ],
   "characteristics": [
-    "Psicólogas especializadas en psicología clínica.",
-    "Evaluación psicológica individualizada.",
-    "Psicoterapia basada en la evidencia científica.",
-    "Entrenamiento en estrategias de afrontamiento y regulación emocional.",
-    "Trabajo en equipo y coordinación con otros profesionales.",
-    "Seguimiento cercano y ajustado a la evolución."
+    "**Abordaje centrado en la singularidad**: un espacio donde cada persona pueda expresar y elaborar aquello que le genera malestar, teniendo en cuenta la historia personal, los vínculos y las particularidades de cada proceso.",
+    "**Construcción del vínculo terapéutico**: un encuentro sostenido en la confianza, el respeto, la calidez y la confidencialidad.",
+    "**Acompañamiento de los procesos subjetivos**: respeto por los tiempos y las necesidades de cada persona.",
+    "**Elaboración del malestar emocional**: trabajo sobre aquello que genera angustia, sufrimiento o dificultades en la vida cotidiana.",
+    "**Nuevas perspectivas y posibilidades**: favorecer otros modos de comprenderse, relacionarse consigo mismo y con los demás."
   ],
   "area": "adultos",
   "faqs": [
     {
       "pregunta": "¿Qué quiere decir \"especialista en psicología clínica\"?",
-      "respuesta": "La especialidad en psicología clínica vía PIR implica que, tras el grado de psicología y las pertinentes formaciones de postgrado, las profesionales de nuestra clínica han realizado una formación sanitaria especializada. Esta formación consiste en 4 años de residencia en un departamento del sistema de salud público, en el que se realizan formación y trabajo supervisado en diversos dispositivos especializados (salud mental de adultos, salud mental infanto-juvenil, adicciones, salud sexual y reproductiva, psicología de la salud, trastornos alimentarios, trastornos de personalidad…). Además de esto, cada profesional profundiza en uno o más ámbitos de su interés, pudiendo complementar la clínica con la investigación o la formación en el extranjero. Todo esto garantiza una formación altamente especializada, diversa e integral que permite abordar y acompañar la complejidad de los diferentes problemas de salud mental."
+      "respuesta": "La especialidad en psicología clínica vía PIR implica que, tras el grado de psicología y las pertinentes formaciones de postgrado, las profesionales de nuestra clínica han realizado una formación sanitaria especializada. Esta formación consiste en 4 años de residencia en un departamento del sistema de salud público, en el que se realizan formación y trabajo supervisado en diversos dispositivos especializados (salud mental de adultos, salud mental infanto-juvenil, adicciones, salud sexual y reproductiva, psicología de la salud, trastornos alimentarios, trastornos de personalidad…). Además de esto, cada profesional profundiza en uno o más ámbitos de su interés, pudiendo complementar la clínica con la investigación o la formación en el extranjero. Todo esto garantiza una formación altamente especializada, diversa e integral que permite abordar y acompañar la complejidad de los diferentes problemas de salud mental.",
+      "visible": false
     },
     {
-      "pregunta": "¿Cómo sé si necesito acudir a un psicólogo?",
-      "respuesta": "Si estás atravesando un momento de malestar emocional, dificultades en tus relaciones, cambios importantes en tu vida, sientes que no estás pudiendo gestionar tus emociones o tu malestar interfiere en tu vida cotidiana, es un buen momento para pedir ayuda. No hace falta \"tocar fondo\" para comenzar un proceso terapéutico."
+      "pregunta": "¿Qué motiva a consultar con un terapeuta?",
+      "respuesta": "Hay momentos de malestar emocional que pueden dificultar las relaciones, coincidir con cambios importantes o estar vinculados a situaciones que se repiten y generan sufrimiento. Iniciar un proceso terapéutico puede ofrecer un espacio para poner en palabras aquello que acontece, explorar su significado y abrir nuevas posibilidades de comprensión.\n\nNo es necesario atravesar una situación límite para solicitar ayuda. En ocasiones, el deseo de comprender lo que sucede y encontrar otros modos de posicionarse frente a ello constituye motivo suficiente para comenzar un proceso terapéutico."
     },
     {
-      "pregunta": "¿Cuánto dura una terapia psicológica?",
-      "respuesta": "La duración varía mucho según el motivo de consulta, los objetivos terapéuticos y el ritmo de cada persona. A lo largo del seguimiento, la profesional que te acompañe podrá orientarte al respecto. Lo importante es que te sientas acompañado/a y respetado/a en tu proceso."
+      "pregunta": "¿Cuánto dura un proceso terapéutico?",
+      "respuesta": "Cada proceso terapéutico es único y su duración se acuerda conjuntamente entre el paciente y el profesional, teniendo en cuenta las necesidades, circunstancias y objetivos de cada persona, así como su implicación y deseo de continuar. Puede tratarse de un proceso breve o prolongarse en el tiempo, según lo que necesite y quiera trabajar.\n\nSe entiende que los procesos de elaboración requieren tiempos propios, que no siempre coinciden con los tiempos cronológicos. Hay experiencias y situaciones que necesitan distintos recorridos para poder ser elaboradas, comprendidas y resignificadas."
     }
   ],
   "seo": {
     "title": "Psicología Clínica en Valencia - CODA Salud Mental",
-    "description": "Psicología clínica en Valencia. Psicoterapia basada en evidencia para ansiedad, depresión y dificultades emocionales. Psicólogas especialistas en CODA Salud Mental."
+    "description": "Psicología clínica en CODA Salud Mental, Valencia. Un espacio de escucha, acompañamiento y elaboración del malestar subjetivo."
   },
-  "professionalSummary": "Elvira García Trilles · Irene Saiz Arnedo · Diego Scaraffia · Esther Martínez Roca"
+  "professionalSummary": "Sofía Vélez Kloster · Rocío Gómez Mardarás · Esther Martínez Roca"
 }

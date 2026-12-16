@@ -9,7 +9,7 @@
     {
       "icon": "fa-brain",
       "title": "Psicoterapia",
-      "description": "Intervenciones psicológicas basadas en la evidencia, para el tratamiento de los distintos problemas de salud mental."
+      "description": "Intervenciones psicológicas basadas en la singularidad de cada persona y su contexto, para el tratamiento de los distintos problemas de salud mental."
     },
     {
       "icon": "fa-pills",
@@ -24,12 +24,22 @@
     {
       "icon": "fa-users",
       "title": "Orientación familiar",
-      "description": "Apoyo y asesoramiento para familias que necesitan herramientas para gestionar situaciones difíciles."
+      "description": "Apoyo y asesoramiento para familias que necesitan herramientas para acompañar situaciones difíciles."
     },
     {
       "icon": "fa-comment-dots",
       "title": "Terapia grupal",
-      "description": "Intervenciones terapéuticas en grupo, facilitando el aprendizaje compartido y el apoyo entre iguales."
+      "description": "Intervenciones terapéuticas en grupo, promoviendo el intercambio, la escucha y el apoyo entre iguales."
+    },
+    {
+      "icon": "fa-house",
+      "title": "Terapia psicológica a domicilio",
+      "description": "Atención psicológica para niños, adultos y personas mayores que, por limitaciones físicas, dificultades de movilidad o circunstancias psicológicas, necesitan recibir acompañamiento terapéutico en su propio hogar."
+    },
+    {
+      "icon": "fa-video",
+      "title": "Terapia psicológica online",
+      "description": "Atención psicológica para adultos mediante videollamada, dirigida a quienes prefieren realizar su proceso terapéutico a distancia por comodidad, dificultades de desplazamiento o motivos personales."
     }
   ]
 }

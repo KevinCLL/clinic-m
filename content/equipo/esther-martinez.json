@@ -11,5 +11,8 @@
   "activitySummary": "Sin asignar",
   "specialtyIds": [
     "psicologia-clinica"
-  ]
+  ],
+  "profile": {
+    "slug": "esther-martinez-roca"
+  }
 }

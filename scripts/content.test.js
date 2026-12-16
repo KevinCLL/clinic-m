@@ -1,15 +1,52 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readContent, validateContent, sitemap } from './content.js'
+import { canonicalUrl, profilePath } from '../src/data/model.js'
 
 test('Cada ficha visible tiene una URL única en el sitemap', () => {
-  const { pages, activities, services } = validateContent(readContent())
+  const { pages, activities, services, areas, teamMembers } = validateContent(readContent())
   const xml = sitemap(pages)
-  assert.equal(Object.keys(pages).length, 6 + activities.length + services.length)
-  for (const entry of [...services, ...activities]) {
+  const entries = [...services, ...activities, ...areas, ...teamMembers]
+  assert.equal(Object.keys(pages).length, 6 + entries.length)
+  assert.ok(xml.includes('<loc>https://www.codasaludmental.es/</loc>'))
+  for (const entry of entries) {
     assert.equal(pages[entry.link], entry.seo)
-    assert.equal(xml.split(entry.link + '</loc>').length, 2)
+    assert.equal(xml.split('<loc>' + canonicalUrl(entry.link) + '</loc>').length, 2)
   }
+})
+
+test('El perfil comparte la misma dirección desde el equipo, las especialidades y las actividades', () => {
+  const files = readContent()
+  const person = files['equipo/marta-sanchez']
+  const link = '/quienes-somos/marta-sanchez-llorens'
+  assert.equal(profilePath(person), link)
+  const catalog = validateContent(files)
+  assert.ok(catalog.pages[link].title.includes(person.name))
+  const profile = catalog.teamMembers.find((p) => p.link === link)
+  for (const entry of [...profile.groups.specialties, ...profile.groups.activities]) {
+    assert.ok(entry.team.some((p) => profilePath(p) === link))
+  }
+  person.name = 'Nombre actualizado'
+  person.profile.seoDescription = 'Presentación personalizada'
+  const updated = validateContent(files)
+  assert.match(updated.pages[link].title, /Nombre actualizado/)
+  assert.equal(updated.pages[link].description, person.profile.seoDescription)
+  person.visible = false
+  const hidden = validateContent(files)
+  assert.equal(hidden.pages[link], undefined)
+  assert.ok(!sitemap(hidden.pages).includes(link))
+  for (const entry of [...hidden.services, ...hidden.activities]) {
+    assert.ok(!entry.team.some((p) => profilePath(p) === link))
+  }
+})
+
+test('Se rechazan direcciones de perfil repetidas o inválidas', () => {
+  const files = readContent()
+  const person = files['equipo/marta-sanchez']
+  person.profile.slug = files['equipo/mara-descalzo'].profile.slug
+  assert.throws(() => validateContent(files), /perfil repetida/)
+  person.profile.slug = '../otra'
+  assert.throws(() => validateContent(files), /formato incorrecto/)
 })
 
 test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas del equipo', () => {
@@ -19,6 +56,8 @@ test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas de
   const activity = Object.values(files).find((item) => item.targetAudience)
   files['equipo/prueba'] = {
     ...original,
+    profile: undefined,
+    areaIds: [],
     visible: true,
     id: 'prueba',
     name: 'Prueba',
@@ -40,6 +79,7 @@ test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas de
   const catalog = validateContent(files)
   assert.equal(catalog.services.find((s) => s.id === 'prueba').team[0].image, activity.image)
   const person = catalog.teamMembers.find((p) => p.id === 'prueba')
+  assert.equal(person.link, '/quienes-somos/prueba')
   assert.deepEqual(
     person.specialties.map((s) => s.link),
     ['/servicios/prueba', '/actividades/prueba'],
@@ -70,12 +110,44 @@ test('Ocultar una especialidad elimina sus enlaces y su URL pública', () => {
   const files = readContent()
   const id = files['paginas/inicio'].featured[0].service
   files['especialidades/' + id].visible = false
-  const { pages, teamMembers, featured, lifeStages } = validateContent(files)
+  const { pages, teamMembers, featured } = validateContent(files)
   assert.equal(pages['/servicios/' + id], undefined)
-  assert.ok([...featured, ...lifeStages].every((item) => item.service !== id))
+  assert.ok(featured.every((item) => item.service !== id))
   assert.ok(
     teamMembers.every((person) => person.specialties.every((s) => s.link !== '/servicios/' + id)),
   )
+})
+
+test('Las etapas, las etiquetas y las especialidades comparten las áreas visibles', () => {
+  const files = readContent()
+  const person = files['equipo/mara-descalzo']
+  person.areaIds = ['adultos']
+  const link = '/areas/adultos'
+  const tags = (catalog) => catalog.teamMembers.find((p) => p.id === person.id).specialties
+  const catalog = validateContent(files)
+  assert.ok(tags(catalog).some((item) => item.link === link))
+  for (const stage of catalog.lifeStages) assert.ok(catalog.pages['/areas/' + stage.area])
+  const area = catalog.areas.find((a) => a.link === link)
+  for (const id of ['terapia-emdr', 'mindfulness']) {
+    assert.equal(catalog.services.find((s) => s.id === id).intervention, area)
+  }
+  files['areas/adultos'].visible = false
+  const hidden = validateContent(files)
+  assert.equal(hidden.pages[link], undefined)
+  assert.ok(!hidden.lifeStages.some((stage) => stage.area === 'adultos'))
+  assert.ok(!hidden.services.some((s) => s.intervention?.id === 'adultos'))
+  assert.ok(!tags(hidden).some((item) => item.link === link))
+})
+
+test('Solo se muestran las preguntas publicadas de una especialidad', () => {
+  const files = readContent()
+  const service = files['especialidades/psicologia-clinica']
+  const question = { pregunta: '¿Prueba?', respuesta: 'Prueba', visible: false }
+  service.faqs = [question]
+  const questions = () => validateContent(files).services.find((s) => s.id === service.id).faqs
+  assert.deepEqual(questions(), [])
+  question.visible = true
+  assert.deepEqual(questions(), [question])
 })
 
 test('El área se comparte y no permite enlaces a una ficha eliminada', () => {

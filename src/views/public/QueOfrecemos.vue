@@ -14,7 +14,7 @@
         <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ general.servicesTitle }}</h2>
 
         <div class="max-w-5xl mx-auto">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div
               v-for="card in general.cards"
               :key="card.title"
@@ -24,13 +24,13 @@
                 <div class="w-12 h-12 min-w-[50px] bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mr-4">
                   <i :class="`fas ${card.icon} text-icon`"></i>
                 </div>
-                <h3 class="text-xl md:text-2xl font-semibold text-primary-700">{{ card.title }}</h3>
+                <h3 class="text-xl md:text-2xl font-semibold text-primary-700 [overflow-wrap:anywhere]">{{ card.title }}</h3>
               </div>
               <p class="text-gray-600 text-base md:text-lg">{{ card.description }}</p>
             </div>
 
 
-            <div class="service-card bg-white rounded-xl shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-300 transform hover:-translate-y-1 lg:col-span-3">
+            <div class="service-card bg-white rounded-xl shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-300 transform hover:-translate-y-1 md:col-span-2">
               <div class="flex items-center mb-4">
                 <div class="w-12 h-12 min-w-[50px] bg-secondary-100 text-secondary-600 rounded-full flex items-center justify-center mr-4">
                   <i class="fas fa-heart text-icon"></i>
@@ -50,7 +50,7 @@
     </section>
 
 
-    <section class="py-12 md:py-16 bg-white relative overflow-hidden">
+    <section id="especialidades" class="py-12 md:py-16 bg-white relative overflow-hidden">
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda2" alt="" img-class="absolute left-0 top-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-sway" loading="lazy" />
       <ResponsiveImage :src="plantImages.ramasFondoDerecha2" alt="" img-class="absolute right-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-sway-reverse" loading="lazy" />
 
@@ -58,11 +58,11 @@
         <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ page.specialtiesTitle }}</h2>
 
         <div class="max-w-6xl mx-auto">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="flex flex-wrap justify-center gap-8">
             <div
               v-for="service in services"
               :key="service.id"
-              :class="`specialty-card bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-specialty-${service.color === 'emdr' ? 'terapia-emdr' : service.color} hover:-translate-y-1 group flex flex-col h-full`"
+              :class="`specialty-card w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-specialty-${service.color === 'emdr' ? 'terapia-emdr' : service.color} hover:-translate-y-1 group flex flex-col`"
             >
               <router-link
                 :to="`/servicios/${service.id}`"
@@ -97,13 +97,13 @@
         <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ page.areasTitle }}</h2>
 
         <div class="max-w-6xl mx-auto">
-          <div class="flex flex-col lg:flex-row gap-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
-            <div v-for="area in areas" :key="area.id" class="lg:w-1/3 bg-white p-6 rounded-xl shadow-soft transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1">
-              <div class="bg-primary-600 text-white py-2 px-4 rounded-lg mb-6">
+            <div v-for="area in areas" :key="area.id" class="bg-white p-6 rounded-xl shadow-soft transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1">
+              <router-link :to="area.link" class="block bg-primary-600 text-white py-2 px-4 rounded-lg mb-6 hover:opacity-90">
                 <h3 class="text-xl md:text-2xl font-bold text-center">{{ area.title }}</h3>
-              </div>
-              <ul class="text-gray-700 list-disc pl-5" :class="area.id === 'infanto-juvenil' ? 'space-y-3' : 'space-y-2'">
+              </router-link>
+              <ul class="text-gray-700 list-disc pl-5 space-y-3">
                 <li v-for="(item, index) in area.items" :key="index">
                   <strong>{{ item.title }}{{ item.details?.length ? ':' : '' }}</strong>
                   <ul v-if="item.details?.length > 1" class="list-disc pl-6 mt-1 space-y-1">

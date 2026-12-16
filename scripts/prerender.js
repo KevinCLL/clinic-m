@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { preview } from 'vite'
 import puppeteer from 'puppeteer'
 import { readContent, validateContent } from './content.js'
-import { siteUrl } from '../src/data/model.js'
+import { redirects, canonicalUrl } from '../src/data/model.js'
 
 const { pages } = validateContent(readContent())
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 } })
@@ -24,7 +24,7 @@ try {
     await page.waitForSelector('#app[data-v-app] main :is(h1,h2)', { timeout: 10000 })
     await page.waitForSelector('link[rel=canonical]', { timeout: 10000 })
     const canonical = await page.$eval('link[rel=canonical]', (link) => link.href)
-    if (canonical !== siteUrl + route || (await page.title()) !== seo.title || errors.length) {
+    if (canonical !== canonicalUrl(route) || (await page.title()) !== seo.title || errors.length) {
       throw new Error('Error en ' + route + ' ' + errors.join(', '))
     }
     renders.set(route, await page.content())
@@ -34,6 +34,12 @@ try {
     const dir = join('dist', route)
     mkdirSync(dir, { recursive: true })
     writeFileSync(join(dir, 'index.html'), html)
+  }
+  for (const [path, target] of Object.entries(redirects)) {
+    const dir = join('dist', path)
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, 'index.html'),
+      `<!doctype html><html lang="es"><meta charset="utf-8"><title>CODA</title><meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">Ver especialidades</a></html>`)
   }
   console.log(renders.size, 'páginas generadas')
 } finally {

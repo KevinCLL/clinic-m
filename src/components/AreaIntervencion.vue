@@ -1,6 +1,6 @@
 <template>
-  <div class="-mt-4">
-    <h3 class="text-2xl font-bold mb-6 text-primary-700">{{ area.title }}</h3>
+  <div :class="{ '-mt-4': !standalone }">
+    <h3 v-if="!standalone" class="text-2xl font-bold mb-6 text-primary-700">{{ area.title }}</h3>
     <ul class="space-y-3 columns-1 md:columns-2 lg:columns-3 gap-8">
       <li v-for="(item, index) in area.items" :key="index" class="flex items-start break-inside-avoid">
         <div class="flex-shrink-0 h-5 w-5 mr-2 mt-1 text-primary-500">
@@ -13,7 +13,7 @@
 </template>
 
 <script setup>
-defineProps({ area: { type: Object, required: true } })
+defineProps({ standalone: Boolean, area: { type: Object, required: true } })
 </script>
 
 <style scoped>

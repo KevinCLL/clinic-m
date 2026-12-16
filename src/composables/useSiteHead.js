@@ -2,15 +2,32 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@vueuse/head'
 import { pages, services, teamMembers, contactInfo as info } from '@/data/catalog.js'
-import { siteUrl } from '@/data/model.js'
+import { canonicalUrl, siteUrl } from '@/data/model.js'
 import { getImageWithVariants } from '@/utils/imageUtils.js'
 
 const names = teamMembers.map((member) => member.name)
 const team = new Intl.ListFormat('es').format(names)
 const { lat, lng } = info.map.coordinates
-const image = siteUrl + getImageWithVariants(info.shareImage).desktop
+const imageUrl = (path) => new URL(getImageWithVariants(path).desktop, siteUrl).href
+const image = imageUrl(info.shareImage)
+const clinicId = siteUrl + '/#clinica'
+function personData(member) {
+  const url = canonicalUrl(member.link)
+  return {
+    '@id': url + '#persona',
+    '@type': member.physician ? ['Person', 'IndividualPhysician'] : 'Person',
+    url,
+    name: member.name,
+    jobTitle: member.role.replaceAll('\n', '. '),
+    medicalSpecialty: member.physician ? 'https://schema.org/Psychiatric' : undefined,
+    sameAs: member.linkedin || undefined,
+    image: member.image ? imageUrl(member.image) : undefined,
+    worksFor: { '@id': clinicId },
+  }
+}
 const business = {
   '@context': 'https://schema.org',
+  '@id': clinicId,
   '@type': 'MedicalBusiness',
   name: info.clinicName,
   alternateName: info.clinicShortName,
@@ -35,13 +52,7 @@ const business = {
   })),
   sameAs: Object.values(info.social),
   medicalSpecialty: ['Psychiatry', 'ClinicalPsychology'],
-  employee: teamMembers.map((member) => ({
-    '@type': member.physician ? 'Physician' : 'Person',
-    name: member.name,
-    jobTitle: member.role.replaceAll('\n', '. '),
-    medicalSpecialty: member.physician ? 'Psychiatry' : undefined,
-    sameAs: member.linkedin || undefined,
-  })),
+  employee: teamMembers.map(personData),
   image,
   priceRange: '$$',
 }
@@ -56,8 +67,23 @@ export function useSiteHead() {
     computed(() => {
       const path = route.path.replace(/\/$/, '') || '/'
       const seo = pages[path] || pages['/']
+      const member = teamMembers.find((item) => item.link === path)
+      const url = canonicalUrl(path)
+      const description = seo.description.replaceAll('{equipo}', team)
+      const shareTitle = member ? seo.title : info.shareTitle
+      const shareDescription = member ? description : info.shareDescription
+      const shareImage = member?.image ? imageUrl(member.image) : image
       const faqs = services.find((service) => service.link === path)?.faqs
       const script = [jsonLd(business)]
+      if (member)
+        script.push(jsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url,
+          name: seo.title,
+          description,
+          mainEntity: personData(member),
+        }))
       if (faqs?.length)
         script.push(
           jsonLd({
@@ -72,23 +98,23 @@ export function useSiteHead() {
         )
       return {
         title: seo.title,
-        link: [{ rel: 'canonical', href: siteUrl + path }],
+        link: [{ rel: 'canonical', href: url }],
         meta: [
-          { name: 'description', content: seo.description.replaceAll('{equipo}', team) },
+          { name: 'description', content: description },
           { name: 'keywords', content: info.keywords.replaceAll('{equipo}', names.join(', ')) },
           { name: 'author', content: info.clinicName },
           { name: 'geo.placename', content: info.address.city },
           { name: 'geo.position', content: lat + ';' + lng },
           { name: 'ICBM', content: lat + ', ' + lng },
           { property: 'og:site_name', content: info.clinicName },
-          { property: 'og:title', content: info.shareTitle },
-          { property: 'og:description', content: info.shareDescription },
-          { property: 'og:image', content: image },
-          { property: 'og:image:secure_url', content: image },
-          { property: 'og:url', content: siteUrl + path },
-          { name: 'twitter:title', content: info.shareTitle },
-          { name: 'twitter:description', content: info.shareDescription },
-          { name: 'twitter:image', content: image },
+          { property: 'og:title', content: shareTitle },
+          { property: 'og:description', content: shareDescription },
+          { property: 'og:image', content: shareImage },
+          { property: 'og:image:secure_url', content: shareImage },
+          { property: 'og:url', content: url },
+          { name: 'twitter:title', content: shareTitle },
+          { name: 'twitter:description', content: shareDescription },
+          { name: 'twitter:image', content: shareImage },
         ],
         script,
       }

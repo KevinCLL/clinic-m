@@ -1,0 +1,42 @@
+{
+  "id": "infancia",
+  "title": "Salud Mental Infantil",
+  "cardTitle": "PSICOLOGÍA CLÍNICA INFANTIL",
+  "badge": "Infancia",
+  "order": 30,
+  "visible": true,
+  "color": "infancia-adolescencia",
+  "description": "Un espacio terapéutico para escuchar, comprender y acompañar las dificultades emocionales, conductuales y vinculares propias de la infancia, respetando la singularidad de cada niño o niña.",
+  "subtitle": "¿Qué ofrecemos en nuestro servicio de Psicología Clínica Infantil?",
+  "paragraphs": [
+    "En Coda contamos con un equipo multidisciplinar especializado en salud mental infantil y adolescente, integrado por profesionales de Psicología y Psiquiatría. Ofrecemos evaluación, orientación diagnóstica y tratamiento psicoterapéutico, atendiendo las dificultades emocionales, conductuales y vinculares que puedan presentarse durante el desarrollo.",
+    "Entendemos que cada niño y niña tiene una manera singular de expresar lo que siente y aquello que le sucede. En la infancia, el malestar no siempre encuentra palabras para expresarse y puede manifestarse de diferentes maneras, a través de reacciones emocionales intensas, dificultades en el comportamiento, miedos, conflictos en los vínculos o manifestaciones en el cuerpo.",
+    "Ofrecemos un espacio terapéutico donde, a través de la escena lúdica, el niño pueda elaborar y simbolizar aquello que le sucede. Acompañamos su desarrollo emocional y subjetivo, atendiendo a las necesidades y desafíos propios de cada etapa vital y respetando los tiempos particulares de cada proceso.",
+    "Entendemos que el niño crece dentro de una trama de vínculos y relaciones. Por eso, trabajamos también con las familias y, cuando es necesario, en coordinación con escuelas y otros profesionales, para comprender las dificultades y construir conjuntamente formas de acompañar su desarrollo y bienestar."
+  ],
+  "characteristics": [
+    "**Atención multidisciplinar**: trabajo conjunto entre Psicología Clínica y Psiquiatría.",
+    "**Evaluación y orientación diagnóstica**: comprensión de las dificultades emocionales, conductuales y vinculares de cada niño o adolescente.",
+    "**Psicoterapia a través del juego**: espacio de expresión y elaboración del mundo emocional infantil.",
+    "**Acompañamiento del desarrollo**: atención a las necesidades y desafíos propios de cada etapa evolutiva.",
+    "**Trabajo con las familias**: escucha y orientación para acompañar los procesos de crecimiento y las dificultades que puedan surgir.",
+    "**Coordinación con otros profesionales**: articulación con escuelas, médicos y otros referentes cuando resulta necesario.",
+    "**Atención individualizada**: respeto por la singularidad y los tiempos de cada proceso terapéutico."
+  ],
+  "area": "infancia",
+  "faqs": [
+    {
+      "pregunta": "¿Qué puede motivar una consulta psicológica durante la infancia?",
+      "respuesta": "Las dificultades emocionales, los cambios en el comportamiento, los miedos o los problemas en las relaciones pueden ser motivo de consulta, tanto por iniciativa de las familias como por recomendación de la escuela o del pediatra.\n\nNo es necesario que exista un problema grave o una dificultad evidente. La inquietud por el bienestar del niño, el deseo de comprender qué le sucede o de acompañar mejor su desarrollo son motivos suficientes para solicitar un espacio para el niño."
+    },
+    {
+      "pregunta": "¿Cuánto dura una terapia psicológica infantil?",
+      "respuesta": "La duración de un tratamiento psicológico infantil depende de las necesidades de cada niño o niña, de las dificultades que motivan la consulta y de las circunstancias personales y familiares que atraviesa.\n\nEl proceso requiere un tiempo para construir un vínculo de confianza y favorecer que el niño pueda expresar y elaborar aquello que le sucede. Por ello, no existe una duración establecida de antemano, sino que el tratamiento se desarrolla respetando sus tiempos, según su momento constitutivo y la evolución a lo largo del proceso."
+    }
+  ],
+  "seo": {
+    "title": "Salud Mental Infantil en Valencia - CODA",
+    "description": "Un espacio terapéutico para escuchar, comprender y acompañar las dificultades emocionales, conductuales y vinculares propias de la infancia, respetando la singularidad de cada niño o niña."
+  },
+  "professionalSummary": "Mara Descalzo Cabadés · Sofía Vélez Kloster · Rocío Gómez Mardarás"
+}

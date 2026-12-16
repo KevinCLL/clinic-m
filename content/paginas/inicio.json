@@ -47,31 +47,31 @@
       "title": "Infancia",
       "image": "/images/child.jpg",
       "alt": "Niños jugando",
-      "service": "infancia-adolescencia"
+      "area": "infancia"
     },
     {
       "title": "Adolescencia",
       "image": "/images/teen.jpg",
       "alt": "Adolescentes",
-      "service": "infancia-adolescencia"
+      "area": "adolescencia"
     },
     {
       "title": "Adultos",
       "image": "/images/adult.jpg",
       "alt": "Adultos",
-      "service": "psicologia-clinica"
+      "area": "adultos"
     },
     {
       "title": "Perinatal",
       "image": "/images/perinatal.jpg",
       "alt": "Embarazo y maternidad",
-      "service": "perinatal"
+      "area": "perinatal"
     },
     {
       "title": "Tercera edad",
       "image": "/images/third_age.jpg",
       "alt": "Adultos mayores",
-      "service": "psicologia-clinica"
+      "area": "adultos"
     }
   ],
   "contactTitle": "Contacto",

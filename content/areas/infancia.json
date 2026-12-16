@@ -1,0 +1,67 @@
+{
+  "id": "infancia",
+  "title": "ÁREA DE INFANCIAS",
+  "badge": "Infancia",
+  "order": 20,
+  "visible": true,
+  "items": [
+    {
+      "title": "Dificultades emocionales",
+      "details": [
+        "ansiedad, miedos y fobias, ansiedad de separación, tristeza persistente, dificultades para gestionar las emociones, duelo y adaptación a cambios familiares o vitales."
+      ]
+    },
+    {
+      "title": "Trastornos del neurodesarrollo",
+      "details": [
+        "Trastorno por Déficit de Atención e Hiperactividad (TDAH) y Trastorno del Espectro Autista (TEA)."
+      ]
+    },
+    {
+      "title": "Dificultades de conducta y regulación",
+      "details": [
+        "rabietas intensas o frecuentes, impulsividad, autolesiones, dificultades para aceptar límites, conductas desafiantes y problemas de autorregulación emocional."
+      ]
+    },
+    {
+      "title": "Dificultades vinculares y relacionales",
+      "details": [
+        "problemas en el vínculo con las figuras de referencia, dificultades en las relaciones familiares, problemas de socialización, aislamiento, rechazo entre iguales y acoso escolar."
+      ]
+    },
+    {
+      "title": "Dificultades relacionadas con la alimentación",
+      "details": [
+        "selectividad alimentaria, rechazo de determinados alimentos, dificultades durante las comidas, restricción alimentaria y problemas en la incorporación de nuevos alimentos."
+      ]
+    },
+    {
+      "title": "Dificultades del sueño",
+      "details": [
+        "problemas para conciliar o mantener el sueño, pesadillas, terrores nocturnos y miedos nocturnos."
+      ]
+    },
+    {
+      "title": "Manifestaciones psicosomáticas",
+      "details": [
+        "alergias, asma, enuresis, encopresis y otras manifestaciones físicas y corporales que pueden estar relacionadas con el malestar emocional."
+      ]
+    },
+    {
+      "title": "Experiencias traumáticas y situaciones difíciles",
+      "details": [
+        "separación de los padres, pérdidas, cambios familiares, experiencias de violencia, situaciones de abuso o acontecimientos que generan sufrimiento emocional."
+      ]
+    },
+    {
+      "title": "Diversidad sexual y de género",
+      "details": [
+        "acompañamiento en la exploración de la identidad, la expresión de género y las vivencias relacionadas con la diversidad sexual durante la infancia."
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Áreas de intervención en la infancia - CODA Valencia",
+    "description": "Un espacio terapéutico para escuchar, comprender y acompañar las dificultades emocionales, conductuales y vinculares propias de la infancia, respetando la singularidad de cada niño o niña."
+  }
+}

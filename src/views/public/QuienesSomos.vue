@@ -41,7 +41,7 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute left-0 bottom-10 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-gentle-breeze-reverse" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ page.teamTitle }}</h2>
+        <h2 id="equipo" class="section-title-primary text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12">{{ page.teamTitle }}</h2>
 
         <div class="max-w-6xl mx-auto">
           <div class="flex flex-wrap justify-center gap-8">
@@ -49,6 +49,7 @@
               v-for="member in teamMembers"
               :key="member.id"
               :name="member.name"
+              :link="member.link"
               :role="member.role"
               :specialties="member.specialties"
               :image="member.image"

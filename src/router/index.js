@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { pages } from '@/data/catalog.js'
+import { redirects } from '@/data/model.js'
 
 import MainLayout from '../layouts/MainLayout.vue'
 
@@ -21,6 +22,11 @@ const routes = [
         component: () => import('@/views/public/QuienesSomos.vue')
       },
       {
+        path: 'quienes-somos/:slug',
+        name: 'profesional-detalle',
+        component: () => import('@/views/public/ProfesionalDetalle.vue')
+      },
+      {
         path: 'que-ofrecemos',
         name: 'que-ofrecemos',
         component: () => import('@/views/public/QueOfrecemos.vue')
@@ -29,6 +35,11 @@ const routes = [
         path: 'actividades',
         name: 'actividades',
         component: () => import('@/views/public/Actividades.vue')
+      },
+      {
+        path: 'areas/:id',
+        name: 'area-detalle',
+        component: () => import('@/views/public/AreaDetalle.vue')
       },
       {
         path: 'servicios/:id',
@@ -92,6 +103,7 @@ const router = createRouter({
 
 router.beforeEach(to => {
   const path = to.path.replace(/\/$/, '') || '/'
+  if (Object.hasOwn(redirects, path)) return redirects[path]
   if (!Object.hasOwn(pages, path)) return '/'
 })
 

@@ -129,12 +129,12 @@ content:
             label: Texto alternativo
             type: string
             required: true
-          - name: service
-            label: Especialidad de destino
+          - name: area
+            label: Área de intervención de destino
             type: reference
             required: true
             options:
-              collection: especialidades
+              collection: areas
               multiple: false
               value: '{fields.id}'
               label: '{fields.title}'
@@ -210,6 +210,35 @@ content:
             type: string
             required: true
             description: Para cambiar las fotos y los perfiles, abre **Quiénes somos → Profesionales**.
+          - name: profileLabels
+            label: Textos comunes de las páginas de profesionales
+            type: object
+            required: true
+            fields:
+              - name: back
+                label: Volver al equipo
+                type: string
+                required: true
+              - name: specialties
+                label: Especialidades
+                type: string
+                required: true
+              - name: areas
+                label: Áreas de intervención
+                type: string
+                required: true
+              - name: activities
+                label: Actividades
+                type: string
+                required: true
+              - name: training
+                label: Formación
+                type: string
+                required: true
+              - name: experience
+                label: Experiencia
+                type: string
+                required: true
           - name: seo
             component: seo
       - name: equipo
@@ -241,12 +270,52 @@ content:
             label: Cargo y titulación
             type: text
             required: true
+          - name: profile
+            label: Página individual
+            type: object
+            description: La ficha se genera a partir del nombre, el cargo y las asignaciones. Los siguientes campos son opcionales.
+            fields:
+              - name: slug
+                label: Dirección de la página
+                type: string
+                pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+                description: Parte final de /quienes-somos/ en minúsculas y con guiones. Si está vacía se usa el identificador. Consérvala una vez publicada.
+              - name: bio
+                label: Presentación
+                type: text
+                description: Separa los párrafos con una línea en blanco. Usa **negrita** para resaltar palabras.
+              - name: training
+                label: Formación
+                type: text
+                description: Escribe una titulación por línea.
+              - name: experience
+                label: Experiencia
+                type: text
+                description: Escribe una experiencia por línea.
+              - name: seoTitle
+                label: Título para buscadores
+                type: string
+                description: Si está vacío, se genera con el nombre, el cargo y la clínica.
+              - name: seoDescription
+                label: Descripción para buscadores
+                type: text
+                description: Si está vacía, se genera con los datos del perfil.
           - name: specialtyIds
             label: Especialidades
             type: reference
             description: Elige todas las especialidades que ofrece este profesional. Al guardar, su nombre aparecerá en esas fichas de **Qué ofrecemos → Especialidades**.
             options:
               collection: especialidades
+              multiple: true
+              value: '{fields.id}'
+              label: '{fields.title}'
+              search: title,badge
+          - name: areaIds
+            label: Áreas adicionales en la tarjeta
+            type: reference
+            description: Opcional. Añade enlaces a etapas como Adultos si no tienen su propia especialidad. No es necesario repetir Infancia o Adolescencia si ya las has seleccionado arriba.
+            options:
+              collection: areas
               multiple: true
               value: '{fields.id}'
               label: '{fields.title}'
@@ -264,8 +333,7 @@ content:
           - name: image
             label: Foto del profesional
             type: image
-            description: Sube una sola imagen. Una foto cuadrada aprovecha mejor el espacio de la tarjeta.
-            required: true
+            description: Sube una sola imagen. Una foto cuadrada aprovecha mejor el espacio de la tarjeta. Si la dejas vacía, se mostrarán las iniciales.
           - name: linkedin
             label: LinkedIn
             type: string
@@ -499,6 +567,7 @@ content:
             type: text
             required: true
             list: true
+            description: Usa **negrita** para resaltar palabras.
           - name: area
             label: Área de intervención
             type: reference
@@ -527,6 +596,10 @@ content:
                 type: text
                 required: true
                 description: Usa **negrita** para resaltar palabras.
+              - name: visible
+                label: Mostrar esta pregunta en la web
+                type: boolean
+                default: true
           - name: seo
             component: seo
       - name: areas
@@ -551,6 +624,10 @@ content:
             description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
           - name: title
             label: Título
+            type: string
+            required: true
+          - name: badge
+            label: Etiqueta breve para las tarjetas del equipo
             type: string
             required: true
           - name: order
@@ -579,7 +656,9 @@ content:
                 label: Detalles
                 type: text
                 list: true
-            description: Estos textos se muestran en **Qué ofrecemos** y en las fichas de especialidad vinculadas a esta área.
+            description: Esta lista se comparte entre la página de la etapa, Qué ofrecemos y las especialidades vinculadas.
+          - name: seo
+            component: seo
       - name: grupo-actividades
         label: Actividades
         type: group

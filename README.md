@@ -11,9 +11,12 @@ Usa Node 22 y `npm ci`. Para ejecutar las pruebas de navegador hace falta Chrome
 | `npm run build:prerender` | Genera en dist el HTML y el sitemap, sin publicar |
 | `npm run preview -- --strictPort` | Sirve la compilación en http://localhost:4173 |
 | `npm run compare:live` | Con la previsualización abierta, compara cada página del sitemap público en Chrome a 390, 768 y 1440 px |
+| `npm run compare:review` | Con la previsualización abierta en 4173, revisa las páginas locales en esas tres anchuras, incluidas las nuevas, en `coverage/review/index.html` |
 | `npm run dev:cms` | Descarga el contenido del repositorio privado de pruebas y sirve una copia en http://localhost:7778 o en el siguiente puerto libre |
 
 La comparación guarda las capturas, los datos de cada página, `results.json` y un visor `index.html` en `coverage/comparison`. Se oculta el mapa externo y se detienen las animaciones durante las capturas. Se comprueban texto, enlaces, textos alternativos, título, descripción, fuentes y píxeles. Cualquier diferencia hace que el comando devuelva un código de error. Con `npm run compare:prod` puedes guardar solo la referencia y con `npm run compare:local` repetir la comparación contra esa referencia. Las fuentes y la caché del navegador pueden variar entre sesiones.
+
+Para revisar cambios intencionados usa `npm run compare:review` después de compilar. El informe conserva las capturas de las páginas nuevas y permite comparar con producción las que tienen la misma URL. En este modo las diferencias visuales no provocan un error. Comprueba los enlaces antiguos por separado.
 
 Los formularios en localhost bloquean los envíos. El destino técnico de los mensajes en la web pública permanece en el código. Cambiar el correo mostrado en el CMS no cambia el destinatario.
 
@@ -48,6 +51,9 @@ En esta fase no hay sincronización hacia producción. El comando existente `npm
 
 - La primera opción de cada grupo de páginas reúne su presentación y textos generales. Los elementos plegados muestran su título. Despliega la fila que quieras editar. Si cambias la dirección, el horario o el teléfono, revisa los textos escritos a mano en **Contacto → Página de contacto → Buscadores**.
 - En **Quiénes somos → Profesionales** la visibilidad y el orden controlan el listado. Conserva el identificador de las fichas ya creadas.
+- Si aún no tienes un retrato, deja la foto vacía. La tarjeta mostrará las iniciales. **Áreas adicionales en la tarjeta** permite enlazar una etapa sin especialidad propia, como Adultos.
+- En **Inicio → Etapas de la vida** selecciona el área de destino de cada imagen. Puedes enlazar varias etapas a la misma área. Su página muestra las intervenciones y enlaza las especialidades que tienen seleccionada esa área.
+- Dentro de una especialidad puedes desactivar **Mostrar esta pregunta en la web** para conservar una pregunta frecuente en el editor sin mostrarla en la ficha ni en los datos estructurados.
 - Para asignar o quitar especialidades, abre **Quiénes somos → Profesionales**, elige una persona y edita **Especialidades**. Puedes elegir varias o dejar la selección vacía. La web obtiene de aquí los nombres que muestra en cada especialidad. Si necesitas un orden distinto al del equipo, rellena **Orden en las especialidades**.
 - En **Qué ofrecemos → Especialidades** se consulta el equipo de cada especialidad. Las actividades se siguen asignando en **Qué ofrecemos → Actividades → Listado** y se consultan en la ficha del profesional. Las áreas se editan una vez y se muestran en el catálogo y en los detalles vinculados.
 - Los resúmenes del editor son de solo lectura. Tras guardar espera a que termine [Actualizar resumen del equipo](https://github.com/KevinCLL/clinic-m-cms-pruebas/actions/workflows/resumen-equipo.yml) y vuelve a abrir la ficha. Las asignaciones ocultas se indican entre paréntesis. Para sincronizar los resúmenes en una copia local ejecuta `node scripts/sync-team.mjs`. El flujo se limita a la rama main del repositorio de pruebas y solo actualiza los resúmenes de equipo y especialidades.
@@ -63,8 +69,12 @@ Vite ejecuta el mismo procesado al arrancar `npm run dev:cms`, durante el desarr
 
 Las imágenes originales aprobadas se reconocen por nombre y huella SHA-256 en `scripts/approved-images.json`. Mantienen su presentación previa y sus variantes de `src/assets/variants`. Al sustituir el archivo por otro, aunque tenga el mismo nombre, se aplica el procesamiento nuevo. No se recuperan copias de `images-original`.
 
-## SEO pendiente para después de los cambios de diciembre
+## Páginas del equipo y buscadores
 
-- Revisar en Search Console la indexación y las consultas por nombre de profesional. Comprobar la coherencia de las URL canónicas, las redirecciones con y sin `www` y el sitemap.
-- Preparar una página por profesional visible en `/profesionales/<identificador>`, editable desde su ficha en Pages CMS. Incluir biografía, formación, experiencia y metadatos propios. Reutilizar las relaciones con especialidades y actividades.
-- Enlazar cada perfil desde el equipo y las fichas correspondientes. Incluirlo en el prerrenderizado y el sitemap, revisar los datos estructurados y medir los resultados tras la publicación.
+Cada profesional visible tiene una página en `/quienes-somos/<nombre-y-apellidos>/`. El equipo, las especialidades y las actividades enlazan a ella. Al ocultar al profesional desaparecen el perfil, sus enlaces y la entrada del sitemap en la siguiente compilación.
+
+En **Quiénes somos → Profesionales → Página individual** puedes añadir una presentación, formación y experiencia. Separa los párrafos de la presentación con una línea en blanco. Escribe una entrada por línea en formación y experiencia. Las secciones vacías se omiten. Los títulos comunes y el enlace de vuelta al equipo se editan en la página de **Quiénes somos**.
+
+La dirección se define al dar de alta a la persona. Si la dejas vacía se usa el identificador de su ficha. Evita cambiarla después de publicar para conservar los enlaces. El título y la descripción para buscadores se generan con los datos del perfil salvo que rellenes sus campos personalizados.
+
+La compilación genera el HTML de cada perfil y sus datos estructurados de tipo `ProfilePage`. Las direcciones canónicas y el sitemap usan el dominio `www.codasaludmental.es` con barra final en las páginas. Tras publicar, comprobar la indexación de los perfiles y las consultas por nombre en Search Console.

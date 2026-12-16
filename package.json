@@ -15,6 +15,7 @@
     "compare:prod": "node scripts/compare.js --baseline",
     "compare:local": "node scripts/compare.js",
     "compare:live": "node scripts/compare.js --live",
+    "compare:review": "node scripts/compare.js --live --review",
     "lint": "eslint . --fix",
     "format": "prettier --write src/",
     "optimize:images": "npm run build -- --mode production",

@@ -47,7 +47,7 @@
                       <i class="fas fa-user"></i>
                     </div>
                     <div>
-                      <p class="font-medium text-black">{{ responsable.name }}</p>
+                      <router-link :to="profilePath(responsable)" class="font-medium text-secondary-700 underline underline-offset-4">{{ responsable.name }}</router-link>
                       <p class="text-sm text-gray-500">{{ responsable.role }}</p>
                     </div>
                   </li>
@@ -85,6 +85,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { activities } from '@/data/catalog.js'
+import { profilePath } from '@/data/model.js'
 import { InlineText } from '@/components/InlineText.js'
 import page from '../../../content/paginas/actividades.json'
 import InfoComponent from '@/components/InfoComponent.vue'
