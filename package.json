@@ -17,6 +17,7 @@
     "compare:live": "node scripts/compare.js --live",
     "compare:review": "node scripts/compare.js --live --review",
     "lint": "eslint . --fix",
+    "lint:check": "eslint src scripts",
     "format": "prettier --write src/",
     "optimize:images": "npm run build -- --mode production",
     "resize:images": "node scripts/resize-images.js",

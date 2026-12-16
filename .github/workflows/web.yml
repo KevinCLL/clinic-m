@@ -1,0 +1,63 @@
+name: Validar y publicar la web
+
+on:
+  push:
+    branches: [main, pages-cms]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validar:
+    if: github.repository == 'KevinCLL/clinic-m'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: 'true'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run lint:check
+      - run: npm test
+      - run: npm run build:prerender
+      - name: Comprobar dominio, portada y sitemap
+        run: |
+          grep -Fxq 'www.codasaludmental.es' dist/CNAME
+          test -s dist/index.html
+          test -s dist/sitemap.xml
+      - name: Preparar el paquete de GitHub Pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          retention-days: 1
+
+  publicar:
+    needs: validar
+    if: >-
+      github.repository == 'KevinCLL/clinic-m' &&
+      github.ref == 'refs/heads/main' &&
+      vars.PUBLICAR_WEB == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar la versión validada
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

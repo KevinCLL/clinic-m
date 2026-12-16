@@ -13,6 +13,8 @@
 <script setup>
 import { computed } from 'vue';
 
+defineOptions({ name: 'SiteButton' });
+
 const props = defineProps({
   text: String,
   to: [String, Object],
