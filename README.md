@@ -28,7 +28,22 @@ Para ver una edición reciente detén la vista anterior con `Ctrl+C` y vuelve a 
 
 Se necesita acceso por Git al repositorio privado. El comando usa `git pull --ff-only` en `coverage/cms-private`, valida el contenido y prepara una copia temporal dentro de `coverage`. Los cambios de prueba quedan separados de los originales. Las carpetas generadas están excluidas de Git. No edites la copia temporal ni guardes datos de pacientes en el CMS.
 
-En esta fase no hay sincronización hacia producción. El comando existente `npm run deploy` sí publica en gh-pages y queda fuera de las pruebas.
+La demo no se sincroniza con producción. Cada edición de la demo queda en el repositorio de pruebas. Si se decide conservar algún cambio, revisarlo e incorporarlo expresamente al proyecto principal.
+
+## Validación y publicación
+
+El proyecto principal es público. La configuración de [Pages CMS en la rama de preparación](https://app.pagescms.org/github/KevinCLL/clinic-m/pages-cms) se guarda en `.pages.yml`. No usar la rama de preparación para ensayar con datos privados. El acceso de la clínica se gestionará en la demo.
+
+En `KevinCLL/clinic-m`, los cambios en `pages-cms` y `main` activan el flujo **Validar y publicar la web**. Instala las dependencias, comprueba el código y los datos, genera las páginas en Chrome y prepara el paquete de GitHub Pages. El trabajo de publicación solo puede ejecutarse desde `main` y con la variable de repositorio `PUBLICAR_WEB` en `true`. Si falta o vale `false`, se omite. La compilación no necesita credenciales de despliegue.
+
+### Cuando se autorice publicar
+
+1. Conservar `PUBLICAR_WEB=false` mientras se revisan los cambios y se integra `pages-cms` en `main`. Comprobar la validación en Actions y el contenido de [Pages CMS en main](https://app.pagescms.org/github/KevinCLL/clinic-m/main).
+2. En **Settings → Pages**, cambiar la fuente de publicación de la rama `gh-pages` a **GitHub Actions**. Mantener el dominio personalizado y comprobar que el entorno `github-pages` permite publicar desde `main`.
+3. En **Settings → Secrets and variables → Actions → Variables**, cambiar `PUBLICAR_WEB` a `true`. Lanzar el flujo manualmente sobre `main` para la primera publicación. Los siguientes guardados del CMS en esa rama iniciarán la compilación automáticamente.
+4. Verificar el dominio, las páginas, los perfiles y el sitemap. Ante un fallo, revisar el primer paso fallido. Para pausar los siguientes despliegues, poner la variable en `false`. Esto no retira lo ya publicado ni cancela un trabajo en curso. Para recuperar una versión anterior, revertir el cambio en Git y volver a validar y publicar.
+
+El comando heredado `npm run deploy` escribe directamente en `gh-pages` y no consulta la variable de Actions. No usarlo para las pruebas ni con la automatización activa.
 
 ## Edición
 
@@ -56,10 +71,10 @@ En esta fase no hay sincronización hacia producción. El comando existente `npm
 - Dentro de una especialidad puedes desactivar **Mostrar esta pregunta en la web** para conservar una pregunta frecuente en el editor sin mostrarla en la ficha ni en los datos estructurados.
 - Para asignar o quitar especialidades, abre **Quiénes somos → Profesionales**, elige una persona y edita **Especialidades**. Puedes elegir varias o dejar la selección vacía. La web obtiene de aquí los nombres que muestra en cada especialidad. Si necesitas un orden distinto al del equipo, rellena **Orden en las especialidades**.
 - En **Qué ofrecemos → Especialidades** se consulta el equipo de cada especialidad. Las actividades se siguen asignando en **Qué ofrecemos → Actividades → Listado** y se consultan en la ficha del profesional. Las áreas se editan una vez y se muestran en el catálogo y en los detalles vinculados.
-- Los resúmenes del editor son de solo lectura. Tras guardar espera a que termine [Actualizar resumen del equipo](https://github.com/KevinCLL/clinic-m-cms-pruebas/actions/workflows/resumen-equipo.yml) y vuelve a abrir la ficha. Las asignaciones ocultas se indican entre paréntesis. Para sincronizar los resúmenes en una copia local ejecuta `node scripts/sync-team.mjs`. El flujo se limita a la rama main del repositorio de pruebas y solo actualiza los resúmenes de equipo y especialidades.
+- Los resúmenes del editor son de solo lectura. Tras guardar espera a que termine **Actualizar resumen del equipo** y vuelve a abrir la ficha. Las asignaciones ocultas se indican entre paréntesis. Para sincronizar los resúmenes en una copia local ejecuta `node scripts/sync-team.mjs`. El flujo solo actualiza los resúmenes en la misma rama que recibió el cambio. Funciona en `main` del proyecto privado y en `main` y `pages-cms` del principal.
 - La tarjeta que enlaza a las actividades se edita en **Qué ofrecemos → Página de servicios**. La página que se abre al pulsarla se edita en **Qué ofrecemos → Actividades → Presentación**.
 - Los textos admiten **negrita** con `**palabras**` en los campos indicados. En los párrafos de las especialidades, `## ` al principio crea un subtítulo. En las respuestas, una línea en blanco separa párrafos. El contenido se representa como texto sin ejecutar HTML.
-- Sube una sola foto en JPG, PNG o WebP estático de hasta 6 MB. Para aprovechar el espacio elige fotos cuadradas para retratos y horizontales para cabeceras. Si las proporciones no coinciden pueden quedar márgenes.
+- Sube una sola foto en JPG, PNG o WebP estático de hasta 6 MB. Para aprovechar el espacio elige fotos cuadradas para retratos y horizontales para cabeceras. Si las proporciones no coinciden pueden quedar márgenes. Si dejas una imagen opcional vacía aparecerá una ilustración o las iniciales en el caso del equipo. El logotipo y la imagen para compartir siguen siendo obligatorios. Antes de borrar un archivo de la biblioteca, retira todas sus referencias.
 - Antes de borrar una ficha retira sus referencias. Para una baja temporal usa **Mostrar en la web**. Ocultar contenido no garantiza confidencialidad, ya que el sitio es estático y el repositorio principal es público.
 - El campo `{equipo}` de la descripción para buscadores se sustituye por los nombres visibles. Las URL, el sitemap y los datos estructurados se generan con el catálogo al compilar.
 
