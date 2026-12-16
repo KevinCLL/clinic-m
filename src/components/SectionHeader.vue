@@ -1,8 +1,9 @@
 <template>
   <section class="section-header relative overflow-hidden">
-    <div class="background-container absolute inset-0 z-0" :style="responsiveBackgroundStyle">
+    <div v-if="backgroundImage" class="background-container absolute inset-0 z-0" :style="responsiveBackgroundStyle">
       <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/25"></div>
     </div>
+    <div v-else class="header-placeholder absolute inset-0" aria-hidden="true"></div>
 
     <div class="container mx-auto px-4 md:px-8 lg:px-16 relative z-10">
       <div class="section-content max-w-full md:max-w-4xl lg:max-w-3xl mx-auto bg-white/40 backdrop-blur-sm rounded-xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-xl">
@@ -27,7 +28,7 @@ const props = defineProps({
   },
   backgroundImage: {
     type: String,
-    required: true
+    default: ''
   }
 });
 
@@ -40,6 +41,12 @@ const responsiveBackgroundStyle = computed(() => ({
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+.header-placeholder {
+  background:
+    linear-gradient(90deg, #e1f4efaa, #f8fcf9ee 48%, #e1f4efaa),
+    url('../assets/image-placeholder.svg') center / cover;
+}
 
 .section-header {
   padding: 70px 0;

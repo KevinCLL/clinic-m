@@ -67,7 +67,7 @@
           <div v-for="(stage, index) in lifeStages" :key="`mobile-${index}`" class="flex flex-col items-center w-[calc(50%-0.375rem)]">
             <router-link :to="'/areas/' + stage.area" class="block group flex flex-col items-center w-full">
               <div class="w-full aspect-square rounded-full overflow-hidden mb-3 relative transition-transform duration-700 group-hover:scale-110">
-                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
+                <ResponsiveImage :src="stage.image" :alt="stage.image && stage.alt || stage.title" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
               </div>
               <h3 class="text-base font-semibold text-primary-700 group-hover:text-primary-600 transition-colors text-center">{{ stage.title }}</h3>
             </router-link>
@@ -79,7 +79,7 @@
           <div v-for="(stage, index) in lifeStages" :key="`desktop-${index}`" class="flex flex-col items-center w-[calc(33.333%-0.667rem)] lg:w-[calc(20%-1.2rem)] max-w-[280px]">
             <router-link :to="'/areas/' + stage.area" class="block group flex flex-col items-center w-full">
               <div class="w-full aspect-square rounded-full overflow-hidden mb-3 relative transition-transform duration-700 group-hover:scale-110">
-                <ResponsiveImage :src="stage.image" :alt="stage.alt" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
+                <ResponsiveImage :src="stage.image" :alt="stage.image && stage.alt || stage.title" img-class="w-full h-full object-cover stage-photo" style="-webkit-mask-image: radial-gradient(black 65%, transparent 70%); mask-image: radial-gradient(black 65%, transparent 70%);" />
               </div>
               <h3 class="text-lg font-semibold text-primary-700 group-hover:text-primary-600 transition-colors text-center">{{ stage.title }}</h3>
             </router-link>

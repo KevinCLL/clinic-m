@@ -36,7 +36,7 @@ content:
       - name: image
         label: Imagen
         type: image
-        required: true
+        description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
       - name: intro
         label: Presentación
         type: text
@@ -91,7 +91,7 @@ content:
           - name: image
             label: Imagen
             type: image
-            required: true
+            description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
       - name: more
         label: Botón de detalle
         type: string
@@ -124,11 +124,11 @@ content:
           - name: image
             label: Imagen
             type: image
-            required: true
+            description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
           - name: alt
             label: Texto alternativo
             type: string
-            required: true
+            description: Describe la foto si has elegido una. Si lo dejas vacío se usará el título.
           - name: area
             label: Área de intervención de destino
             type: reference
@@ -166,7 +166,7 @@ content:
           - name: image
             label: Imagen
             type: image
-            required: true
+            description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
           - name: intro
             label: Presentación
             type: text
@@ -372,7 +372,7 @@ content:
           - name: image
             label: Imagen
             type: image
-            required: true
+            description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
           - name: intro
             label: Presentación
             type: text
@@ -677,7 +677,7 @@ content:
               - name: image
                 label: Imagen
                 type: image
-                required: true
+                description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
               - name: intro
                 label: Presentación
                 type: text
@@ -817,7 +817,7 @@ content:
               - name: image
                 label: Imagen
                 type: image
-                required: true
+                description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
               - name: description
                 label: Descripción
                 type: text
@@ -857,7 +857,7 @@ content:
       - name: image
         label: Imagen
         type: image
-        required: true
+        description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
       - name: intro
         label: Presentación
         type: text
@@ -888,11 +888,11 @@ content:
           - name: image
             label: Imagen
             type: image
-            required: true
+            description: Opcional. Si la dejas vacía se mostrará una ilustración de la clínica.
           - name: alt
             label: Texto alternativo
             type: string
-            required: true
+            description: Describe la foto si has elegido una. Si lo dejas vacío se usará el título.
       - name: seo
         component: seo
   - name: contacto

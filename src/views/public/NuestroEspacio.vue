@@ -21,7 +21,7 @@
             <div class="flex flex-col items-center" :class="i % 2 ? 'md:flex-row-reverse relative' : 'md:flex-row'">
               <div class="facility-image-wrapper group" :class="{ 'md:pl-8': i % 2 }">
                 <div class="facility-image-container shadow-soft group-hover:shadow-teal-lg">
-                  <ResponsiveImage :src="room.image" :alt="room.alt" img-class="facility-image" loading="lazy" />
+                  <ResponsiveImage :src="room.image" :alt="room.image ? room.alt || room.title : ''" img-class="facility-image" loading="lazy" />
                 </div>
               </div>
               <div class="facility-content" :class="{ 'md:pr-8': i % 2 }" :data-aos="i % 2 ? 'fade-right' : 'fade-left'">

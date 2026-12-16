@@ -16,9 +16,11 @@ function fixture(t) {
 
 test('El resumen de la especialidad sigue altas, bajas, cambios de nombre y visibilidad', (t) => {
   const root = fixture(t)
-  cpSync('content', join(root, 'content'), { recursive: true })
+  for (const folder of ['equipo', 'especialidades', 'actividades'])
+    mkdirSync(join(root, 'content', folder), { recursive: true })
   const service = join(root, 'content/especialidades/mindfulness.json')
   const person = join(root, 'content/equipo/demo.json')
+  writeFileSync(service, JSON.stringify({ id: 'mindfulness', title: 'Mindfulness', order: 1 }))
   const read = () => JSON.parse(readFileSync(service, 'utf8'))
   syncTeam(root)
   const original = read()
@@ -38,9 +40,9 @@ test('El resumen de la especialidad sigue altas, bajas, cambios de nombre y visi
 })
 
 test('Los archivos aprobados mantienen sus versiones exactas', async () => {
-  assert.deepEqual(await prepareImage('.', 'inicio.jpg'), {
-    desktop: 'src/assets/images/inicio.jpg',
-    mobile: 'src/assets/variants/inicio-mobile.jpg',
+  assert.deepEqual(await prepareImage('.', 'ramas_fondo_abajo.png'), {
+    desktop: 'src/assets/images/ramas_fondo_abajo.png',
+    mobile: 'src/assets/variants/ramas_fondo_abajo-mobile.png',
   })
 })
 
@@ -48,7 +50,7 @@ test('La vista de desarrollo carga las variantes desde Vite', async (t) => {
   const root = fixture(t)
   mkdirSync(join(root, 'src/assets/images'), { recursive: true })
   mkdirSync(join(root, 'src/assets/variants'), { recursive: true })
-  for (const path of ['images/logo.png', 'variants/logo-mobile.png']) {
+  for (const path of ['images/ramas_fondo_abajo.png', 'variants/ramas_fondo_abajo-mobile.png']) {
     cpSync('src/assets/' + path, join(root, 'src/assets', path))
   }
   const server = await createServer({
@@ -61,7 +63,7 @@ test('La vista de desarrollo carga las variantes desde Vite', async (t) => {
   })
   try {
     const result = await server.transformRequest('virtual:clinic-images')
-    assert.match(result.code, /variants\/logo-mobile\.png/)
+    assert.match(result.code, /variants\/ramas_fondo_abajo-mobile\.png/)
   } finally {
     await server.close()
   }

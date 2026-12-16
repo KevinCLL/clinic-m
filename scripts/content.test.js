@@ -3,6 +3,58 @@ import assert from 'node:assert/strict'
 import { readContent, validateContent, sitemap } from './content.js'
 import { canonicalUrl, profilePath } from '../src/data/model.js'
 
+// Keep editorial changes (including removing or hiding a person) independent of test data.
+function sampleContent() {
+  const files = Object.fromEntries(
+    Object.entries(readContent()).filter(([key]) => /^(paginas|clinica)\//.test(key)),
+  )
+  const common = {
+    order: 10, visible: true, badge: 'Ejemplo', title: 'Ejemplo', description: 'Texto',
+    paragraphs: ['Texto'], seo: { title: 'Ejemplo', description: 'Texto' },
+  }
+  files['areas/adultos'] = {
+    id: 'adultos', title: 'Adultos', badge: 'Adultos', order: 10, items: [{ title: 'Ejemplo' }],
+  }
+  files['areas/adultos'].seo = common.seo
+  for (const id of ['terapia-emdr', 'mindfulness', 'psicologia-clinica']) {
+    files['especialidades/' + id] = {
+      ...common, id, cardTitle: id, color: 'emdr', subtitle: id,
+      area: 'adultos', characteristics: ['Texto'],
+    }
+  }
+  files['equipo/marta-sanchez'] = {
+    id: 'marta-sanchez', name: 'Marta Sánchez Llorens', role: 'Profesional', order: 1,
+    profile: { slug: 'marta-sanchez-llorens' }, specialtyIds: ['terapia-emdr'],
+  }
+  files['equipo/mara-descalzo'] = {
+    id: 'mara-descalzo', name: 'Mara', role: 'Profesional', order: 2,
+    profile: { slug: 'mara-descalzo' },
+  }
+  files['actividades/ejemplo'] = {
+    ...common, id: 'ejemplo', professionals: ['marta-sanchez'], targetAudience: 'Adultos',
+    image: files['clinica/identidad'].logo,
+  }
+  files['paginas/inicio'].featured = [{ title: 'Ejemplo', description: 'Texto', service: 'mindfulness' }]
+  files['paginas/inicio'].stages = [{ title: 'Adultos', area: 'adultos' }]
+  return files
+}
+
+test('Las fotos editoriales y sus textos alternativos se pueden dejar vacíos', () => {
+  const files = sampleContent()
+  for (const key of ['inicio', 'quienes-somos', 'que-ofrecemos', 'actividades', 'nuestro-espacio']) {
+    delete files['paginas/' + key].image
+  }
+  files['paginas/nuestro-espacio'].rooms = [{ title: 'Sala', description: 'Texto' }]
+  delete files['actividades/ejemplo'].image
+  const catalog = validateContent(files)
+  assert.equal(catalog.activities.length, 1)
+  assert.equal(catalog.lifeStages.length, 1)
+  assert.equal(catalog.featured.length, 1)
+  assert.equal(catalog.teamMembers.length, 2)
+  delete files['clinica/identidad'].logo
+  assert.throws(() => validateContent(files), /logo obligatorio/)
+})
+
 test('Cada ficha visible tiene una URL única en el sitemap', () => {
   const { pages, activities, services, areas, teamMembers } = validateContent(readContent())
   const xml = sitemap(pages)
@@ -16,7 +68,7 @@ test('Cada ficha visible tiene una URL única en el sitemap', () => {
 })
 
 test('El perfil comparte la misma dirección desde el equipo, las especialidades y las actividades', () => {
-  const files = readContent()
+  const files = sampleContent()
   const person = files['equipo/marta-sanchez']
   const link = '/quienes-somos/marta-sanchez-llorens'
   assert.equal(profilePath(person), link)
@@ -41,7 +93,7 @@ test('El perfil comparte la misma dirección desde el equipo, las especialidades
 })
 
 test('Se rechazan direcciones de perfil repetidas o inválidas', () => {
-  const files = readContent()
+  const files = sampleContent()
   const person = files['equipo/marta-sanchez']
   person.profile.slug = files['equipo/mara-descalzo'].profile.slug
   assert.throws(() => validateContent(files), /perfil repetida/)
@@ -50,7 +102,7 @@ test('Se rechazan direcciones de perfil repetidas o inválidas', () => {
 })
 
 test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas del equipo', () => {
-  const files = readContent()
+  const files = sampleContent()
   const original = Object.values(files).find((item) => item.role)
   const service = Object.values(files).find((item) => item.area)
   const activity = Object.values(files).find((item) => item.targetAudience)
@@ -92,7 +144,7 @@ test('Un alta, una foto y una asignación actualizan la ficha y las etiquetas de
 })
 
 test('El profesional controla sus especialidades sin depender del resumen del CMS', () => {
-  const files = readContent()
+  const files = sampleContent()
   const person = files['equipo/mara-descalzo']
   const service = files['especialidades/mindfulness']
   const team = () => validateContent(files).services.find((s) => s.id === service.id).team
@@ -107,7 +159,7 @@ test('El profesional controla sus especialidades sin depender del resumen del CM
 })
 
 test('Ocultar una especialidad elimina sus enlaces y su URL pública', () => {
-  const files = readContent()
+  const files = sampleContent()
   const id = files['paginas/inicio'].featured[0].service
   files['especialidades/' + id].visible = false
   const { pages, teamMembers, featured } = validateContent(files)
@@ -119,7 +171,7 @@ test('Ocultar una especialidad elimina sus enlaces y su URL pública', () => {
 })
 
 test('Las etapas, las etiquetas y las especialidades comparten las áreas visibles', () => {
-  const files = readContent()
+  const files = sampleContent()
   const person = files['equipo/mara-descalzo']
   person.areaIds = ['adultos']
   const link = '/areas/adultos'
@@ -140,7 +192,7 @@ test('Las etapas, las etiquetas y las especialidades comparten las áreas visibl
 })
 
 test('Solo se muestran las preguntas publicadas de una especialidad', () => {
-  const files = readContent()
+  const files = sampleContent()
   const service = files['especialidades/psicologia-clinica']
   const question = { pregunta: '¿Prueba?', respuesta: 'Prueba', visible: false }
   service.faqs = [question]
@@ -151,7 +203,7 @@ test('Solo se muestran las preguntas publicadas de una especialidad', () => {
 })
 
 test('El área se comparte y no permite enlaces a una ficha eliminada', () => {
-  const files = readContent()
+  const files = sampleContent()
   const service = Object.values(files).find((item) => item.area && item.visible)
   const key = 'areas/' + service.area
   files[key].title = 'Área modificada'
@@ -164,7 +216,7 @@ test('El área se comparte y no permite enlaces a una ficha eliminada', () => {
 })
 
 test('Se rechazan fotos ausentes, enlaces externos no permitidos y campos sin configurar', () => {
-  const files = readContent()
+  const files = sampleContent()
   files['clinica/identidad'].logo = '/images/inexistente.jpg'
   files['clinica/contacto'].social.instagram = 'javascript:void(0)'
   files['clinica/menu'].otro = 'prueba'
@@ -174,7 +226,7 @@ test('Se rechazan fotos ausentes, enlaces externos no permitidos y campos sin co
 })
 
 test('Los formularios de la clínica se combinan sin crear páginas nuevas', () => {
-  const files = readContent()
+  const files = sampleContent()
   files['clinica/horarios'].schedule[0].opens = '08:15'
   files['clinica/ubicacion'].address.city = 'Ciudad de prueba'
   files['clinica/contacto'].phone = '000000000'

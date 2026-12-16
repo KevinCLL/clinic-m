@@ -1,8 +1,8 @@
 <template>
   <img
-    :src="currentSrc"
-    :srcset="srcset"
-    :sizes="sizes"
+    :src="src ? currentSrc : placeholder"
+    :srcset="src ? srcset : undefined"
+    :sizes="src ? sizes : undefined"
     :alt="alt"
     :loading="loading"
     :class="imgClass"
@@ -12,12 +12,13 @@
 
 <script setup>
 import { computed } from 'vue';
+import placeholder from '@/assets/image-placeholder.svg';
 import { getImageWithVariants } from '@/utils/imageUtils.js';
 
 const props = defineProps({
   src: {
     type: String,
-    required: true
+    default: ''
   },
   useOriginal: Boolean,
   alt: {
