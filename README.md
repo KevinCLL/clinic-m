@@ -28,11 +28,11 @@ Para ver una edición reciente detén la vista anterior con `Ctrl+C` y vuelve a 
 
 Se necesita acceso por Git al repositorio privado. El comando usa `git pull --ff-only` en `coverage/cms-private`, valida el contenido y prepara una copia temporal dentro de `coverage`. Los cambios de prueba quedan separados de los originales. Las carpetas generadas están excluidas de Git. No edites la copia temporal ni guardes datos de pacientes en el CMS.
 
-La demo no se sincroniza con producción. Cada edición de la demo queda en el repositorio de pruebas. Si se decide conservar algún cambio, revisarlo e incorporarlo expresamente al proyecto principal.
+Las ediciones del repositorio privado quedan allí. Si se decide conservar algún cambio, revisarlo e incorporarlo expresamente al proyecto principal. La vista local de la demo en el puerto 7792 usa el proyecto principal y es independiente de este ensayo privado.
 
 ## Validación y publicación
 
-El proyecto principal es público. La configuración de [Pages CMS en la rama de preparación](https://app.pagescms.org/github/KevinCLL/clinic-m/pages-cms) se guarda en `.pages.yml`. No usar la rama de preparación para ensayar con datos privados. El acceso de la clínica se gestionará en la demo.
+El proyecto principal es público. La configuración de [Pages CMS en la rama de preparación](https://app.pagescms.org/github/KevinCLL/clinic-m/pages-cms) se guarda en `.pages.yml`. No usar la rama de preparación para ensayar con datos privados. Antes de integrar la rama, comprobar que se hayan incorporado todos los cambios recientes de la clínica y evitar guardados durante el cambio de rama.
 
 En `KevinCLL/clinic-m`, los cambios en `pages-cms` y `main` activan el flujo **Validar y publicar la web**. Instala las dependencias, comprueba el código y los datos, genera las páginas en Chrome y prepara el paquete de GitHub Pages. El trabajo de publicación solo puede ejecutarse desde `main` y con la variable de repositorio `PUBLICAR_WEB` en `true`. Si falta o vale `false`, se omite. La compilación no necesita credenciales de despliegue.
 
@@ -60,12 +60,13 @@ El comando heredado `npm run deploy` escribe directamente en `gh-pages` y no con
 | Días de apertura y horas de atención | Contacto → Horarios |
 | Dirección, transporte, aparcamiento y mapa | Contacto → Dirección y mapa |
 | Etiquetas y mensajes de confirmación | Contacto → Formulario |
-| Identidad y logotipo | Configuración general → Nombre y logotipo |
+| Identidad, logotipo e icono de la pestaña | Configuración general → Nombre y logotipo |
 | Navegación y pie de página | Configuración general → Menú y pie de página |
 | Descripción de la clínica, palabras clave e imagen al compartir | Configuración general → SEO y compartir |
 
 - La primera opción de cada grupo de páginas reúne su presentación y textos generales. Los elementos plegados muestran su título. Despliega la fila que quieras editar. Si cambias la dirección, el horario o el teléfono, revisa los textos escritos a mano en **Contacto → Página de contacto → Buscadores**.
-- En **Quiénes somos → Profesionales** la visibilidad y el orden controlan el listado. Conserva el identificador de las fichas ya creadas.
+- En **Quiénes somos → Profesionales** la visibilidad y el orden controlan el listado. Al crear o duplicar un profesional, una especialidad, un área o una actividad, Pages CMS genera el nombre del archivo. La web y las asignaciones usan ese nombre, aunque la copia conserve datos internos de la ficha original.
+- Al duplicar, revisa los textos de **Buscadores**, las etiquetas, la imagen y las asignaciones. Se copian también. Si quieres preparar la ficha sin mostrarla, desactiva **Mostrar en la web** antes de guardarla.
 - Si aún no tienes un retrato, deja la foto vacía. La tarjeta mostrará las iniciales. **Áreas adicionales en la tarjeta** permite enlazar una etapa sin especialidad propia, como Adultos.
 - En **Inicio → Etapas de la vida** selecciona el área de destino de cada imagen. Puedes enlazar varias etapas a la misma área. Su página muestra las intervenciones y enlaza las especialidades que tienen seleccionada esa área.
 - Dentro de una especialidad puedes desactivar **Mostrar esta pregunta en la web** para conservar una pregunta frecuente en el editor sin mostrarla en la ficha ni en los datos estructurados.
@@ -82,7 +83,7 @@ El comando heredado `npm run deploy` escribe directamente en `gh-pages` y no con
 
 Vite ejecuta el mismo procesado al arrancar `npm run dev:cms`, durante el desarrollo y al compilar. Las imágenes nuevas se orientan según sus metadatos y se ajustan sin recorte ni ampliación a 2560 y 960 píxeles de lado mayor. Si ya caben en 960 píxeles se reutiliza una sola versión. Se genera WebP con calidad 90 o compresión sin pérdidas para imágenes con canal alfa. Los originales se conservan. Los archivos generados en `src/assets/generated` se excluyen de Git y de la biblioteca del CMS.
 
-Las imágenes originales aprobadas se reconocen por nombre y huella SHA-256 en `scripts/approved-images.json`. Mantienen su presentación previa y sus variantes de `src/assets/variants`. Al sustituir el archivo por otro, aunque tenga el mismo nombre, se aplica el procesamiento nuevo. No se recuperan copias de `images-original`.
+Las imágenes originales aprobadas se reconocen por nombre y huella SHA-256 en `scripts/approved-images.json`. Mantienen su presentación previa y sus variantes de `src/assets/variants`. Al sustituir el archivo por otro, aunque tenga el mismo nombre, se aplica el procesamiento nuevo. No se recuperan copias de `images-original`. La compilación solo incluye las fotos en uso y los adornos de la web. Los originales de la biblioteca siguen en el repositorio público aunque no aparezcan en la web.
 
 ## Páginas del equipo y buscadores
 
@@ -90,6 +91,6 @@ Cada profesional visible tiene una página en `/quienes-somos/<nombre-y-apellido
 
 En **Quiénes somos → Profesionales → Página individual** puedes añadir una presentación, formación y experiencia. Separa los párrafos de la presentación con una línea en blanco. Escribe una entrada por línea en formación y experiencia. Las secciones vacías se omiten. Los títulos comunes y el enlace de vuelta al equipo se editan en la página de **Quiénes somos**.
 
-La dirección se define al dar de alta a la persona. Si la dejas vacía se usa el identificador de su ficha. Evita cambiarla después de publicar para conservar los enlaces. El título y la descripción para buscadores se generan con los datos del perfil salvo que rellenes sus campos personalizados.
+La dirección se genera al dar de alta a la persona y se conserva al editar el nombre. Las fichas anteriores mantienen sus direcciones originales. El título y la descripción para buscadores se generan con los datos del perfil salvo que rellenes sus campos personalizados.
 
 La compilación genera el HTML de cada perfil y sus datos estructurados de tipo `ProfilePage`. Las direcciones canónicas y el sitemap usan el dominio `www.codasaludmental.es` con barra final en las páginas. Tras publicar, comprobar la indexación de los perfiles y las consultas por nombre en Search Console.
