@@ -26,6 +26,12 @@ body {
   line-height: 1.6;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    scroll-behavior: smooth;
+  }
+}
+
 
 h1, .h1 {
   font-family: 'Overlock SC', serif;

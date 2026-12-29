@@ -54,23 +54,35 @@ try {
     await page.close()
   }
   if (services.length > 1) {
-    // A detail-to-detail navigation must paint the new page at its top, even
-    // when the previous page was scrolled down to "Otras especialidades".
+    // Keep the current detail visible while scrolling, then swap at the top.
     const page = await localPage()
-    for (const width of [390, 1440]) {
+    for (const [width, motion] of [[390, 'no-preference'], [1440, 'no-preference'], [390, 'reduce']]) {
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: motion }])
       await page.setViewport({ width, height: 800 })
       await page.goto(origin + services[0].link, { waitUntil: 'domcontentloaded' })
       await page.waitForSelector('main .specialty-button')
       const position = await page.evaluate(async (path) => {
+        const heading = document.querySelector('main h1')
+        const original = heading.textContent
         const link = document.querySelector('main a[href="' + path + '"]')
         link.scrollIntoView({ block: 'center', behavior: 'instant' })
         await new Promise(requestAnimationFrame)
+        const start = window.scrollY
+        const deadline = performance.now() + 4000
+        let intermediate = false
         link.click()
-        await new Promise(requestAnimationFrame)
-        return { path: location.pathname, y: window.scrollY }
+        do {
+          await new Promise(requestAnimationFrame)
+          if (!heading.isConnected) break
+          if (heading.textContent !== original) throw new Error('Cambió la ficha durante la subida')
+          if (window.scrollY > 0 && window.scrollY < start) intermediate = true
+        } while (performance.now() < deadline)
+        const next = document.querySelector('main h1')
+        return { path: location.pathname, y: window.scrollY, changed: !!next && next !== heading, intermediate }
       }, services[1].link)
-      if (position.path !== services[1].link || position.y !== 0)
-        throw new Error('Navegación incorrecta entre especialidades a ' + width + ' px')
+      if (position.path !== services[1].link || position.y !== 0 || !position.changed ||
+          position.intermediate !== (motion === 'no-preference'))
+        throw new Error('Navegación incorrecta a ' + width + ' px (' + motion + ') ' + JSON.stringify(position))
     }
     await page.close()
   }

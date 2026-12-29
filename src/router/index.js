@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { pages } from '@/data/catalog.js'
 import { redirects } from '@/data/model.js'
+import { scrollBehavior } from './pageTransition.js'
 
 import MainLayout from '../layouts/MainLayout.vue'
 
@@ -73,17 +74,7 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-
-  scrollBehavior(to, from, savedPosition) {
-    // Vue Router calls this after updating the DOM, before the next paint.
-    if (savedPosition) return { ...savedPosition, behavior: 'instant' }
-    const target = to.hash && document.getElementById(to.hash.slice(1))
-    if (target) {
-      const smooth = to.path === from.path && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      return { el: target, top: 80, behavior: smooth ? 'smooth' : 'instant' }
-    }
-    return { top: 0, left: 0, behavior: 'instant' }
-  }
+  scrollBehavior
 })
 
 router.beforeEach(to => {
