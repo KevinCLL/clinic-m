@@ -39,6 +39,125 @@ function sampleContent() {
   return files
 }
 
+test('Duplicar en Pages CMS conserva los originales y enlaza las copias por su archivo', () => {
+  const files = sampleContent()
+  const copy = (from, to, edits) => {
+    files[to] = { ...structuredClone(files[from]), ...edits }
+  }
+  copy('areas/adultos', 'areas/adultos-1', { title: 'Otra área' })
+  copy('especialidades/mindfulness', 'especialidades/infancia-adolescencia', { area: 'adultos-1' })
+  copy('equipo/marta-sanchez', 'equipo/marta-sanchez-1', {
+    specialtyIds: ['infancia-adolescencia'], areaIds: ['adultos-1'],
+  })
+  copy('actividades/ejemplo', 'actividades/ejemplo-1', { professionals: ['marta-sanchez-1'] })
+  const home = files['paginas/inicio']
+  home.featured.push({ ...home.featured[0], service: 'infancia-adolescencia' })
+  home.stages.push({ title: 'Otra etapa', area: 'adultos-1' })
+  const before = structuredClone(files)
+  const catalog = validateContent(files)
+  assert.deepEqual(files, before)
+  const profile = catalog.teamMembers.find((p) => p.id === 'marta-sanchez-1')
+  assert.equal(profile.link, '/quienes-somos/marta-sanchez-1')
+  assert.deepEqual(profile.specialties.map((s) => s.link), [
+    '/servicios/infancia-adolescencia', '/actividades/ejemplo-1', '/areas/adultos-1',
+  ])
+  assert.equal(profile.groups.specialties[0].intervention.title, 'Otra área')
+  assert.equal(catalog.featured.at(-1).service, 'infancia-adolescencia')
+  assert.equal(catalog.lifeStages.at(-1).area, 'adultos-1')
+  assert.equal(catalog.activities.find((a) => a.id === 'ejemplo').team[0].id, 'marta-sanchez')
+  assert.ok(catalog.pages['/quienes-somos/marta-sanchez-llorens'])
+  for (const entry of [...catalog.teamMembers, ...catalog.services, ...catalog.areas, ...catalog.activities])
+    assert.equal(sitemap(catalog.pages).split('<loc>' + canonicalUrl(entry.link) + '</loc>').length, 2)
+  files['equipo/marta-sanchez-1'].name = 'Nombre corregido'
+  files['actividades/ejemplo-1'].title = 'Otro título'
+  const updated = validateContent(files)
+  assert.match(updated.pages[profile.link].title, /Nombre corregido/)
+  assert.equal(updated.activities.find((a) => a.id === 'ejemplo-1').team[0].name, 'Nombre corregido')
+})
+
+test('Las cuatro colecciones admiten altas sin identificador ni foto', () => {
+  const files = sampleContent()
+  for (const [file, item] of Object.entries(files)) {
+    if (/^(equipo|actividades|especialidades|areas)\//.test(file)) {
+      delete item.id
+      delete item.profile
+      delete item.image
+    }
+  }
+  const catalog = validateContent(files)
+  assert.ok(catalog.pages['/quienes-somos/marta-sanchez'])
+  assert.equal(catalog.activities[0].team[0].id, 'marta-sanchez')
+  assert.equal(catalog.services[0].intervention.id, 'adultos')
+  assert.equal(catalog.teamMembers[0].groups.specialties[0].id, 'terapia-emdr')
+  delete files['actividades/ejemplo']
+  assert.deepEqual(validateContent(files).activities, [])
+})
+
+test('Un homónimo no ocupa la dirección de un perfil anterior, incluso si está oculto', () => {
+  const files = sampleContent()
+  const original = files['equipo/marta-sanchez']
+  files['equipo/marta-sanchez-llorens'] = structuredClone(original)
+  const originalUrl = profilePath(original)
+  const catalog = validateContent(files)
+  assert.ok(catalog.pages[originalUrl])
+  assert.ok(catalog.pages[originalUrl + '-perfil'])
+  original.visible = false
+  const hidden = validateContent(files)
+  assert.ok(!hidden.pages[originalUrl])
+  assert.ok(hidden.pages[originalUrl + '-perfil'])
+})
+
+test('Se detectan el correo con texto añadido y la fila concreta de una lista inválida', () => {
+  const files = sampleContent()
+  files['clinica/contacto'].email = 'info@example.org texto'
+  files['paginas/inicio'].stages.push({ title: 'Etapa', area: 'desconocida' })
+  assert.throws(() => validateContent(files), /contacto.email formato incorrecto/)
+  assert.throws(() => validateContent(files), /stages\[2\].area referencia inexistente/)
+  files['clinica/contacto'].email = 'info@example.org'
+  assert.throws(() => validateContent(files), {
+    hint: /Inicio → Etapas de la vida \(fila 2\) → Área de intervención de destino.*Elige otra ficha/,
+  })
+  files['paginas/inicio'].stages[1].area = 'adultos'
+  assert.equal(validateContent(files).lifeStages.length, 2)
+})
+
+test('Las listas de páginas y de la clínica admiten agregar, reordenar y retirar elementos', () => {
+  const files = sampleContent()
+  const lists = []
+  for (const [file, data] of Object.entries(files)) {
+    if (!file.startsWith('paginas/')) continue
+    for (const list of Object.values(data)) {
+      if (Array.isArray(list)) lists.push(list)
+    }
+  }
+  const area = files['areas/adultos']
+  area.items[0].details = ['Detalle']
+  const specialty = files['especialidades/mindfulness']
+  specialty.faqs = [{ pregunta: '¿Pregunta?', respuesta: 'Respuesta' }]
+  lists.push(
+    files['paginas/quienes-somos'].pillars[0].paragraphs,
+    files['actividades/ejemplo'].paragraphs,
+    specialty.paragraphs, specialty.characteristics, specialty.faqs,
+    area.items, area.items[0].details,
+    files['clinica/horarios'].schedule, files['clinica/menu'].menu,
+  )
+  const before = structuredClone(files)
+  for (const list of lists) {
+    const item = structuredClone(list[0])
+    list.push(item)
+    list.reverse()
+    validateContent(files)
+    list.reverse()
+    list.pop()
+  }
+  assert.deepEqual(files, before)
+  const hours = files['clinica/horarios'].schedule
+  hours.push({ label: 'Sábado', days: ['Saturday'], opens: '09:00', closes: '13:00' })
+  assert.equal(validateContent(files).contactInfo.schedule.at(-1).label, 'Sábado')
+  hours.at(-1).opens = '25:00'
+  assert.throws(() => validateContent(files), /Apertura/)
+})
+
 test('Las fotos editoriales y sus textos alternativos se pueden dejar vacíos', () => {
   const files = sampleContent()
   for (const key of ['inicio', 'quienes-somos', 'que-ofrecemos', 'actividades', 'nuestro-espacio']) {
@@ -229,9 +348,11 @@ test('Los formularios de la clínica se combinan sin crear páginas nuevas', () 
   const files = sampleContent()
   files['clinica/horarios'].schedule[0].opens = '08:15'
   files['clinica/ubicacion'].address.city = 'Ciudad de prueba'
+  files['clinica/ubicacion'].map.embedUrl = 'https://www.openstreetmap.org/export/embed.html?layer=mapnik&amp;marker=39,-0.36'
   files['clinica/contacto'].phone = '000000000'
   const { contactInfo, pages } = validateContent(files)
   assert.equal(contactInfo.schedule[0].opens, '08:15')
+  assert.equal(new URL(contactInfo.map.embedUrl).searchParams.get('marker'), '39,-0.36')
   assert.match(contactInfo.address.fullAddress, /Ciudad de prueba$/)
   assert.equal(contactInfo.phone, '000000000')
   assert.equal(contactInfo.logo, files['clinica/identidad'].logo)

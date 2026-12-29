@@ -32,7 +32,7 @@
 
         <div class="flex flex-wrap justify-center gap-8 lg:gap-10">
 
-          <div v-for="item in featured" :key="item.service" class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
+          <div v-for="(item, index) in featured" :key="index" class="bg-white rounded-xl shadow-soft overflow-hidden transition-all duration-300 hover:shadow-primary-lg hover:-translate-y-1 group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm flex flex-col">
             <div class="h-60 overflow-hidden">
               <router-link :to="'/servicios/' + item.service">
                 <ResponsiveImage :src="item.image" :alt="item.title" img-class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />

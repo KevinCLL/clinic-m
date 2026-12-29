@@ -42,7 +42,7 @@
               <div v-if="activity.team.length" class="bg-white rounded-xl shadow-soft p-6 mb-6">
                 <h3 class="text-xl font-bold text-secondary-700 mb-4">{{ page.responsible }}</h3>
                 <ul class="space-y-3">
-                  <li v-for="responsable in activity.team" :key="responsable.name" class="flex items-center">
+                  <li v-for="responsable in activity.team" :key="responsable.id" class="flex items-center">
                     <div class="flex-shrink-0 h-5 w-5 text-secondary-500 mr-2">
                       <i class="fas fa-user"></i>
                     </div>

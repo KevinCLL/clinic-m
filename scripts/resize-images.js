@@ -4,6 +4,8 @@ import { dirname, join, resolve } from 'node:path'
 import { argv } from 'node:process'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
+import { plantImages } from '../src/assets/plantImages.js'
+import { readContent } from './content.js'
 
 // Only the exact files from the visually approved version may reuse their old variants.
 const approved = JSON.parse(readFileSync(new URL('./approved-images.json', import.meta.url)))
@@ -43,9 +45,22 @@ export async function prepareImage(root, name) {
   }
 }
 
-async function prepareImages(root) {
+// The media library can contain retired portraits and uploads still awaiting assignment.
+export function usedImages(content) {
+  const paths = new Set(Object.values(plantImages))
+  function collect(value) {
+    if (typeof value === 'string' && value.startsWith('/images/')) paths.add(value)
+    if (value && typeof value === 'object' && value.visible !== false)
+      Object.values(value).forEach(collect)
+  }
+  collect(content)
+  return paths
+}
+
+async function prepareImages(root, used) {
   const images = {}
   for (const name of readdirSync(join(root, sourceDir))) {
+    if (used && !used.has('/images/' + name)) continue
     if (/\.(png|jpe?g|webp)$/i.test(name)) images[name] = await prepareImage(root, name)
   }
   return images
@@ -54,11 +69,12 @@ async function prepareImages(root) {
 // Import only the final files into Vite. Uploaded originals remain outside the bundle.
 export function responsiveImages() {
   const id = 'virtual:clinic-images'
-  let root
+  let root, production
   return {
     name: 'clinic-images',
     configResolved(config) {
       root = config.root
+      production = config.command === 'build'
     },
     resolveId(source) {
       if (source === id) return '\0' + id
@@ -71,7 +87,8 @@ export function responsiveImages() {
     },
     async load(source) {
       if (source !== '\0' + id) return
-      const images = await prepareImages(root)
+      const used = production && existsSync(join(root, 'content')) ? usedImages(readContent(root)) : null
+      const images = await prepareImages(root, used)
       const imports = new Map()
       function asset(file) {
         if (!imports.has(file)) imports.set(file, 'image' + imports.size)

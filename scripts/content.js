@@ -9,12 +9,42 @@ function contentSections(items) {
 }
 const definitions = contentSections(config.content)
 
+function definitionFor(file) {
+  return definitions.find((entry) => entry.type === 'file'
+    ? entry.path === 'content/' + file + '.json'
+    : entry.path === 'content/' + file.split('/')[0])
+}
+
+// Show the editor the same section and field labels that appear in Pages CMS.
+function describeContentError(first) {
+  const match = /^([\w-]+\/[\w-]+)((?:\.[\w-]+(?:\[\d+\])?)*) (.+)$/.exec(first)
+  if (!match) return
+  const [, file, path, reason] = match
+  const section = definitionFor(file)
+  if (!section) return
+  const labels = [section.label]
+  if (section.type === 'collection') labels.push(file.split('/')[1])
+  let fields = section.fields
+  for (const [, name, row] of path.matchAll(/\.([\w-]+)(?:\[(\d+)\])?/g)) {
+    const field = fields?.find((item) => item.name === name)
+    const configField = field?.component ? config.components[field.component] : field
+    labels.push((configField?.label || name) + (row ? ' (fila ' + row + ')' : ''))
+    fields = configField?.fields
+  }
+  const hint = reason.startsWith('referencia inexistente')
+    ? 'Elige otra ficha o quita el enlace que ya no existe.'
+    : reason.startsWith('imagen no disponible')
+      ? 'Vuelve a elegir la imagen.'
+      : 'Corrige el campo y guarda de nuevo.'
+  return labels.join(' → ') + ' — ' + reason + '. ' + hint
+}
+
 export function readContent(root = '.') {
   const files = {}
   for (const section of definitions) {
     const paths =
       section.type === 'collection'
-        ? readdirSync(join(root, section.path))
+        ? (existsSync(join(root, section.path)) ? readdirSync(join(root, section.path)) : [])
             .filter((name) => name.endsWith('.json'))
             .map((name) => section.path + '/' + name)
         : [section.path]
@@ -41,7 +71,7 @@ export function validateContent(files, root = '.') {
         pattern,
         options,
         fields: nested,
-      } = field.component ? { ...config.components[field.component], required: true } : field
+      } = field.component ? config.components[field.component] : field
       const value = data[field.name]
       const many = list || options?.multiple
       if (value == null || value === '' || (many && Array.isArray(value) && !value.length)) {
@@ -54,11 +84,12 @@ export function validateContent(files, root = '.') {
       }
       if (type === 'reference' && many && new Set(value).size !== value.length)
         errors.push(current + ' repetido')
-      for (const item of many ? value : [value]) {
+      for (const [index, item] of (many ? value : [value]).entries()) {
+        const location = many ? current + '[' + (index + 1) + ']' : current
         if (type === 'object') {
           if (!item || typeof item !== 'object' || Array.isArray(item))
             errors.push(current + ' debe ser un objeto')
-          else checkFields(item, nested, current)
+          else checkFields(item, nested, location)
         } else if (['boolean', 'number'].includes(type)) {
           if (typeof item !== type) errors.push(current + ' tipo incorrecto')
         } else if (
@@ -66,9 +97,9 @@ export function validateContent(files, root = '.') {
           !item.trim() ||
           (pattern && !new RegExp(pattern).test(item))
         ) {
-          errors.push(current + ' formato incorrecto')
+          errors.push(location + ' formato incorrecto')
         } else if (type === 'reference' && !files[options.collection + '/' + item]) {
-          errors.push(current + ' referencia inexistente: ' + item)
+          errors.push(location + ' referencia inexistente: ' + item)
         } else if (
           type === 'select' &&
           !options.values.some((option) => (option.value ?? option) === item)
@@ -76,29 +107,30 @@ export function validateContent(files, root = '.') {
           errors.push(current + ' opción desconocida: ' + item)
         } else if (
           type === 'image' &&
-          (!/^\/images\/[^/\\]+[.](jpg|jpeg|png|webp)$/.test(item) ||
+          (!/^\/images\/[^/\\]+[.](jpg|jpeg|png|webp)$/i.test(item) ||
             !existsSync(join(root, config.media.input, item.slice('/images/'.length))))
         ) {
-          errors.push(current + ' imagen no disponible: ' + item)
+          errors.push(location + ' imagen no disponible: ' + item)
         }
       }
     }
   }
   for (const [file, data] of Object.entries(files)) {
-    const section = definitions.find((entry) =>
-      entry.type === 'file'
-        ? entry.path === 'content/' + file + '.json'
-        : entry.path === 'content/' + file.split('/')[0],
-    )
+    const section = definitionFor(file)
     if (!section) throw new Error('Contenido no configurado: ' + file)
-    if (section.type === 'collection' && file !== section.name + '/' + data.id)
-      errors.push(file + ' identificador modificado')
+    if (section.type === 'collection' && !/^[a-z0-9][a-z0-9_-]*$/.test(file.split('/')[1]))
+      errors.push(file + ' nombre de archivo no válido')
     checkFields(data, section.fields, file)
   }
   for (const section of definitions.filter((entry) => entry.type === 'file')) {
     if (!files[section.path.slice(8, -5)]) errors.push(section.path + ' ausente')
   }
-  if (errors.length) throw new Error(errors.join('\n'))
+  if (errors.length) {
+    const error = new Error(errors.join('\n'))
+    error.hint = describeContentError(errors[0])
+    if (error.hint) error.message += '\n' + error.hint
+    throw error
+  }
   return createCatalog(files)
 }
 

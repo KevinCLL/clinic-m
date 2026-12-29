@@ -16,8 +16,8 @@
         <div class="max-w-5xl mx-auto">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div
-              v-for="card in general.cards"
-              :key="card.title"
+              v-for="(card, index) in general.cards"
+              :key="index"
               class="service-card bg-white rounded-xl shadow-soft p-6 hover:shadow-primary-lg transition-all duration-300 transform hover:-translate-y-1"
             >
               <div class="flex items-center mb-4">
@@ -107,7 +107,7 @@
                 <li v-for="(item, index) in area.items" :key="index">
                   <strong>{{ item.title }}{{ item.details?.length ? ':' : '' }}</strong>
                   <ul v-if="item.details?.length > 1" class="list-disc pl-6 mt-1 space-y-1">
-                    <li v-for="detail in item.details" :key="detail">{{ detail }}</li>
+                    <li v-for="(detail, i) in item.details" :key="i">{{ detail }}</li>
                   </ul>
                   <template v-else-if="item.details?.length">{{ ' ' + item.details[0] }}</template>
                 </li>

@@ -24,16 +24,43 @@ export function createCatalog(files) {
   const { street, postalCode, city } = settings.address
   const contactInfo = {
     ...settings,
+    map: { ...settings.map, embedUrl: settings.map.embedUrl.replaceAll('&amp;', '&') },
     address: { ...settings.address, fullAddress: street + ', ' + postalCode + ' ' + city },
   }
 
-  const collection = (name) =>
-    Object.entries(files)
-      .filter(([path, item]) => path.startsWith(name + '/') && item.visible !== false)
-      .map(([, item]) => item)
-      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+  // Pages CMS references use {basename}. A duplicate can keep the source's legacy id.
+  const entries = (name) => Object.entries(files)
+    .filter(([path]) => path.startsWith(name + '/'))
+    .map(([path, item]) => {
+      const id = path.slice(name.length + 1)
+      if (item.id === id) return item
+      const entry = { ...item, id }
+      if (name === 'equipo' && item.profile?.slug) {
+        entry.profile = { ...item.profile }
+        delete entry.profile.slug
+      }
+      return entry
+    })
+  const visible = (items) => items.filter((item) => item.visible !== false)
+    .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+  const collection = (name) => visible(entries(name))
 
-  const people = collection('equipo')
+  // Reserve existing public URLs even for hidden people. A new filename can coincide
+  // with an older custom slug (e.g. marta-sanchez-llorens.json).
+  const profiles = entries('equipo')
+  const reserved = new Set()
+  for (const person of profiles) {
+    const slug = person.profile?.slug
+    if (!slug) continue
+    if (reserved.has(slug)) throw new Error('Dirección de perfil repetida: ' + slug)
+    reserved.add(slug)
+  }
+  const people = visible(profiles.map((person) => {
+    if (person.profile?.slug || !reserved.has(person.id)) return person
+    let slug = person.id + '-perfil'
+    while (reserved.has(slug) || Object.hasOwn(files, 'equipo/' + slug)) slug += '-perfil'
+    return { ...person, profile: { ...person.profile, slug } }
+  }))
   const areas = collection('areas').map((area) => ({ ...area, link: '/areas/' + area.id }))
   const directory = new Map(people.map((person) => [person.id, person]))
   const activities = collection('actividades').map((activity) => ({

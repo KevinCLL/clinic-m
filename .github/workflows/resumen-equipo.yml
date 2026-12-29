@@ -33,7 +33,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
             node scripts/sync-team.mjs
-            git add -- 'content/equipo/*.json' 'content/especialidades/*.json'
+            git add -u -- content/
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Actualizar los resúmenes de profesionales, especialidades y actividades'
             if git push origin "HEAD:$GITHUB_REF"; then exit 0; fi

@@ -5,7 +5,19 @@ import { join, resolve } from 'node:path'
 import sharp from 'sharp'
 import { build, createServer } from 'vite'
 import { syncTeam } from './sync-team.mjs'
-import { prepareImage, responsiveImages } from './resize-images.js'
+import { prepareImage, responsiveImages, usedImages } from './resize-images.js'
+
+test('La compilación incluye las fotos en uso y omite los retratos retirados', () => {
+  const used = usedImages({
+    'paginas/inicio': { stages: [{ image: '/images/etapa.jpg' }] },
+    'equipo/a': { image: '/images/activa.jpeg' },
+    'equipo/b': { image: '/images/retirada.png', visible: false },
+    'clinica/identidad': { logo: '/images/logo.png' },
+  })
+  for (const name of ['etapa.jpg', 'activa.jpeg', 'logo.png', 'ramas_fondo_derecha.png'])
+    assert.ok(used.has('/images/' + name))
+  assert.ok(!used.has('/images/retirada.png'))
+})
 
 function fixture(t) {
   mkdirSync('coverage', { recursive: true })
@@ -37,6 +49,34 @@ test('El resumen de la especialidad sigue altas, bajas, cambios de nombre y visi
   save('Cambio', [])
   syncTeam(root)
   assert.deepEqual(read(), original)
+})
+
+test('Los resúmenes distinguen originales, duplicados y altas sin id, incluso sin actividades', (t) => {
+  const root = fixture(t)
+  const entry = (file) => join(root, 'content', file + '.json')
+  const read = (file) => JSON.parse(readFileSync(entry(file), 'utf8'))
+  const save = (file, data) => writeFileSync(entry(file), JSON.stringify(data))
+  assert.equal(syncTeam(root), 0)
+  for (const dir of ['equipo', 'especialidades'])
+    mkdirSync(join(root, 'content', dir), { recursive: true })
+  save('especialidades/a', { id: 'a', title: 'Primera' })
+  save('especialidades/a-1', { id: 'a', title: 'Segunda' })
+  save('equipo/b', { id: 'b', name: 'Original', specialtyIds: ['a'] })
+  save('equipo/b-1', { id: 'b', name: 'Copia', specialtyIds: ['a-1'] })
+  save('equipo/c', { name: 'Nueva' })
+  assert.equal(syncTeam(root), 5)
+  assert.equal(read('especialidades/a').professionalSummary, 'Original')
+  assert.equal(read('especialidades/a-1').professionalSummary, 'Copia')
+  assert.equal(read('equipo/b-1').specialtySummary, 'Segunda')
+  mkdirSync(join(root, 'content/actividades'))
+  save('actividades/cine-1', { id: 'cine', badge: 'Cine', professionals: ['b-1', 'c'] })
+  assert.equal(syncTeam(root), 2)
+  assert.equal(read('equipo/b').activitySummary, 'Sin asignar')
+  assert.equal(read('equipo/b-1').activitySummary, 'Cine')
+  assert.equal(read('equipo/c').activitySummary, 'Cine')
+  assert.equal(syncTeam(root), 0)
+  save('actividades/cine-1', { professionals: ['eliminado'] })
+  assert.throws(() => syncTeam(root), /Referencia inexistente.*eliminado/)
 })
 
 test('Los archivos aprobados mantienen sus versiones exactas', async () => {

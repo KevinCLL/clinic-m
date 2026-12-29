@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { argv } from 'node:process'
 import { pathToFileURL } from 'node:url'
@@ -7,22 +7,22 @@ import { pathToFileURL } from 'node:url'
 export function syncTeam(root = '.') {
   function entries(collection) {
     const dir = join(root, 'content', collection)
+    if (!existsSync(dir)) return []
     return readdirSync(dir, { withFileTypes: true })
       .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
       .map(({ name }) => {
         const path = join(dir, name)
         const data = JSON.parse(readFileSync(path, 'utf8'))
-        if (data.id + '.json' !== name) throw new Error('Identificador incorrecto en ' + path)
-        return { path, data }
+        return { path, data, id: name.slice(0, -5) }
       })
-      .sort((a, b) => a.data.order - b.data.order || a.data.id.localeCompare(b.data.id))
+      .sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id))
   }
   const people = entries('equipo')
   const services = entries('especialidades')
   const activities = entries('actividades')
   const changes = new Set()
   function checkReferences(sources, field, targets) {
-    const ids = new Set(targets.map(({ data }) => data.id))
+    const ids = new Set(targets.map(({ id }) => id))
     for (const { data, path } of sources) {
       for (const id of data[field] ?? []) {
         if (!ids.has(id)) throw new Error('Referencia inexistente en ' + path + ' — ' + id)
@@ -46,8 +46,8 @@ export function syncTeam(root = '.') {
     }
   }
   for (const person of people) {
-    const assigned = services.filter(({ data }) => person.data.specialtyIds?.includes(data.id))
-    const led = activities.filter(({ data }) => data.professionals?.includes(person.data.id))
+    const assigned = services.filter(({ id }) => person.data.specialtyIds?.includes(id))
+    const led = activities.filter(({ data }) => data.professionals?.includes(person.id))
     summarize(person, 'specialtySummary', assigned, 'title')
     summarize(person, 'activitySummary', led, 'badge')
   }
@@ -55,7 +55,7 @@ export function syncTeam(root = '.') {
     ({ data: a }, { data: b }) => (a.specialtyOrder ?? a.order) - (b.specialtyOrder ?? b.order),
   )
   for (const service of services) {
-    const team = specialists.filter(({ data }) => data.specialtyIds?.includes(service.data.id))
+    const team = specialists.filter(({ data }) => data.specialtyIds?.includes(service.id))
     summarize(service, 'professionalSummary', team, 'name')
   }
   for (const { path, data } of changes) writeFileSync(path, JSON.stringify(data, null, 2) + '\n')

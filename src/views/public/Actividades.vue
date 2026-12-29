@@ -46,7 +46,7 @@
         <div class="max-w-5xl mx-auto">
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div v-for="item in page.benefits" :key="item.title" class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
+            <div v-for="(item, index) in page.benefits" :key="index" class="bg-white card-rounded shadow-soft p-6 hover:shadow-secondary-lg transition-all duration-500 ease-in-out transform hover:-translate-y-1">
               <div class="flex items-center benefit-header">
                 <div class="icon-container bg-secondary-100 text-secondary-600">
                   <i class="fas icon-size" :class="item.icon"></i>

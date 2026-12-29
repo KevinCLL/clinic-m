@@ -12,6 +12,7 @@ components:
   seo:
     label: Buscadores
     type: object
+    required: true
     fields:
       - name: title
         label: Título
@@ -26,6 +27,7 @@ content:
   - name: pagina-inicio
     label: Inicio
     type: file
+    operations: false
     path: content/paginas/inicio.json
     format: json
     fields:
@@ -63,6 +65,7 @@ content:
         required: true
       - name: featured
         label: Servicios destacados
+        description: Al añadir una tarjeta, despliega la fila nueva para elegir la especialidad y completar sus textos.
         type: object
         required: true
         list:
@@ -77,7 +80,7 @@ content:
             options:
               collection: especialidades
               multiple: false
-              value: '{fields.id}'
+              value: '{basename}'
               label: '{fields.title}'
               search: title
           - name: title
@@ -110,6 +113,7 @@ content:
         required: true
       - name: stages
         label: Etapas de la vida
+        description: Al añadir una etapa, despliega la fila nueva para elegir su área. Varias etapas pueden compartir área.
         type: object
         required: true
         list:
@@ -136,7 +140,7 @@ content:
             options:
               collection: areas
               multiple: false
-              value: '{fields.id}'
+              value: '{basename}'
               label: '{fields.title}'
               search: title
       - name: contactTitle
@@ -156,6 +160,7 @@ content:
       - name: pagina-quienes-somos
         label: Página del equipo
         type: file
+        operations: false
         path: content/paginas/quienes-somos.json
         format: json
         fields:
@@ -246,7 +251,9 @@ content:
         type: collection
         path: content/equipo
         format: json
-        filename: '{fields.id}.json'
+        filename: '{primary}.json'
+        operations:
+          rename: false
         subfolders: false
         view:
           primary: name
@@ -257,11 +264,8 @@ content:
             - visible
         fields:
           - name: id
-            label: Identificador
             type: string
-            required: true
-            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+            hidden: true
           - name: name
             label: Nombre
             type: string
@@ -273,13 +277,12 @@ content:
           - name: profile
             label: Página individual
             type: object
-            description: La ficha se genera a partir del nombre, el cargo y las asignaciones. Los siguientes campos son opcionales.
+            description: La dirección se genera al crear la ficha y se conserva al editar el nombre. Estos campos son opcionales.
             fields:
               - name: slug
-                label: Dirección de la página
                 type: string
+                hidden: true
                 pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-                description: Parte final de /quienes-somos/ en minúsculas y con guiones. Si está vacía se usa el identificador. Consérvala una vez publicada.
               - name: bio
                 label: Presentación
                 type: text
@@ -307,7 +310,7 @@ content:
             options:
               collection: especialidades
               multiple: true
-              value: '{fields.id}'
+              value: '{basename}'
               label: '{fields.title}'
               search: title,badge
           - name: areaIds
@@ -317,7 +320,7 @@ content:
             options:
               collection: areas
               multiple: true
-              value: '{fields.id}'
+              value: '{basename}'
               label: '{fields.title}'
               search: title,badge
           - name: specialtySummary
@@ -362,6 +365,7 @@ content:
       - name: pagina-que-ofrecemos
         label: Página de servicios
         type: file
+        operations: false
         path: content/paginas/que-ofrecemos.json
         format: json
         fields:
@@ -425,6 +429,7 @@ content:
       - name: servicios-generales
         label: Servicios generales
         type: file
+        operations: false
         path: content/paginas/servicios-generales.json
         format: json
         fields:
@@ -488,7 +493,9 @@ content:
         type: collection
         path: content/especialidades
         format: json
-        filename: '{fields.id}.json'
+        filename: '{primary}.json'
+        operations:
+          rename: false
         subfolders: false
         view:
           primary: title
@@ -499,11 +506,8 @@ content:
             - visible
         fields:
           - name: id
-            label: Identificador
             type: string
-            required: true
-            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+            hidden: true
           - name: title
             label: Título
             type: string
@@ -575,7 +579,7 @@ content:
             options:
               collection: areas
               multiple: false
-              value: '{fields.id}'
+              value: '{basename}'
               label: '{fields.title}'
               search: title
             description: La lista de intervenciones se edita en **Qué ofrecemos → Áreas de intervención** y se comparte entre las especialidades que la utilizan.
@@ -607,7 +611,9 @@ content:
         type: collection
         path: content/areas
         format: json
-        filename: '{fields.id}.json'
+        filename: '{primary}.json'
+        operations:
+          rename: false
         subfolders: false
         view:
           primary: title
@@ -617,11 +623,8 @@ content:
             - visible
         fields:
           - name: id
-            label: Identificador
             type: string
-            required: true
-            pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-            description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+            hidden: true
           - name: title
             label: Título
             type: string
@@ -666,6 +669,7 @@ content:
           - name: pagina-actividades
             label: Presentación
             type: file
+            operations: false
             path: content/paginas/actividades.json
             format: json
             fields:
@@ -782,7 +786,9 @@ content:
             type: collection
             path: content/actividades
             format: json
-            filename: '{fields.id}.json'
+            filename: '{primary}.json'
+            operations:
+              rename: false
             subfolders: false
             view:
               primary: title
@@ -792,11 +798,8 @@ content:
                 - visible
             fields:
               - name: id
-                label: Identificador
                 type: string
-                required: true
-                pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-                description: Usa minúsculas sin tildes y guiones. Una vez creado, conserva este valor para mantener los enlaces.
+                hidden: true
               - name: title
                 label: Título
                 type: string
@@ -839,7 +842,7 @@ content:
                 options:
                   collection: equipo
                   multiple: true
-                  value: '{fields.id}'
+                  value: '{basename}'
                   label: '{fields.name}'
                   search: name
               - name: seo
@@ -847,6 +850,7 @@ content:
   - name: pagina-nuestro-espacio
     label: Nuestro espacio
     type: file
+    operations: false
     path: content/paginas/nuestro-espacio.json
     format: json
     fields:
@@ -902,6 +906,7 @@ content:
       - name: pagina-contacto
         label: Página de contacto
         type: file
+        operations: false
         path: content/paginas/contacto.json
         format: json
         fields:
@@ -919,6 +924,7 @@ content:
       - name: clinica-contacto
         label: Tel., correo y redes
         type: file
+        operations: false
         path: content/clinica/contacto.json
         format: json
         fields:
@@ -930,6 +936,7 @@ content:
             label: Correo público de la clínica
             type: string
             required: true
+            pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
             description: Este correo se muestra en la web. El destinatario del formulario se configura por separado.
           - name: social
             label: Redes sociales
@@ -952,6 +959,7 @@ content:
       - name: clinica-horarios
         label: Horarios
         type: file
+        operations: false
         path: content/clinica/horarios.json
         format: json
         fields:
@@ -1007,6 +1015,7 @@ content:
       - name: clinica-ubicacion
         label: Dirección y mapa
         type: file
+        operations: false
         path: content/clinica/ubicacion.json
         format: json
         fields:
@@ -1070,6 +1079,7 @@ content:
       - name: clinica-formulario
         label: Formulario
         type: file
+        operations: false
         path: content/clinica/formulario.json
         format: json
         fields:
@@ -1117,6 +1127,7 @@ content:
       - name: clinica-identidad
         label: Nombre y logotipo
         type: file
+        operations: false
         path: content/clinica/identidad.json
         format: json
         fields:
@@ -1132,9 +1143,14 @@ content:
             label: Logotipo
             type: image
             required: true
+          - name: favicon
+            label: Icono de la pestaña del navegador
+            type: image
+            description: Opcional. Usa una imagen cuadrada pequeña. Si lo dejas vacío se conserva el icono original de CODA.
       - name: clinica-menu
         label: Menú y pie de página
         type: file
+        operations: false
         path: content/clinica/menu.json
         format: json
         fields:
@@ -1177,6 +1193,7 @@ content:
       - name: clinica-buscadores
         label: SEO y compartir
         type: file
+        operations: false
         path: content/clinica/buscadores.json
         format: json
         fields:

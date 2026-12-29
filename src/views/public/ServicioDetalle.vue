@@ -57,7 +57,7 @@
               <div v-if="service.team.length" class="bg-white rounded-xl shadow-soft p-6 mb-6">
                 <h3 class="text-xl md:text-2xl font-bold text-primary-700 mb-4">{{ page.professionals }}</h3>
                 <ul class="space-y-3">
-                  <li v-for="profesional in service.team" :key="profesional.name" class="flex items-center">
+                  <li v-for="profesional in service.team" :key="profesional.id" class="flex items-center">
                     <div class="flex-shrink-0 h-5 w-5 text-primary-500 mr-2">
                       <i class="fas fa-user-md"></i>
                     </div>

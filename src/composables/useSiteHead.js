@@ -50,7 +50,7 @@ const business = {
     opens: row.opens,
     closes: row.closes,
   })),
-  sameAs: Object.values(info.social),
+  sameAs: Object.values(info.social).filter(Boolean),
   medicalSpecialty: ['Psychiatry', 'ClinicalPsychology'],
   employee: teamMembers.map(personData),
   image,
@@ -98,7 +98,10 @@ export function useSiteHead() {
         )
       return {
         title: seo.title,
-        link: [{ rel: 'canonical', href: url }],
+        link: [
+          { rel: 'canonical', href: url },
+          { rel: 'icon', href: info.favicon ? getImageWithVariants(info.favicon).mobile : '/favicon.png' },
+        ],
         meta: [
           { name: 'description', content: description },
           { name: 'keywords', content: info.keywords.replaceAll('{equipo}', names.join(', ')) },
