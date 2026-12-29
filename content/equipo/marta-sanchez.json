@@ -2,20 +2,21 @@
   "id": "marta-sanchez",
   "name": "Marta Sánchez Llorens",
   "role": "Directora Médica\nPsiquiatra y psicoterapeuta",
+  "profile": {
+    "slug": "marta-sanchez-llorens"
+  },
+  "specialtyIds": [
+    "psiquiatria",
+    "terapia-emdr",
+    "perinatal",
+    "mindfulness"
+  ],
+  "specialtySummary": "Psiquiatría · Terapia EMDR · Mindfulness · Salud Mental Perinatal",
+  "activitySummary": "Grupos de Mindfulness · Retiros",
   "image": "/images/foto_corporativa_marta.jpg",
   "linkedin": "https://www.linkedin.com/in/marta-sanchez-llorens-4684181a8/",
   "order": 10,
   "visible": true,
   "physician": true,
-  "specialtySummary": "Psiquiatría · Terapia EMDR · Mindfulness · Salud Mental Perinatal",
-  "activitySummary": "Grupos de Mindfulness · Retiros",
-  "specialtyIds": [
-    "psiquiatria",
-    "terapia-emdr",
-    "mindfulness",
-    "perinatal"
-  ],
-  "profile": {
-    "slug": "marta-sanchez-llorens"
-  }
+  "areaIds": []
 }

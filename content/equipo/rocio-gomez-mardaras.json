@@ -1,11 +1,10 @@
 {
   "id": "rocio-gomez-mardaras",
-  "name": "Rocío Gómez Mardarás",
+  "name": "Rocío Gómez Mardaras",
   "role": "Psicóloga General Sanitaria",
-  "linkedin": "https://www.linkedin.com/in/rociomardaras/",
-  "order": 40,
-  "visible": true,
-  "physician": false,
+  "profile": {
+    "slug": "rocio-gomez-mardaras"
+  },
   "specialtyIds": [
     "psicologia-clinica",
     "infancia",
@@ -16,7 +15,9 @@
   ],
   "specialtySummary": "Psicología Clínica · Salud Mental Infantil · Salud Mental en la Adolescencia",
   "activitySummary": "Cinefórum",
-  "profile": {
-    "slug": "rocio-gomez-mardaras"
-  }
+  "image": "/images/8ae6e8f7933c5e905f0ee7f2.png",
+  "linkedin": "https://www.linkedin.com/in/rociomardaras/",
+  "order": 40,
+  "visible": true,
+  "physician": false
 }
