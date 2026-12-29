@@ -12,7 +12,7 @@
           <div class="space-y-3 mb-6">
             <div class="flex items-center">
               <i class="fas fa-map-marker-alt mr-3 text-white/80"></i>
-              <p class="whitespace-nowrap m-0">{{ contactInfo.address.fullAddress }}</p>
+              <p class="m-0">{{ contactInfo.address.fullAddress }}</p>
             </div>
             
             <div class="flex items-center">
@@ -27,10 +27,10 @@
           </div>
 
           <div class="flex space-x-3">
-            <a :href="contactInfo.social.instagram" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-9 w-9 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-white/90">
+            <a aria-label="Instagram" :href="contactInfo.social.instagram" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-9 w-9 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-white/90">
               <i class="fab fa-instagram"></i>
             </a>
-            <a :href="contactInfo.social.linkedin" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-9 w-9 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-white/90">
+            <a v-if="contactInfo.social.linkedin" aria-label="LinkedIn" :href="contactInfo.social.linkedin" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-9 w-9 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-white/90">
               <i class="fab fa-linkedin-in"></i>
             </a>
           </div>
@@ -39,7 +39,7 @@
         <div>
           <h3 class="text-xl font-semibold mb-6">{{ contactInfo.links }}</h3>
           <ul class="space-y-3">
-            <li v-for="item in contactInfo.menu" :key="item.path"><router-link :to="item.path" class="hover:text-white/80 transition">{{ item.name }}</router-link></li>
+            <li v-for="(item, index) in contactInfo.menu" :key="index"><router-link :to="item.path" class="hover:text-white/80 transition">{{ item.name }}</router-link></li>
           </ul>
         </div>
       </div>

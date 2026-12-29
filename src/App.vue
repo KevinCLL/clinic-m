@@ -22,7 +22,6 @@ body {
   font-family: 'Faculty Glyphic', sans-serif;
   color: #333;
   overflow-x: hidden;
-  scroll-behavior: smooth;
   font-size: 1.05rem;
   line-height: 1.6;
 }

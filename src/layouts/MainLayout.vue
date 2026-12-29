@@ -2,10 +2,8 @@
   <div class="flex flex-col min-h-screen">
     <SiteHeader />
     <main class="flex-grow overflow-hidden">
-      <router-view v-slot="{ Component }">
-        <transition name="page-transition" mode="out-in">
-          <component :is="Component" />
-        </transition>
+      <router-view v-slot="{ Component, route }">
+        <component :is="Component" :key="route.path" class="page-view" />
       </router-view>
     </main>
     <SiteFooter />
@@ -21,18 +19,14 @@ useSiteHead();
 </script>
 
 <style scoped>
-.page-transition-enter-active,
-.page-transition-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+@media (prefers-reduced-motion: no-preference) {
+  .page-view {
+    animation: page-enter 180ms ease-out;
+  }
 }
 
-.page-transition-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.page-transition-leave-to {
-  opacity: 0;
-  transform: translateY(-20px);
+@keyframes page-enter {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
 }
 </style>

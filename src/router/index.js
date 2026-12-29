@@ -75,36 +75,20 @@ const router = createRouter({
   routes,
 
   scrollBehavior(to, from, savedPosition) {
-
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        if (to.hash) {
-          resolve({
-            el: to.hash,
-            behavior: 'smooth',
-            top: 80
-          })
-        } else if (savedPosition) {
-          resolve({
-            ...savedPosition,
-            behavior: 'smooth'
-          })
-        } else {
-          resolve({
-            top: 0,
-            left: 0,
-            behavior: 'smooth'
-          })
-        }
-      }, 350)
-    })
+    // Vue Router calls this after updating the DOM, before the next paint.
+    if (savedPosition) return { ...savedPosition, behavior: 'instant' }
+    const target = to.hash && document.getElementById(to.hash.slice(1))
+    if (target) {
+      const smooth = to.path === from.path && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      return { el: target, top: 80, behavior: smooth ? 'smooth' : 'instant' }
+    }
+    return { top: 0, left: 0, behavior: 'instant' }
   }
 })
 
 router.beforeEach(to => {
   const path = to.path.replace(/\/$/, '') || '/'
-  if (Object.hasOwn(redirects, path)) return redirects[path]
-  if (!Object.hasOwn(pages, path)) return '/'
+  if (!Object.hasOwn(pages, path)) return Object.hasOwn(redirects, path) ? redirects[path] : '/'
 })
 
 export default router

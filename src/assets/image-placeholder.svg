@@ -1,26 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
   <defs>
     <linearGradient id="sky" x2="1" y2="1">
-      <stop stop-color="#f6fbf7"/>
-      <stop offset="1" stop-color="#d8f1ed"/>
+      <stop stop-color="#f6f9f6"/>
+      <stop offset="1" stop-color="#e7f2ef"/>
     </linearGradient>
     <path id="leaf" d="M0 0Q-50-39 1-111Q42-41 0 0Z"/>
   </defs>
   <path fill="url(#sky)" d="M0 0h1000v600H0z"/>
   <circle cx="500" cy="292" r="189" fill="#fffdf5" opacity=".8"/>
-  <circle cx="575" cy="211" r="46" fill="#efd5ac"/>
-  <path fill="#c6e7dc" d="M0 349Q182 268 471 433T1000 352V600H0Z"/>
-  <path fill="#9cd6ca" d="M0 509Q205 596 533 448T1000 404V600H0Z"/>
-  <path fill="#70b8ad" opacity=".54" d="M0 466Q264 389 543 515T1000 459V600H0Z"/>
-  <g fill="#459688">
+  <path fill="#e1eee8" d="M0 349Q182 268 471 433T1000 352V600H0Z"/>
+  <path fill="#d2e6e1" d="M0 509Q205 596 533 448T1000 404V600H0Z"/>
+  <path fill="#bedbd4" opacity=".54" d="M0 466Q264 389 543 515T1000 459V600H0Z"/>
+  <g fill="#a5c9bf">
     <use href="#leaf" transform="translate(480 367) rotate(-63) scale(1.05)"/>
     <use href="#leaf" transform="translate(503 290) rotate(-34)"/>
     <use href="#leaf" transform="translate(509 226) rotate(6) scale(.8)"/>
-    <g fill="#76b7a4">
+    <g fill="#bed9cf">
       <use href="#leaf" transform="translate(497 330) rotate(48) scale(.87)"/>
       <use href="#leaf" transform="translate(474 398) rotate(71) scale(1.25)"/>
     </g>
   </g>
   <path d="M444 446Q526 334 509 195M480 366l-49-25M503 290l-30-46M496 330l37-36M465 399l74-23"
-        fill="none" stroke="#286f64" stroke-width="5" stroke-linecap="round"/>
+        fill="none" stroke="#87afa5" stroke-width="5" stroke-linecap="round"/>
 </svg>

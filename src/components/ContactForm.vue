@@ -6,6 +6,7 @@
       <div class="rounded-t-xl overflow-hidden shadow-md">
         <div class="relative overflow-hidden shadow-inner" style="height: 330px;">
           <iframe
+            :title="contactInfo.address.fullAddress"
             width="100%"
             height="100%"
             frameborder="0"
@@ -67,17 +68,17 @@
 
         <h3 class="text-lg font-bold mb-2">{{ contactInfo.hours }}</h3>
         <div class="mb-6 space-y-1 text-sm">
-          <div v-for="row in contactInfo.schedule" :key="row.label" class="flex justify-between">
+          <div v-for="(row, index) in contactInfo.schedule" :key="index" class="flex justify-between">
             <span>{{ row.label }}</span>
             <span>{{ row.opens.replace(/^0/, '') }} - {{ row.closes.replace(/^0/, '') }}</span>
           </div>
         </div>
 
         <div class="flex space-x-3">
-          <a :href="contactInfo.social.instagram" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-8 w-8 rounded-full flex items-center justify-center hover:bg-primary-100 transition-all duration-300">
+          <a aria-label="Instagram" :href="contactInfo.social.instagram" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-8 w-8 rounded-full flex items-center justify-center hover:bg-primary-100 transition-all duration-300">
             <i class="fab fa-instagram"></i>
           </a>
-          <a :href="contactInfo.social.linkedin" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-8 w-8 rounded-full flex items-center justify-center hover:bg-primary-100 transition-all duration-300">
+          <a v-if="contactInfo.social.linkedin" aria-label="LinkedIn" :href="contactInfo.social.linkedin" target="_blank" rel="noopener noreferrer" class="bg-white text-primary-600 h-8 w-8 rounded-full flex items-center justify-center hover:bg-primary-100 transition-all duration-300">
             <i class="fab fa-linkedin-in"></i>
           </a>
         </div>
@@ -141,7 +142,7 @@
 
         <!-- FormSubmit hidden fields -->
         <input type="hidden" name="_subject" value="Nuevo mensaje desde la web de CODA">
-        <input type="hidden" name="_next" value="https://codasaludmental.es/#gracias">
+        <input type="hidden" name="_next" value="https://www.codasaludmental.es/#gracias">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
 
@@ -212,26 +213,7 @@ const handleSubmit = (event) => {
   if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
     event.preventDefault()
     alert('Vista previa local. No se ha enviado el mensaje.')
-    return
   }
-
-
-
-
-  setTimeout(() => {
-    showModal.value = true;
-    resetForm();
-  }, 100);
-};
-
-const resetForm = () => {
-  form.value = {
-    nombre: '',
-    apellidos: '',
-    email: '',
-    mensaje: '',
-    privacidad: false
-  };
 };
 
 const closeModal = () => {
@@ -251,7 +233,7 @@ onMounted(() => {
   if (window.location.hash === '#gracias') {
     showModalWithAutoClose();
 
-    window.history.replaceState(null, null, window.location.pathname);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
   }
 });
 </script>

@@ -6,7 +6,7 @@
       <ResponsiveImage :src="plantImages.ramasFondoIzquierda" alt="" img-class="absolute right-10 top-1/2 w-48 md:w-64 lg:w-80 h-auto opacity-10 pointer-events-none animate-float-right transform scale-y-[-1]" loading="lazy" />
 
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-6">{{ page.title }}</h2>
+        <h1 class="section-title-primary text-2xl md:text-3xl font-bold text-center mb-6">{{ page.title }}</h1>
         <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
           {{ page.intro }}
         </p>
