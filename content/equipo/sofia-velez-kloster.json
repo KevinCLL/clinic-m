@@ -2,10 +2,9 @@
   "id": "sofia-velez-kloster",
   "name": "Sofía Vélez Kloster",
   "role": "Psicóloga General Sanitaria",
-  "linkedin": "https://www.linkedin.com/in/sofiafvelez/",
-  "order": 30,
-  "visible": true,
-  "physician": false,
+  "profile": {
+    "slug": "sofia-velez-kloster"
+  },
   "specialtyIds": [
     "psicologia-clinica",
     "infancia",
@@ -16,7 +15,9 @@
   ],
   "specialtySummary": "Psicología Clínica · Salud Mental Infantil · Salud Mental en la Adolescencia",
   "activitySummary": "Cinefórum",
-  "profile": {
-    "slug": "sofia-velez-kloster"
-  }
+  "image": "/images/foto_corporativa_diego.jpg",
+  "linkedin": "https://www.linkedin.com/in/sofiafvelez/",
+  "order": 30,
+  "visible": true,
+  "physician": false
 }
